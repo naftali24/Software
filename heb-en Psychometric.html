@@ -2,6 +2,8 @@
 <html>
 <head>
     <meta charset="utf-8">
+    <meta name="author" content="נפתלי דוידוביץ">
+    <meta name="theme-color" content="#120b04">
     <title>פסיכומטרי – עברית אנגלית</title>
     <meta property="og:type" content="website">
     <meta property="og:title" content="פסיכומטרי – עברית אנגלית">
@@ -104,6 +106,40 @@
             z-index: 1000;
         }
 
+
+    /* Tanakh color palette */
+    html, body { background:#120b04; color:#ffe99b; font-family:Arial,sans-serif; }
+    button { cursor:pointer; }
+    .alphabet-buttons { flex-wrap:wrap; background:#0d0803; padding:5px; border-bottom:1px solid #805b17; }
+    .alphabet-buttons button {
+        background:linear-gradient(#ffe788,#d99a16); color:#241300;
+        border:1px solid #8b5d00; box-shadow:0 2px 0 #6c4300;
+    }
+    #banner { background:#0d0803; color:#ffd95e; border-bottom:1px solid #805b17; text-shadow:0 2px #6d3d00; padding-left:100px; }
+    #counter { color:#ffe99b; }
+    #naftali { color:#ffe58a; }
+    .button-container button {
+        color:#ffe58a !important; background:#21170d;
+        border:1px solid #805b17; padding:5px 10px; margin-bottom:3px;
+        box-shadow:0 2px 0 #080502;
+    }
+    .button-container button[style*="lightgrey"] { background:#4b2d0b !important; color:#fff0a3 !important; border-color:#d99a16; }
+    .button-container button[onclick*="startRandomClicks"] { background:linear-gradient(#ffe788,#d99a16) !important; color:#241300 !important; }
+    .button-container button[style*="lightgreen"] { background:linear-gradient(#276744,#12402a) !important; color:#b5ffc8 !important; border-color:#5cbd79; }
+    #nimi {
+        box-sizing:border-box; width:min(900px,98%); background:#0d0803; color:#ddd4c1;
+        border:1px solid #805b17; border-radius:14px; padding:8px;
+    }
+    #nimi:not([style*="display: flex"]) { padding:0; border:0; }
+    #nimi button {
+        max-width:100%; white-space:normal; overflow-wrap:anywhere; text-align:center;
+        background:#21170d !important; color:#a8d7ff !important; border-color:#805b17;
+    }
+    #nimi button:nth-child(1) { color:#ffd95e !important; }
+    #nimi button:nth-child(2) { color:#a1f2b1 !important; }
+    #nimi button:nth-child(5), #nimi button:nth-child(6) { color:#ddd4c1 !important; }
+    #nimi button#exitButton { background:linear-gradient(#ff9d8f,#d83f2f) !important; color:#fff !important; border-color:#d83f2f; }
+    button:focus-visible { outline:3px solid #fff2a4; outline-offset:2px; }
     </style>
 </head>
 <body>
@@ -132,7 +168,7 @@
         <button onclick="filterButtons('ב')">ב</button>
         <button onclick="filterButtons('א')">א</button>
     </div>
-    <div id="banner">כתב: נפתלי דוידוביץ</div>
+    <div id="banner">עריכת הקוד: נפתלי דוידוביץ</div>
     <div id="nimi" class="button-container"></div>
 
     <div class="button-container"> 
