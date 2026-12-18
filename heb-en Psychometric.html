@@ -140,6 +140,14 @@
     #nimi button:nth-child(5), #nimi button:nth-child(6) { color:#ddd4c1 !important; }
     #nimi button#exitButton { background:linear-gradient(#ff9d8f,#d83f2f) !important; color:#fff !important; border-color:#d83f2f; }
     button:focus-visible { outline:3px solid #fff2a4; outline-offset:2px; }
+
+    /* Light gold word outlines and light blue alphabet section markers. */
+    .button-container button[onclick*="showNumber"], #nimi button:not(#exitButton) {
+        border:2px solid #ffe58a !important;
+    }
+    .button-container button.letter-start {
+        color:#a8d7ff !important;
+    }
     </style>
 </head>
 <body>
@@ -174,7 +182,7 @@
     <div class="button-container"> 
 
  <button onclick="startRandomClicks();" style="font-weight: bold; color: RED; background-color: YELLOW;">RANDOM</button>
- <button onclick="moveButtonToTop(this);showNumber(2); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">אבד עליו הכלח</button>
+ <button class="letter-start" onclick="moveButtonToTop(this);showNumber(2); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">אבד עליו הכלח</button>
 <button onclick="moveButtonToTop(this);showNumber(3); ;">אבד עשתונותיו</button>
 <button onclick="moveButtonToTop(this);showNumber(4); ;">אבדון</button>
 <button onclick="moveButtonToTop(this);showNumber(5); ;">אבה</button>
@@ -598,7 +606,7 @@
 <button onclick="moveButtonToTop(this);showNumber(423); ;">אתנחתא</button>
 <button onclick="moveButtonToTop(this);showNumber(424); ;">אתנן</button>
 <button onclick="moveButtonToTop(this);showNumber(425); ;">אתרע מזלו</button>
-<button onclick="moveButtonToTop(this);showNumber(426); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">בא אל אבותיו</button>
+<button class="letter-start" onclick="moveButtonToTop(this);showNumber(426); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">בא אל אבותיו</button>
 <button onclick="moveButtonToTop(this);showNumber(427); ;">בא בדברים</button>
 <button onclick="moveButtonToTop(this);showNumber(428); ;">בא בימים</button>
 <button onclick="moveButtonToTop(this);showNumber(429); ;">בא כוח</button>
@@ -865,7 +873,7 @@
 <button onclick="moveButtonToTop(this);showNumber(690); ;">בת-קול</button>
 <button onclick="moveButtonToTop(this);showNumber(691); ;">בת-קול</button>
 <button onclick="moveButtonToTop(this);showNumber(692); ;">בתה</button>
-<button onclick="moveButtonToTop(this);showNumber(693); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">גאה</button>
+<button class="letter-start" onclick="moveButtonToTop(this);showNumber(693); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">גאה</button>
 <button onclick="moveButtonToTop(this);showNumber(694); ;">גב</button>
 <button onclick="moveButtonToTop(this);showNumber(695); ;">גבבה</button>
 <button onclick="moveButtonToTop(this);showNumber(696); ;">גבה הר ביניהם</button>
@@ -986,7 +994,7 @@
 <button onclick="moveButtonToTop(this);showNumber(811); ;">גשם נדבות</button>
 <button onclick="moveButtonToTop(this);showNumber(812); ;">גשמי</button>
 <button onclick="moveButtonToTop(this);showNumber(813); ;">גת</button>
-<button onclick="moveButtonToTop(this);showNumber(814); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">ד' אמות</button>
+<button class="letter-start" onclick="moveButtonToTop(this);showNumber(814); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">ד' אמות</button>
 <button onclick="moveButtonToTop(this);showNumber(815); ;">דא עקא</button>
 <button onclick="moveButtonToTop(this);showNumber(816); ;">דאבה</button>
 <button onclick="moveButtonToTop(this);showNumber(817); ;">דאז</button>
@@ -1169,7 +1177,7 @@
 <button onclick="moveButtonToTop(this);showNumber(994); ;">דש</button>
 <button onclick="moveButtonToTop(this);showNumber(995); ;">דשדש</button>
 <button onclick="moveButtonToTop(this);showNumber(996); ;">דשן</button>
-<button onclick="moveButtonToTop(this);showNumber(997); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">הא בהא תליא</button>
+<button class="letter-start" onclick="moveButtonToTop(this);showNumber(997); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">הא בהא תליא</button>
 <button onclick="moveButtonToTop(this);showNumber(998); ;">האביס</button>
 <button onclick="moveButtonToTop(this);showNumber(999); ;">האדיר</button>
 <button onclick="moveButtonToTop(this);showNumber(1000); ;">האיר פנים</button>
@@ -1552,7 +1560,7 @@
 <button onclick="moveButtonToTop(this);showNumber(1377); ;">התרפקות</button>
 <button onclick="moveButtonToTop(this);showNumber(1378); ;">התרצה</button>
 <button onclick="moveButtonToTop(this);showNumber(1379); ;">התרת רסן</button>
-<button onclick="moveButtonToTop(this);showNumber(1380); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">ואידך זיל גמר</button>
+<button class="letter-start" onclick="moveButtonToTop(this);showNumber(1380); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">ואידך זיל גמר</button>
 <button onclick="moveButtonToTop(this);showNumber(1381); ;">והיא שעמדה לנו</button>
 <button onclick="moveButtonToTop(this);showNumber(1382); ;">וולגרי</button>
 <button onclick="moveButtonToTop(this);showNumber(1383); ;">וולונטרי</button>
@@ -1576,7 +1584,7 @@
 <button onclick="moveButtonToTop(this);showNumber(1401); ;">ורבלי</button>
 <button onclick="moveButtonToTop(this);showNumber(1402); ;">וריאציה</button>
 <button onclick="moveButtonToTop(this);showNumber(1403); ;">ותו לא</button>
-<button onclick="moveButtonToTop(this);showNumber(1404); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">ז'אנר </button>
+<button class="letter-start" onclick="moveButtonToTop(this);showNumber(1404); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">ז'אנר </button>
 <button onclick="moveButtonToTop(this);showNumber(1405); ;">ז’רגון</button>
 <button onclick="moveButtonToTop(this);showNumber(1406); ;">זאב בעור כבש</button>
 <button onclick="moveButtonToTop(this);showNumber(1407); ;">זאב זאב</button>
@@ -1655,7 +1663,7 @@
 <button onclick="moveButtonToTop(this);showNumber(1480); ;">זרע מרעים</button>
 <button onclick="moveButtonToTop(this);showNumber(1481); ;">זרק בו מרה</button>
 <button onclick="moveButtonToTop(this);showNumber(1482); ;">זרק חול בעיני הבריות</button>
-<button onclick="moveButtonToTop(this);showNumber(1483); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">חאן</button>
+<button class="letter-start" onclick="moveButtonToTop(this);showNumber(1483); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">חאן</button>
 <button onclick="moveButtonToTop(this);showNumber(1484); ;">חבוט</button>
 <button onclick="moveButtonToTop(this);showNumber(1485); ;">חבורה</button>
 <button onclick="moveButtonToTop(this);showNumber(1486); ;">חבוש</button>
@@ -1861,7 +1869,7 @@
 <button onclick="moveButtonToTop(this);showNumber(1686); ;">חתף</button>
 <button onclick="moveButtonToTop(this);showNumber(1687); ;">חתר </button>
 <button onclick="moveButtonToTop(this);showNumber(1688); ;">חתרני </button>
-<button onclick="moveButtonToTop(this);showNumber(1689); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">טאבו</button>
+<button class="letter-start" onclick="moveButtonToTop(this);showNumber(1689); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">טאבו</button>
 <button onclick="moveButtonToTop(this);showNumber(1690); ;">טאבולה ראזה</button>
 <button onclick="moveButtonToTop(this);showNumber(1691); ;">טבו</button>
 <button onclick="moveButtonToTop(this);showNumber(1692); ;">טבולה רסה</button>
@@ -1947,7 +1955,7 @@
 <button onclick="moveButtonToTop(this);showNumber(1772); ;">טרף</button>
 <button onclick="moveButtonToTop(this);showNumber(1773); ;">טרקלין</button>
 <button onclick="moveButtonToTop(this);showNumber(1774); ;">טרשים(ביחיד:טרש)</button>
-<button onclick="moveButtonToTop(this);showNumber(1775); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">יאה</button>
+<button class="letter-start" onclick="moveButtonToTop(this);showNumber(1775); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">יאה</button>
 <button onclick="moveButtonToTop(this);showNumber(1776); ;">יבב </button>
 <button onclick="moveButtonToTop(this);showNumber(1777); ;">יבדל”א </button>
 <button onclick="moveButtonToTop(this);showNumber(1778); ;">יבום </button>
@@ -2057,7 +2065,7 @@
 <button onclick="moveButtonToTop(this);showNumber(1882); ;">ישימון </button>
 <button onclick="moveButtonToTop(this);showNumber(1883); ;">ישר את ההדורים </button>
 <button onclick="moveButtonToTop(this);showNumber(1884); ;">יתר </button>
-<button onclick="moveButtonToTop(this);showNumber(1885); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;"> כאוות נפשו</button>
+<button class="letter-start" onclick="moveButtonToTop(this);showNumber(1885); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;"> כאוות נפשו</button>
 <button onclick="moveButtonToTop(this);showNumber(1886); ;">כאוס</button>
 <button onclick="moveButtonToTop(this);showNumber(1887); ;">כאין וכאפס</button>
 <button onclick="moveButtonToTop(this);showNumber(1888); ;">כאסקופה נדרסת </button>
@@ -2218,7 +2226,7 @@
 <button onclick="moveButtonToTop(this);showNumber(2043); ;">כתיתה </button>
 <button onclick="moveButtonToTop(this);showNumber(2044); ;">כתמול שלשום</button>
 <button onclick="moveButtonToTop(this);showNumber(2045); ;">כתש</button>
-<button onclick="moveButtonToTop(this);showNumber(2046); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">לא אחת</button>
+<button class="letter-start" onclick="moveButtonToTop(this);showNumber(2046); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">לא אחת</button>
 <button onclick="moveButtonToTop(this);showNumber(2047); ;">לא בכדי</button>
 <button onclick="moveButtonToTop(this);showNumber(2048); ;">לא דובים ולא יער   </button>
 <button onclick="moveButtonToTop(this);showNumber(2049); ;">לא הניד עפעף   </button>
@@ -2371,7 +2379,7 @@
 <button onclick="moveButtonToTop(this);showNumber(2196); ;">לשם שמיים   </button>
 <button onclick="moveButtonToTop(this);showNumber(2197); ;">לשרש</button>
 <button onclick="moveButtonToTop(this);showNumber(2198); ;">לתת</button>
-<button onclick="moveButtonToTop(this);showNumber(2199); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">מאודה</button>
+<button class="letter-start" onclick="moveButtonToTop(this);showNumber(2199); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">מאודה</button>
 <button onclick="moveButtonToTop(this);showNumber(2200); ;">מאוויים</button>
 <button onclick="moveButtonToTop(this);showNumber(2201); ;">מאוזולאון</button>
 <button onclick="moveButtonToTop(this);showNumber(2202); ;">מאי נפקא מנה</button>
@@ -2677,7 +2685,7 @@
 <button onclick="moveButtonToTop(this);showNumber(2502); ;">מתי מספר (מתי מעט)</button>
 <button onclick="moveButtonToTop(this);showNumber(2503); ;">מתרס</button>
 <button onclick="moveButtonToTop(this);showNumber(2504); ;">מתת</button>
-<button onclick="moveButtonToTop(this);showNumber(2505); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">נא</button>
+<button class="letter-start" onclick="moveButtonToTop(this);showNumber(2505); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">נא</button>
 <button onclick="moveButtonToTop(this);showNumber(2506); ;"> נאד</button>
 <button onclick="moveButtonToTop(this);showNumber(2507); ;"> נאדר</button>
 <button onclick="moveButtonToTop(this);showNumber(2508); ;"> נאחז בקש</button>
@@ -2836,7 +2844,7 @@
 <button onclick="moveButtonToTop(this);showNumber(2661); ;"> נתן עיניו ב </button>
 <button onclick="moveButtonToTop(this);showNumber(2662); ;"> נתעב </button>
 <button onclick="moveButtonToTop(this);showNumber(2663); ;"> נתפס בקלקלתו</button>
-<button onclick="moveButtonToTop(this);showNumber(2664); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">סגנון</button>
+<button class="letter-start" onclick="moveButtonToTop(this);showNumber(2664); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">סגנון</button>
 <button onclick="moveButtonToTop(this);showNumber(2665); ;">סדן</button>
 <button onclick="moveButtonToTop(this);showNumber(2666); ;">סוֹרָג</button>
 <button onclick="moveButtonToTop(this);showNumber(2667); ;">סובייקטיבי</button>
@@ -2894,7 +2902,7 @@
 <button onclick="moveButtonToTop(this);showNumber(2719); ;">סר חנו</button>
 <button onclick="moveButtonToTop(this);showNumber(2720); ;">סריג</button>
 <button onclick="moveButtonToTop(this);showNumber(2721); ;">סרן</button>
-<button onclick="moveButtonToTop(this);showNumber(2722); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">עב</button>
+<button class="letter-start" onclick="moveButtonToTop(this);showNumber(2722); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">עב</button>
 <button onclick="moveButtonToTop(this);showNumber(2723); ;">עבדקן</button>
 <button onclick="moveButtonToTop(this);showNumber(2724); ;">עבוט</button>
 <button onclick="moveButtonToTop(this);showNumber(2725); ;">עבורה של עיר</button>
@@ -3014,7 +3022,7 @@
 <button onclick="moveButtonToTop(this);showNumber(2839); ;">עתודה</button>
 <button onclick="moveButtonToTop(this);showNumber(2840); ;">עתיר</button>
 <button onclick="moveButtonToTop(this);showNumber(2841); ;">עתק</button>
-<button onclick="moveButtonToTop(this);showNumber(2842); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">פאון</button>
+<button class="letter-start" onclick="moveButtonToTop(this);showNumber(2842); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">פאון</button>
 <button onclick="moveButtonToTop(this);showNumber(2843); ;">פארה</button>
 <button onclick="moveButtonToTop(this);showNumber(2844); ;">פג</button>
 <button onclick="moveButtonToTop(this);showNumber(2845); ;">פגניות</button>
@@ -3139,7 +3147,7 @@
 <button onclick="moveButtonToTop(this);showNumber(2964); ;">פתח בכד וסיים בחבית</button>
 <button onclick="moveButtonToTop(this);showNumber(2965); ;">פתחון פה</button>
 <button onclick="moveButtonToTop(this);showNumber(2966); ;">פתית</button>
-<button onclick="moveButtonToTop(this);showNumber(2967); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">צבא</button>
+<button class="letter-start" onclick="moveButtonToTop(this);showNumber(2967); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">צבא</button>
 <button onclick="moveButtonToTop(this);showNumber(2968); ;">צבה</button>
 <button onclick="moveButtonToTop(this);showNumber(2969); ;">צבור</button>
 <button onclick="moveButtonToTop(this);showNumber(2970); ;">צביר</button>
@@ -3192,7 +3200,7 @@
 <button onclick="moveButtonToTop(this);showNumber(3017); ;">צרוף</button>
 <button onclick="moveButtonToTop(this);showNumber(3018); ;">צרור</button>
 <button onclick="moveButtonToTop(this);showNumber(3019); ;">צרות עין</button>
-<button onclick="moveButtonToTop(this);showNumber(3020); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">קב ונקי</button>
+<button class="letter-start" onclick="moveButtonToTop(this);showNumber(3020); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">קב ונקי</button>
 <button onclick="moveButtonToTop(this);showNumber(3021); ;">קבס</button>
 <button onclick="moveButtonToTop(this);showNumber(3022); ;">קדורני</button>
 <button onclick="moveButtonToTop(this);showNumber(3023); ;">קדחתנות</button>
@@ -3297,7 +3305,7 @@
 <button onclick="moveButtonToTop(this);showNumber(3122); ;">קש וגבבה</button>
 <button onclick="moveButtonToTop(this);showNumber(3123); ;">קשה עורף</button>
 <button onclick="moveButtonToTop(this);showNumber(3124); ;">קשר כתרים</button>
-<button onclick="moveButtonToTop(this);showNumber(3125); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">ראה עין בעין</button>
+<button class="letter-start" onclick="moveButtonToTop(this);showNumber(3125); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">ראה עין בעין</button>
 <button onclick="moveButtonToTop(this);showNumber(3126); ;">רבבה</button>
 <button onclick="moveButtonToTop(this);showNumber(3127); ;">רבותא</button>
 <button onclick="moveButtonToTop(this);showNumber(3128); ;">רביבים (ביחיד: רביב)</button>
@@ -3368,7 +3376,7 @@
 <button onclick="moveButtonToTop(this);showNumber(3193); ;">רש</button>
 <button onclick="moveButtonToTop(this);showNumber(3194); ;">רשף</button>
 <button onclick="moveButtonToTop(this);showNumber(3195); ;">רתת</button>
-<button onclick="moveButtonToTop(this);showNumber(3196); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">שאה</button>
+<button class="letter-start" onclick="moveButtonToTop(this);showNumber(3196); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">שאה</button>
 <button onclick="moveButtonToTop(this);showNumber(3197); ;">שאון</button>
 <button onclick="moveButtonToTop(this);showNumber(3198); ;">שאור שבעיסה</button>
 <button onclick="moveButtonToTop(this);showNumber(3199); ;">שאט נפש</button>
@@ -3466,7 +3474,7 @@
 <button onclick="moveButtonToTop(this);showNumber(3291); ;">שת</button>
 <button onclick="moveButtonToTop(this);showNumber(3292); ;">שת לבו</button>
 <button onclick="moveButtonToTop(this);showNumber(3293); ;">שתת</button>
-<button onclick="moveButtonToTop(this);showNumber(3294); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">תק פרסה</button>
+<button class="letter-start" onclick="moveButtonToTop(this);showNumber(3294); ;"style=" font-weight: bold; color: red; background-color: lightgrey; border-radius: 18px;">תק פרסה</button>
 <button onclick="moveButtonToTop(this);showNumber(3295); ;">תאב</button>
 <button onclick="moveButtonToTop(this);showNumber(3296); ;">תאולוגיה</button>
 <button onclick="moveButtonToTop(this);showNumber(3297); ;">תבל</button>
