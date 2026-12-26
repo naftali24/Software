@@ -116,17 +116,22 @@ button:hover:not(:disabled),.primary:hover:not(:disabled){background:linear-grad
 @media(max-width:760px){.heading h1{font-size:clamp(21px,4.75vw,29px)}.question{font-size:clamp(19px,5.2vw,23px)}.answer{font-size:1.08rem;font-weight:700}}
 @media(max-width:360px){.heading h1{font-size:21px}.question{font-size:1.12rem}.answer{font-size:1.05rem}}
 
-/* Navigation arrows and compact two-colour score. */
-.questionNav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(6px,2vw,16px)}
-.arrowOnly{min-height:54px;padding:.22rem .6rem;border-radius:11px}
-.arrowOnly .chevron{font-size:2rem;font-weight:900;line-height:1}
-.questionNav .score{display:flex;flex-wrap:nowrap;gap:.36rem;align-items:center;justify-content:center;margin:0;white-space:nowrap;min-width:86px;padding:.42rem .7rem;background:transparent;border:0;border-radius:0;line-height:1.15;font-variant-numeric:tabular-nums}
-.questionNav .score strong{font-size:clamp(1.4rem,4vw,1.8rem);font-weight:800}
+/* Compact vertical arrows, GPT and two-colour score on one line. */
+.questionNav{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:clamp(5px,2vw,13px);width:100%;max-width:410px;margin-inline:auto;min-width:0}
+.questionNav .arrowOnly{display:grid;place-items:center;flex:0 0 46px;width:46px;min-width:46px;max-width:46px;height:48px;min-height:48px;padding:3px;border-radius:9px;line-height:1}
+.arrowOnly .chevron{font-size:2rem;font-weight:900;line-height:1;display:grid;place-items:center}
+@supports(clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)){
+.arrowOnly .chevron{font-size:0;width:36px;height:36px}
+.arrowOnly .chevron::before{content:"";display:block;width:36px;height:36px;background:currentColor;clip-path:polygon(50% 0%,100% 45%,77% 45%,77% 100%,23% 100%,23% 45%,0% 45%)}
+.arrowDown .chevron::before{transform:rotate(180deg)}
+}
+.questionNav .score{display:flex;flex:0 1 auto;flex-wrap:nowrap;gap:.25rem;align-items:center;justify-content:center;margin:0;white-space:nowrap;min-width:0;padding:.25rem .2rem;background:transparent;border:0;border-radius:0;line-height:1.15;font-variant-numeric:tabular-nums}
+.questionNav .score strong{font-size:clamp(1.35rem,4vw,1.75rem);font-weight:800}
 .questionNav .score #scoreCorrect{color:#63eb8d}
 .questionNav .score #scoreTotal{color:#ff7777}
-.questionNav .score .scoreDivider{color:#ffe9b0;font-size:1.25rem;font-weight:600}
-.gptButton{font-size:1.15rem!important;font-weight:900;min-width:86px;letter-spacing:.035em}
-@media(max-width:400px){.arrowOnly{min-height:48px}.arrowOnly .chevron{font-size:1.8rem}.questionNav .score{padding:.3rem .4rem;min-width:74px;gap:.25rem}.questionNav .score strong{font-size:1.45rem}}
+.questionNav .score .scoreDivider{color:#ffe9b0;font-size:1.15rem;font-weight:600}
+.questionNav .gptButton{flex:0 0 auto;font-size:1.15rem!important;font-weight:900;min-width:64px;min-height:44px;padding:.4rem .5rem;letter-spacing:.035em}
+@media(max-width:360px){.questionNav{gap:5px}.questionNav .arrowOnly{flex-basis:44px;width:44px;min-width:44px;max-width:44px}.questionNav .gptButton{min-width:60px}.questionNav .score strong{font-size:1.35rem}}
 </style>
 </head>
 <body>
@@ -145,11 +150,11 @@ button:hover:not(:disabled),.primary:hover:not(:disabled){background:linear-grad
 </div>
 <div class="bottomActions">
 <div class="questionNav">
-<button id="prev" class="navButton arrowOnly" type="button" aria-label="שאלה קודמת" title="שאלה קודמת"><span class="chevron" aria-hidden="true">❯</span></button>
+<button id="prev" class="navButton arrowOnly arrowUp" type="button" aria-label="שאלה קודמת" title="שאלה קודמת"><span class="chevron" aria-hidden="true">⬆︎</span></button>
+<button id="askAI" class="small gptButton" title="הרחבה באמצעות ChatGPT" aria-label="הרחבה באמצעות GPT">GPT</button>
 <div class="score" id="scoreCounter" role="status" aria-live="polite" dir="ltr" aria-label="0 תשובות נכונות מתוך 10 שאלות"><strong id="scoreCorrect">0</strong><span class="scoreDivider" aria-hidden="true">/</span><strong id="scoreTotal">10</strong></div>
-<button id="next" class="navButton primary arrowOnly" type="button" aria-label="שאלה הבאה" title="שאלה הבאה"><span class="chevron" aria-hidden="true">❮</span></button>
+<button id="next" class="navButton primary arrowOnly arrowDown" type="button" aria-label="שאלה הבאה" title="שאלה הבאה"><span class="chevron" aria-hidden="true">⬇︎</span></button>
 </div>
-<div class="leftTools"><button id="askAI" class="small gptButton" title="הרחבה באמצעות ChatGPT" aria-label="הרחבה באמצעות GPT">GPT</button></div>
 </div>
 </div>
 <section class="panel result hidden" id="resultView"><h2>סיכום החידון</h2><div class="big" id="bigScore"></div><p id="resultText"></p><div class="resultBtns"><button id="retryWrong" class="primary">חזור על הטעויות</button><button id="resume" class="ghost">חזרה לחידון</button><button id="newQuiz">חידון חדש ↻</button></div><div id="resultList" class="resultList"></div></section>
