@@ -136,9 +136,9 @@ const quizStates=Object.create(null);
 const alphabet=['א','ב','ג','ד'];
 function mix(){let a=[0,1,2,3];for(let i=3;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function setTitle(){
- const label='חידון מדעי — '+DATA.number;
- $('quizTitle').textContent=DATA.number===77?label:label+' · '+DATA.sourceDate;
- $('quizNote').hidden=!DATA.substitute;document.title='מדע בראש — חידון '+DATA.number;
+ const label=DATA.label;
+ $('quizTitle').textContent=label;
+ $('quizNote').hidden=!DATA.substitute;document.title='מדע בראש — '+label;
 }
 function updateMenu(){const list=$('quizChoices');list.replaceChildren();
  const sorted=[...QUIZZES].sort((a,b)=>a.number-b.number);
