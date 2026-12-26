@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120b04">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="מדע בראש">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>מדע בראש — חידון 77</title>
+<style>
+:root{--bg:#0e192e;--panel:#14253f;--panel2:#1b3150;--ivory:#fff5df;--gold:#edca78;--gold2:#ffe5a1;--mute:#bac8d9;--line:#3c5270;--blue:#9cdfef;--ok:#b2e8c4;--bad:#ffc1b8;font-family:Arial,"Segoe UI",sans-serif;font-size:19px}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ivory)}body{background:radial-gradient(ellipse at 90% 0,#253e5b 0,transparent 52%),var(--bg);line-height:1.5}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:var(--ivory);border:1px solid var(--line);border-radius:11px;padding:.55rem .8rem;background:var(--panel2);min-height:44px;cursor:pointer;touch-action:manipulation}button:hover:not(:disabled){background:#2b4668;border-color:#b69b62}button:disabled{opacity:.42;cursor:default}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}a{color:var(--blue)}.gold{color:var(--gold)}.primary{background:var(--gold);color:#182438;border-color:var(--gold);font-weight:bold}.primary:hover:not(:disabled){background:var(--gold2);color:#14243d}.small{font-size:.86rem;padding:.45rem .68rem}.ghost{background:transparent}.wrap{width:min(1200px,100%);margin:0 auto;padding:0 1rem}.top{border-bottom:1px solid #806d4355;background:#101b31ec;position:sticky;top:0;z-index:4;backdrop-filter:blur(10px)}.top .wrap{display:flex;align-items:center;gap:.75rem;justify-content:space-between;padding:.65rem 1rem}.brand{display:flex;gap:.6rem;align-items:center;color:var(--gold);font-size:1.25rem;font-weight:bold;white-space:nowrap}.brandmark{border:1px solid #c4a66b80;background:#233954;border-radius:10px;display:grid;place-items:center;width:2.3rem;height:2.3rem;font-size:1.35rem}.tools{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}.tools button{min-height:38px}.app{padding-top:1.05rem;padding-bottom:1.4rem}.heading{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:.65rem}.heading h1{font-size:clamp(1.4rem,3vw,2rem);color:var(--gold);margin:0;line-height:1.25}.heading p{margin:0;color:var(--mute);font-size:.88rem}.score{background:#12243c;border:1px solid #c5a46266;border-radius:14px;display:flex;gap:.8rem;align-items:center;padding:.55rem .8rem;white-space:nowrap}.score strong{font-size:1.25rem;color:var(--gold)}.score span{color:var(--mute);font-size:.85rem}.progress{height:6px;border-radius:10px;background:#293d56;overflow:hidden;margin:.6rem 0 .8rem}.progress i{display:block;height:100%;background:linear-gradient(90deg,#9f814e,var(--gold2));transition:width .25s}.navstrip{display:grid;grid-template-columns:auto 1fr auto;gap:.65rem;align-items:center;margin-bottom:.9rem}.arrow{font-size:1.5rem;min-width:2.9rem;line-height:1;color:var(--gold)}.pages{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.35rem}.page{padding:.3rem .1rem;min-height:38px;color:var(--mute);font-size:.92rem}.page.active{border-color:var(--gold);color:#131e35;background:var(--gold);font-weight:bold}.page.good:not(.active){background:#244535;border-color:#628d6c;color:var(--ok)}.page.bad:not(.active){background:#50343b;border-color:#bb7469;color:var(--bad)}.panel{background:#152741;border:1px solid #495c76;border-radius:19px;box-shadow:0 20px 45px #0003;overflow:hidden}.qLayout{display:grid;grid-template-columns:minmax(0,1.37fr) minmax(0,1fr);gap:0;align-items:start}.qContent{padding:1.2rem}.qHeader{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}.topic{font-size:.91rem;color:var(--blue);font-weight:bold}.qStatus{font-size:.88rem;color:var(--mute)}.question{font-size:clamp(1.38rem,3vw,1.9rem);line-height:1.34;color:var(--gold2);margin:.55rem 0 1rem}.answers{display:grid;gap:.55rem}.answer{display:flex;gap:.7rem;text-align:right;align-items:center;width:100%;padding:.72rem .8rem;min-height:3.2rem;background:#1d3452;border-color:#4e6380;font-size:1.04rem;line-height:1.38}.answer .mark{display:grid;place-items:center;min-width:1.85rem;height:1.85rem;border:1px solid #9c8b64;background:#10233b;border-radius:6px;color:var(--gold);font-size:.9rem;font-weight:bold}.answer.correct{background:#234938;border-color:#86bf96;color:var(--ok)}.answer.incorrect{background:#52313d;border-color:#db8c86;color:var(--bad)}.answer:disabled{opacity:1;cursor:default}.answer.unchosen{opacity:.77}.imageBox{border-right:1px solid #435875;background:#101f34;padding:1rem;min-height:100%;align-self:stretch;display:flex;flex-direction:column;gap:.6rem}.imageFrame{width:100%;aspect-ratio:16/10;background:#0a1527;display:grid;place-items:center;border:1px solid #9e865345;border-radius:13px;overflow:hidden}.imageFrame img{width:100%;height:100%;object-fit:contain;display:block}.imageFrame .fallback{display:none;padding:1.25rem;text-align:center;color:var(--mute);font-size:.95rem}.imageFrame.failed img{display:none}.imageFrame.failed .fallback{display:block}.imageFoot{display:flex;justify-content:space-between;gap:.5rem;align-items:center;flex-wrap:wrap;color:var(--mute);font-size:.8rem}.imageFoot a{font-size:.84rem}.explain{border-top:1px solid #455971;padding:1rem 1.2rem;background:#101f35;color:var(--ivory)}.explainBox{padding:.85rem 1rem;border:1px solid #64728a;border-radius:12px;background:#1a304b}.explainBox h2{margin:0 0 .45rem;color:var(--gold);font-size:1.12rem}.explainBox p{margin:0;line-height:1.58;color:#f4f0e7}.explainBox .ok{color:var(--ok)}.explainBox .wrong{color:var(--bad)}.explainBox .correctAnswer{font-size:1.02rem;font-weight:bold;color:var(--gold2);margin-bottom:.5rem}.bottomActions{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}.leftTools{display:flex;gap:.4rem;flex-wrap:wrap}.source{margin:1rem 0 0;text-align:center;color:var(--mute);font-size:.84rem}.source a{color:var(--blue)}.result{padding:1.4rem;text-align:center}.result h2{font-size:1.65rem;color:var(--gold);margin:.2rem 0}.result .big{font-size:3.25rem;color:var(--gold2);font-weight:bold;line-height:1.1;margin:.5rem}.result p{color:var(--mute)}.resultBtns{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin:.8rem 0}.resultList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;text-align:right}.resultItem{padding:.8rem;border:1px solid var(--line);border-radius:10px;background:#1b304d;display:flex;justify-content:space-between;gap:.4rem;align-items:center}.resultItem strong{color:var(--gold2);display:block}.resultItem span{color:var(--mute);font-size:.84rem}.resultItem .review{font-size:.8rem}.hidden,[hidden]{display:none!important}@media(max-width:760px){:root{font-size:17px}.wrap{padding:0 .65rem}.top .wrap{padding:.55rem .65rem;flex-wrap:wrap;gap:.4rem}.brand{font-size:1.1rem}.tools{gap:.25rem}.tools button{padding:.4rem .5rem;font-size:.82rem}.tools .fullText{display:none}.app{padding-top:.7rem}.heading{gap:.4rem}.heading h1{font-size:1.45rem}.score{padding:.35rem .6rem}.score strong{font-size:1.1rem}.score span{font-size:.78rem}.navstrip{gap:.3rem;margin-bottom:.6rem}.pages{gap:.2rem}.page{min-height:35px;font-size:.82rem}.arrow{font-size:1.25rem;min-width:2rem;padding:.35rem}.qLayout{display:flex;flex-direction:column}.imageBox{order:0;border-right:none;border-bottom:1px solid var(--line);padding:.6rem;width:100%;min-height:0;gap:.35rem}.imageFrame{aspect-ratio:16/7;max-height:190px}.qContent{order:1;width:100%;padding:.85rem}.question{font-size:1.35rem;margin:.45rem 0 .8rem}.answer{font-size:1rem;min-height:3rem;padding:.65rem .7rem}.explain{padding:.7rem .85rem}.resultList{grid-template-columns:1fr}.bottomActions .primary{flex:1}.bottomActions{align-items:stretch}.source{font-size:.76rem}.imageFoot{font-size:.75rem}.imageFoot a{font-size:.75rem}}@media(max-width:400px){.brandmark{width:1.9rem;height:1.9rem}.tools button{font-size:.78rem}.page{font-size:.75rem;min-height:31px}.question{font-size:1.25rem}.qContent{padding:.7rem}}
+
+/* Bible project palette, streamlined responsive layout. */
+:root{color-scheme:dark;--bg:#120b04;--panel:#21170d;--panel2:#2b1d0e;--ivory:#fff;--gold:#ffd85b;--gold2:#fff3a9;--mute:#ddd4c1;--line:#805b17;--blue:#bfe7ff;--ok:#82e89a;--bad:#ff9c9c}
+html,body{background:#120b04;color:var(--ivory);width:100%;max-width:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-wrap:break-word}
+body{background:radial-gradient(ellipse at 18% 0%,#392409 0%,#120b04 48%,#090602 100%);min-height:100vh}
+@supports(min-height:100dvh){body{min-height:100dvh}}
+.top{position:-webkit-sticky;position:sticky;top:0;background:#0d0803f5;border-color:#805b17;backdrop-filter:none;padding-top:env(safe-area-inset-top,0px)}
+.wrap{width:min(1200px,100%);min-width:0;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.top .wrap{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.app{padding-top:.65rem;padding-bottom:calc(1rem + env(safe-area-inset-bottom,0px))}
+.brand{color:#ffd95e;text-shadow:0 2px #6d3d00}
+.brandmark{color:#241300;background:linear-gradient(#fff1a6,#d99a16);border:1px solid #8b5d00}
+button{touch-action:manipulation;min-height:44px;max-width:100%;background:linear-gradient(#ffe788,#d99a16);color:#241300;border-color:#8b5d00;box-shadow:0 2px #6c4300;font-weight:bold}
+button:hover:not(:disabled),.primary:hover:not(:disabled){background:linear-gradient(#fff5b4,#efb726);color:#241300;border-color:#ffe778}
+.primary{background:linear-gradient(#ffe788,#d99a16);color:#241300;border-color:#8b5d00}
+.ghost{background:#2b1d0e;color:#ffe99b;border-color:#805b17;box-shadow:none}
+.heading{margin-bottom:.6rem}.heading h1{color:#ffd95e;text-shadow:0 2px #6d3d00;font-size:clamp(25px,5vw,36px)}
+.panel{background:linear-gradient(135deg,#25170c,#150d06);border:1px solid #805b17;border-radius:17px}
+.qLayout{min-width:0;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.qContent,.imageBox{min-width:0}
+.qContent{padding:1rem}
+.topic{color:#86cfff}.question{color:#fff3a9}
+.answer{background:#21170d;border-color:#805b17;color:#f1e5c8;box-shadow:none;white-space:normal;font-weight:normal;min-height:49px}
+.answer:hover:not(:disabled){background:#39270f;color:#fff3a9}
+.answer .mark{background:linear-gradient(#ffe77c,#d99500);color:#241300;border:1px solid #7e5200}
+.answer.correct{background:#183e25;border-color:#82e89a;color:#e1ffe6}
+.answer.correct .mark{background:#27964a;color:#fff}
+.answer.incorrect{background:#4b211a;border-color:#ff9d8f;color:#ffd4cc}
+.answer.incorrect .mark{background:#d83f2f;color:#fff}
+.imageBox{background:#080502;border-color:#805b17;padding:.7rem;gap:0;min-height:0}
+.imageFrame{position:relative;display:block;width:100%;aspect-ratio:auto;max-height:none;border:2px solid #d89b18;background:#080502;border-radius:12px;overflow:hidden}
+.imageFrame::before{content:"";display:block;padding-top:calc(62.5% + 70px)}
+.imageFrame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.imageFrame.failed img{display:none}
+.imageFrame .fallback{position:absolute;inset:0;display:none;padding:1rem;place-items:center;text-align:center}
+.imageFrame.failed .fallback{display:grid}
+.explain{background:#100a04;border-color:#805b17;padding:.85rem 1rem}
+.explainBox{background:#21170d;border-color:#805b17}
+.explainBox h2{color:#ffd85b}.explainBox p{color:#fff3a9}
+.explainBox .correctAnswer{color:#ffe99b}.explainBox .ok{color:#82e89a}.explainBox .wrong{color:#ff9c9c}
+.bottomActions{display:grid;grid-template-columns:minmax(0,1fr);gap:.55rem;margin-top:.75rem}
+.questionNav{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;min-width:0}
+.navButton{display:flex;gap:.4rem;align-items:center;justify-content:center;min-height:48px;font-size:1.05rem}
+.navButton .chevron{font-size:1.75rem;line-height:1}
+.leftTools{justify-content:center;gap:.4rem;flex-wrap:wrap}
+.leftTools button{min-height:44px}
+.score{margin-top:.65rem;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.4rem .65rem;background:#21170d;border:1px solid #805b17;border-radius:12px;padding:.6rem .75rem;white-space:normal;text-align:center}
+.score strong{color:#ffe99b;font-size:1.18rem}.score span{color:#ddd4c1}
+.resultItem{background:#21170d;border-color:#805b17}.resultItem strong{color:#fff3a9}
+.result p,.resultItem span{color:#ddd4c1}
+@media(max-width:760px){
+ :root{font-size:17px}
+ .top .wrap{padding-top:.45rem;padding-bottom:.45rem}
+ .brand{font-size:1.08rem}
+ .qLayout{display:flex;flex-direction:column}
+ .imageBox{order:0;width:100%;border-right:0;border-bottom:1px solid #805b17;padding:.5rem}
+ .imageFrame{max-height:260px}
+ .imageFrame::before{padding-top:calc(43.75% + 70px)}
+ .qContent{order:1;width:100%;padding:.72rem}
+ .question{font-size:clamp(20px,5.7vw,25px);line-height:1.38}
+ .answer{font-size:1rem}
+ .leftTools button{font-size:.83rem;padding:.45rem .5rem}
+ .score{padding:.5rem}
+ .resultList{grid-template-columns:1fr}
+}
+@media(max-width:360px){
+ .brandmark{width:1.8rem;height:1.8rem}.brand{font-size:1rem}
+ .qContent{padding:.58rem}.question{font-size:1.24rem}
+ .answer{padding:.6rem .55rem}.answer .mark{min-width:1.65rem;width:1.65rem;height:1.65rem}
+ .leftTools{gap:.25rem}.leftTools button{font-size:.78rem;padding:.42rem}
+ .score span{font-size:.8rem}
+}
+@media(orientation:landscape) and (max-height:540px){.top{position:relative}.imageFrame{max-height:300px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="brand"><span class="brandmark" aria-hidden="true">✦</span>מדע בראש</div><div class="tools"><button id="restart" class="small ghost" title="התחלה מחדש">↻ מחדש</button></div></div></header>
+<main class="wrap app">
+<div class="heading"><h1>חידון מדעי — 77</h1></div>
+
+<div id="quizView">
+
+<div class="panel">
+<div class="qLayout">
+<div class="qContent"><div class="qHeader"><span id="topic" class="topic"></span></div><h2 id="question" class="question" tabindex="-1"></h2><div id="answers" class="answers" role="group" aria-label="אפשרויות תשובה"></div></div>
+<div class="imageBox"><div id="imageAnchor" class="imageFrame"><img id="image" alt="תמונת החידון המקורי" referrerpolicy="no-referrer"><div class="fallback">התמונה אינה זמינה כרגע.</div></div></div>
+</div>
+<div id="explainSection" class="explain" hidden><div class="explainBox" aria-live="polite"><h2 id="feedbackTitle"></h2><p id="correctAnswer" class="correctAnswer"></p><p id="explanation"></p></div></div>
+</div>
+<div class="bottomActions">
+<div class="questionNav"><button id="prev" class="navButton" aria-label="שאלה קודמת"><span class="chevron">›</span> הקודמת</button><button id="next" class="navButton primary">הבאה <span class="chevron">‹</span></button></div>
+<div class="leftTools"><button id="askAI" class="small" title="הרחבה באמצעות ChatGPT">🤖 הרחב בעזרת AI</button><button id="reveal" class="small ghost">גלה תשובה</button><button id="resultBtn" class="small ghost">סיכום</button></div>
+</div>
+<div class="score" aria-live="polite"><strong id="score" dir="ltr">0 / 0</strong><span>נכונות</span><span id="answered">0 מתוך 10 נענו</span></div>
+</div>
+<section class="panel result hidden" id="resultView"><h2>סיכום החידון</h2><div class="big" id="bigScore"></div><p id="resultText"></p><div class="resultBtns"><button id="retryWrong" class="primary">חזור על הטעויות</button><button id="resume" class="ghost">חזרה לשאלות</button><button id="newQuiz">חידון חדש ↻</button></div><div id="resultList" class="resultList"></div></section>
+
+</main>
+<script>
+'use strict';
+const DATA={"title":"מדע בראש — חידון 77","sourceTitle":"שטיפת מוח 77 — מכון דוידסון","sourceUrl":"https://davidson.org.il/read-experience/שטיפת-מוח/מה-זה-שביט-שטיפת-מוח-77/","sourceAuthor":"איתי נבו","sourceDate":"2019-04-05","note":"נושאים ועובדות מתוך החידון המקורי; שאלות, אפשרויות והסברים בניסוח עצמאי. כתובות התמונות מפנות אל התמונות המקוריות המתארחות ב-Riddle, ללא העתקת הקבצים.","questions":[{"id":1,"category":"חלל","topic":"שביטים","question":"איזה גוף במערכת השמש עשוי לפתח זנב מרהיב בהתקרבו לשמש?","answers":["לוויין מלאכותי שמחזיר את אור השמש","גוף קטן העשוי קרח, אבק וסלע ומקיף את השמש","כוכב לכת בעל אטמוספרה סמיכה","גלקסיה קטנה החולפת ליד מערכת השמש"],"correctIndex":1,"explanation":"שביט כולל חומרים קפואים, אבק וסלעים. כאשר הוא מתחמם בקרבת השמש, חלק מהקרח עובר ישירות לגז ומשחרר אבק. קרינת השמש ורוח השמש יוצרות הילה וזנבות שיכולים להתארך למיליוני קילומטרים. מסלולם של שביטים רבים אליפטי מאוד.","imageUrl":"https://cdn.riddle.com/embeds/v3/images/transformed/q_80/11a/11ac08ad9d9d56358e726b568fffb457.webp"},{"id":2,"category":"ביולוגיה","topic":"חומצות אמינו","question":"כאשר חומצות אמינו נקשרות ויוצרות שרשרת המתקפלת לצורה מוגדרת, איזה סוג מולקולה מתקבל?","answers":["תאית","חלבון","DNA","טריגליצריד"],"correctIndex":1,"explanation":"את רוב החלבונים מרכיבים עשרים סוגים נפוצים של חומצות אמינו. בכל אחת יש קבוצות אמינו וקרבוקסיל וקבוצת צד שונה. הרצף שלהן בשרשרת משפיע על התקפלותה ועל אופן פעולת החלבון, למשל כאנזים או כרכיב מבני.","imageUrl":"https://cdn.riddle.com/embeds/v3/images/transformed/q_80/672/6725cfd3499086f23bec938cd5edcb89.webp"},{"id":3,"category":"זואולוגיה","topic":"שפיריות","question":"איזה תיאור מתאים למערכת הכנפיים של שפירית בוגרת?","answers":["זוג קדמי וזוג אחורי של כנפיים","זוג אחד בלבד של כנפיים פעילות","שלושה זוגות כנפיים","כנפיים קדמיות בלבד וכנפיות מנוונות מאחור"],"correctIndex":0,"explanation":"לשפירית ארבע כנפיים, בשני זוגות. היא יכולה לשלוט בתנועת הזוגות באופן נפרד, וכך לבצע ריחוף, שינויי כיוון חדים ותמרונים מהירים. אחד המינים הנודדים שנצפו גם בישראל הוא הסיירן הנודד.","imageUrl":"https://cdn.riddle.com/embeds/v3/images/transformed/q_80/c61/c618175852fafcac4cad42d9aa7c2cc3.webp"},{"id":4,"category":"חלל","topic":"מכתשים בירח","question":"מדוע פני הירח שומרים עדויות רבות יותר לפגיעות עתיקות לעומת פני כדור הארץ?","answers":["המטאוריטים מגיעים כמעט רק לירח","המכתשים בירח נוצרים מגלי ים","על כדור הארץ תהליכי סחיפה והתחדשות הקרום מעלימים מכתשים","השדה המגנטי של כדור הארץ הודף את כל הגופים הסלעיים"],"correctIndex":2,"explanation":"הגודל והכבידה של כדור הארץ מושכים אליו גופים חלליים, אך בליה, מים זורמים, כיסוי במשקעים ופעילות גאולוגית מטשטשים או מעלימים מכתשים. בירח אין גשם, רוחות אטמוספריות או טקטוניקת לוחות כמו בכדור הארץ, ולכן תוואי פגיעה עתיקים יכולים להישמר זמן עצום.","imageUrl":"https://cdn.riddle.com/embeds/v3/images/transformed/q_80/253/2535f5ad06d64b7df12a4afe2ce7f088.webp"},{"id":5,"category":"הנדסה וחלל","topic":"חללית בראשית","question":"כדי לכוון את החללית בראשית במרחב, באיזה מידע עוקב הכוכבים נעזר?","answers":["לחץ הגז במכלי הדלק","מדידות רטט ממנוע החללית","דפוסי הכוכבים הנראים במצלמות","שעת היממה בכדור הארץ בלבד"],"correctIndex":2,"explanation":"עוקב כוכבים הוא חיישן אופטי שמצלם חלק מהשמיים ומזהה את דפוסי הכוכבים באמצעות קטלוג. התאמת התמונה למיקום הכוכבים הידוע מאפשרת לחשב את האוריינטציה של החללית, כלומר לאיזה כיוון היא פונה. הנתון מסייע למערכת בקרת הכיוון.","imageUrl":"https://cdn.riddle.com/embeds/v3/images/transformed/q_80/f0b/f0b5b60f84c99d17d719ad2539945041.webp"},{"id":6,"category":"רפואה וטכנולוגיה","topic":"טומוגרפיה ממוחשבת","question":"באיזו דרך סריקת CT יוצרת תמונות חתך של פנים הגוף?","answers":["על ידי רישום הקול הנפלט מהגוף","על ידי צילום אור נראה מפני העור בלבד","על ידי מדידת חום הגוף בלבד","על ידי שחזור ממוחשב של מדידות קרני רנטגן מכיוונים רבים"],"correctIndex":3,"explanation":"בבדיקת CT מקור קרינת רנטגן וגלאים אוספים מדידות מזוויות שונות סביב הגוף. אלגוריתמים מחשבים את מבנה הרקמות בחתכים, ומהם אפשר גם להרכיב תצוגות תלת־ממדיות. כך מתקבלת הדמיה של מבנים פנימיים.","imageUrl":"https://cdn.riddle.com/embeds/v3/images/transformed/q_80/e42/e42de08756ae09b962c39325f745ee4a.webp"},{"id":7,"category":"מחשבים","topic":"ASCII","question":"מה מאפשר תקן ASCII למחשב לעשות?","answers":["לזהות עצמים בצילום ללא תוכנה נוספת","לייצג אותיות, ספרות וסימני פיסוק באמצעות ערכים מספריים","לדחוס תמונות צבע ללא אובדן איכות","לחשב את מיקומם של לוויינים"],"correctIndex":1,"explanation":"ASCII הוא קידוד תווים בן שבע סיביות, ובו 128 ערכים אפשריים. לדוגמה, האות A מיוצגת במספר 65 וסימן השאלה במספר 63. כיום Unicode מאפשר ייצוג של תווים משפות רבות, ובהן עברית, ותווי ASCII הבסיסיים כלולים בו.","imageUrl":"https://cdn.riddle.com/embeds/v3/images/transformed/q_80/210/2102a03947a9673b869ca2dd63fba6a7.webp"},{"id":8,"category":"בוטניקה","topic":"צמחי זעתר","question":"אזוב מצוי, צתרה ורודה וקורנית מקורקפת מוכרים כצמחי תבלין. מה מאפיין את שלושתם?","answers":["בעליהם מצויות תרכובות בעלות ניחוח אופייני לזעתר","כל השלושה גדלים אך ורק במי ים","הם חסרי עלים לחלוטין","הם מפיקים חלבון חלבי מזרעיהם"],"correctIndex":0,"explanation":"שלושת הצמחים שייכים למשפחת השפתניים. הם מכילים שמנים נדיפים המעניקים להם ניחוח טיפוסי, ולעיתים משמשים כחומר צמחי בתערובות תבלינים המכונות זעתר. אזוב מצוי הוא צמח מוכר במיוחד בהקשר זה.","imageUrl":"https://cdn.riddle.com/embeds/v3/images/transformed/q_80/3a6/3a6b05e4eac1bb4a31a8a25c736abec9.webp"},{"id":9,"category":"כימיה והנדסה","topic":"מספר אוקטן","question":"כשמשווים בנזין בעל דירוג אוקטן שונה, מה מתאר המספר שעל משאבת הדלק?","answers":["כמות האנרגיה לליטר בלבד","אחוז הפחמן בדלק","כמות אדי המים המשתחררים בשריפה","עמידות הדלק לנקישות מנוע הנגרמות מהצתה עצמית לא מבוקרת"],"correctIndex":3,"explanation":"במנוע בנזין תערובת הדלק והאוויר נועדה להידלק באופן מבוקר. הצתה עצמית של חלק מן התערובת עלולה לגרום לנקישות. דירוג אוקטן גבוה מעיד על עמידות גדולה יותר לתופעה. דירוג 95 מתייחס להשוואה לתערובות ייחוס של איזו־אוקטן והפטאן בשיטת המדידה, ולא אומר בהכרח שהדלק מכיל 95% איזו־אוקטן.","imageUrl":"https://cdn.riddle.com/embeds/v3/images/transformed/q_80/d04/d042e587292acfa08882993fefb97294.webp"},{"id":10,"category":"זואולוגיה","topic":"ג׳יין גודול","question":"באיזו תגלית מחקרית ידועה ג׳יין גודול, שהחלה את מחקר השדה שלה בטנזניה?","answers":["זיהוי כוכב לכת חדש במערכת השמש","הדגמה ששימפנזים בטבע משתמשים בכלים","פיתוח תרופה ראשונה המבוססת על DNA","גילוי תופעת העל־מוליכות"],"correctIndex":1,"explanation":"ג׳יין גודול עקבה לאורך שנים אחר שימפנזים ביער גומבה בטנזניה. היא תיעדה שימוש בענפים ובכלים להשגת מזון, וכן יחסים חברתיים והתנהגות מורכבת בקבוצות. מחקריה שינו את האופן שבו חוקרים מבינים את הפרימטים ואת הדמיון ביניהם לאדם.","imageUrl":"https://cdn.riddle.com/embeds/v3/images/transformed/q_80/7d0/7d07e5df0e1961dbdc2d7ee26c3bafa2.webp"}]};const qs=DATA.questions;
+const $=id=>document.getElementById(id);
+let pos=0, responses={}, order={}, replay=null;
+const alphabet=['א','ב','ג','ד'];
+function mix(){let a=[0,1,2,3];for(let i=3;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function reset(){pos=0;responses={};order={};replay=null;for(const q of qs)order[q.id]=mix();openQuiz();render()}
+function counts(){let all=Object.values(responses);return {answered:all.length,correct:all.filter(r=>r.correct).length,revealed:all.filter(r=>r.revealed).length,wrong:all.filter(r=>!r.correct&&!r.revealed).length}}
+function stat(){const c=counts();$('score').textContent=c.correct+' / '+c.answered;$('answered').textContent=c.answered+' מתוך '+qs.length+' נענו'}
+function openQuiz(){$('quizView').classList.remove('hidden');$('resultView').classList.add('hidden')}
+function current(){return qs[pos]}
+function nav(){$('prev').disabled=pos===0}
+function render(){const q=current(),r=responses[q.id];nav();stat();$('topic').textContent=q.category+' · '+q.topic;$('question').textContent=q.question;let a=$('answers');a.replaceChildren();order[q.id].forEach((idx,i)=>{let b=document.createElement('button');b.className='answer';b.dataset.index=idx;let m=document.createElement('span');m.className='mark';m.textContent=alphabet[i];let t=document.createElement('span');t.textContent=q.answers[idx];b.append(m,t);b.onclick=()=>answer(idx,false);if(r){b.disabled=true;if(idx===q.correctIndex)b.classList.add('correct');else if(idx===r.choice)b.classList.add('incorrect');else b.classList.add('unchosen')}a.append(b)});$('imageAnchor').classList.remove('failed');$('image').alt='תמונת המקור לחידון בנושא '+q.topic;$('image').onerror=()=>{$('imageAnchor').classList.add('failed')};$('image').src=q.imageUrl;$('reveal').disabled=!!r;$('next').innerHTML=pos===qs.length-1?'הצג סיכום <span class="chevron">‹</span>':'הבאה <span class="chevron">‹</span>';$('next').disabled=false;if(r){$('explainSection').hidden=false;$('feedbackTitle').textContent=r.revealed?'התשובה הנכונה':r.correct?'✓ ענית נכון!':'✗ התשובה אינה נכונה';$('feedbackTitle').className=r.revealed?'':r.correct?'ok':'wrong';$('correctAnswer').textContent=q.answers[q.correctIndex];$('explanation').textContent=q.explanation}else{$('explainSection').hidden=true;$('feedbackTitle').textContent='';$('explanation').textContent=''}}
+function answer(idx,revealed){let q=current();if(responses[q.id])return;responses[q.id]={choice:idx,correct:!revealed&&idx===q.correctIndex,revealed:revealed};render()}
+function next(){if(replay){let i=replay.indexOf(pos);if(i>=0&&i<replay.length-1){pos=replay[i+1];render();return}replay=null;result();return}if(pos<qs.length-1){pos++;render()}else result()}
+function result(){let c=counts();$('quizView').classList.add('hidden');$('resultView').classList.remove('hidden');$('bigScore').textContent=c.correct+' / '+qs.length;$('resultText').textContent=c.correct+' נכונות · '+c.wrong+' שגויות · '+c.revealed+' נחשפו · '+(qs.length-c.answered)+' טרם נענו';let l=$('resultList');l.replaceChildren();qs.forEach((q,i)=>{let d=document.createElement('div');d.className='resultItem';let label=document.createElement('div');let title=document.createElement('strong');title.textContent=(i+1)+'. '+q.topic;let st=document.createElement('span');let r=responses[q.id];st.textContent=!r?'טרם נענה':r.correct?'✓ נכון':r.revealed?'תשובה נחשפה':'✗ לא נכון';st.style.color=r?.correct?'var(--ok)':r?'var(--bad)':'var(--mute)';label.append(title,st);let btn=document.createElement('button');btn.className='review';btn.textContent='פתח';btn.onclick=()=>{pos=i;openQuiz();render()};d.append(label,btn);l.append(d)});$('retryWrong').disabled=!qs.some(q=>responses[q.id]&&!responses[q.id].correct)}
+function retry(){replay=qs.map((q,i)=>responses[q.id]&&!responses[q.id].correct?i:-1).filter(i=>i>=0);if(!replay.length)return;for(const i of replay){delete responses[qs[i].id];order[qs[i].id]=mix()}pos=replay[0];openQuiz();render()}
+$('prev').onclick=()=>{if(pos>0){pos--;render()}};$('next').onclick=next;$('restart').onclick=()=>{if(confirm('להתחיל את החידון מחדש ולמחוק את התוצאות הנוכחיות?'))reset()};$('newQuiz').onclick=reset;$('resultBtn').onclick=result;$('resume').onclick=()=>{openQuiz();render()};$('retryWrong').onclick=retry;$('reveal').onclick=()=>answer(null,true);$('askAI').onclick=()=>{const q=current(),prompt='אני לומד מדע. הסבר בעברית פשוטה בהרחבה את הנושא '+q.topic+'. השאלה: '+q.question+' התשובה: '+q.answers[q.correctIndex]+'. תן דוגמה מעניינת והבחן בין עובדות לפרשנות.';window.open('https://chatgpt.com/?q='+encodeURIComponent(prompt),'_blank','noopener')};
+document.addEventListener('keydown',e=>{if($('quizView').classList.contains('hidden')||e.ctrlKey||e.altKey||e.metaKey||e.target.tagName==='BUTTON')return;let n=Number(e.key);if(n>=1&&n<=4&&!responses[current().id]){answer(order[current().id][n-1],false);e.preventDefault()}else if(e.key==='ArrowLeft'){next();e.preventDefault()}else if(e.key==='ArrowRight'&&pos>0){pos--;render();e.preventDefault()}});
+
+// Browsers require a trusted gesture for native full screen. Skip incompatible in-app viewers.
+function firstTapFullscreen(event){
+ if(event&&event.isTrusted===false)return;
+ document.removeEventListener('click',firstTapFullscreen,false);
+ var ua=navigator.userAgent||'';
+ var protocol=window.location?window.location.protocol:'';
+ if(/(?:\bwv\b|WhatsApp|FBAN|FBAV|Instagram)/i.test(ua)||protocol==='content:'||protocol==='about:'||window.top!==window.self)return;
+ if(document.fullscreenElement||document.webkitFullscreenElement||document.fullscreenEnabled===false)return;
+ var root=document.documentElement,request=root.requestFullscreen||root.webkitRequestFullscreen;
+ if(typeof request!=='function')return;
+ try{var result=request.call(root);if(result&&typeof result.catch==='function')result.catch(function(){});}catch(e){}
+}
+document.addEventListener('click',firstTapFullscreen,false);
+
+reset();
+</script>
+</body>
+</html>
