@@ -115,6 +115,18 @@ button:hover:not(:disabled),.primary:hover:not(:disabled){background:linear-grad
 .quizGroupEntries{display:grid;gap:.4rem;padding:.45rem}
 @media(max-width:760px){.heading h1{font-size:clamp(21px,4.75vw,29px)}.question{font-size:clamp(19px,5.2vw,23px)}.answer{font-size:1.08rem;font-weight:700}}
 @media(max-width:360px){.heading h1{font-size:21px}.question{font-size:1.12rem}.answer{font-size:1.05rem}}
+
+/* Navigation arrows and compact two-colour score. */
+.questionNav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(6px,2vw,16px)}
+.arrowOnly{min-height:54px;padding:.22rem .6rem;border-radius:11px}
+.arrowOnly .chevron{font-size:2rem;font-weight:900;line-height:1}
+.questionNav .score{display:flex;flex-wrap:nowrap;gap:.36rem;align-items:center;justify-content:center;margin:0;white-space:nowrap;min-width:86px;padding:.42rem .7rem;background:transparent;border:0;border-radius:0;line-height:1.15;font-variant-numeric:tabular-nums}
+.questionNav .score strong{font-size:clamp(1.4rem,4vw,1.8rem);font-weight:800}
+.questionNav .score #scoreCorrect{color:#63eb8d}
+.questionNav .score #scoreTotal{color:#ff7777}
+.questionNav .score .scoreDivider{color:#ffe9b0;font-size:1.25rem;font-weight:600}
+.gptButton{font-size:1.15rem!important;font-weight:900;min-width:86px;letter-spacing:.035em}
+@media(max-width:400px){.arrowOnly{min-height:48px}.arrowOnly .chevron{font-size:1.8rem}.questionNav .score{padding:.3rem .4rem;min-width:74px;gap:.25rem}.questionNav .score strong{font-size:1.45rem}}
 </style>
 </head>
 <body>
@@ -132,10 +144,13 @@ button:hover:not(:disabled),.primary:hover:not(:disabled){background:linear-grad
 <div id="explainSection" class="explain" hidden><div class="explainBox" aria-live="polite"><h2 id="feedbackTitle"></h2><p id="correctAnswer" class="correctAnswer"></p><p id="explanation"></p></div></div>
 </div>
 <div class="bottomActions">
-<div class="questionNav"><button id="prev" class="navButton" aria-label="שאלה קודמת"><span class="chevron">›</span> הקודמת</button><button id="next" class="navButton primary">הבאה <span class="chevron">‹</span></button></div>
-<div class="leftTools"><button id="askAI" class="small" title="הרחבה באמצעות ChatGPT">🤖 הרחב בעזרת AI</button><button id="resultBtn" class="small ghost">סיכום</button></div>
+<div class="questionNav">
+<button id="prev" class="navButton arrowOnly" type="button" aria-label="שאלה קודמת" title="שאלה קודמת"><span class="chevron" aria-hidden="true">❯</span></button>
+<div class="score" id="scoreCounter" role="status" aria-live="polite" dir="ltr" aria-label="0 תשובות נכונות מתוך 10 שאלות"><strong id="scoreCorrect">0</strong><span class="scoreDivider" aria-hidden="true">/</span><strong id="scoreTotal">10</strong></div>
+<button id="next" class="navButton primary arrowOnly" type="button" aria-label="שאלה הבאה" title="שאלה הבאה"><span class="chevron" aria-hidden="true">❮</span></button>
 </div>
-<div class="score" aria-live="polite"><strong id="score" dir="ltr">0 / 0</strong><span>נכונות</span><span id="answered">0 מתוך 10 נענו</span></div>
+<div class="leftTools"><button id="askAI" class="small gptButton" title="הרחבה באמצעות ChatGPT" aria-label="הרחבה באמצעות GPT">GPT</button></div>
+</div>
 </div>
 <section class="panel result hidden" id="resultView"><h2>סיכום החידון</h2><div class="big" id="bigScore"></div><p id="resultText"></p><div class="resultBtns"><button id="retryWrong" class="primary">חזור על הטעויות</button><button id="resume" class="ghost">חזרה לחידון</button><button id="newQuiz">חידון חדש ↻</button></div><div id="resultList" class="resultList"></div></section>
 
@@ -182,16 +197,16 @@ document.addEventListener('click',e=>{if(!$('quizMenu').hidden&&!$('quizMenu').c
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('quizMenu').hidden){showMenu(false);$('owlMenu').focus()}});
 
 function counts(){let all=Object.values(responses);return {answered:all.length,correct:all.filter(r=>r.correct).length,wrong:all.filter(r=>!r.correct).length}}
-function stat(){const c=counts();$('score').textContent=c.correct+' / '+c.answered;$('answered').textContent=c.answered+' מתוך '+qs.length+' נענו'}
+function stat(){const c=counts();$('scoreCorrect').textContent=c.correct;$('scoreTotal').textContent=qs.length;$('scoreCounter').setAttribute('aria-label',c.correct+' תשובות נכונות מתוך '+qs.length+' שאלות')}
 function openQuiz(){$('quizView').classList.remove('hidden');$('resultView').classList.add('hidden')}
 function current(){return qs[pos]}
 function nav(){$('prev').disabled=pos===0}
-function render(){const q=current(),r=responses[q.id];nav();stat();$('topic').textContent=q.category+' · '+q.topic;$('question').textContent=q.question;let a=$('answers');a.replaceChildren();order[q.id].forEach((idx,i)=>{let b=document.createElement('button');b.className='answer';b.dataset.index=idx;let m=document.createElement('span');m.className='mark';m.textContent=alphabet[i];let t=document.createElement('span');t.textContent=q.answers[idx];b.append(m,t);b.onclick=()=>answer(idx);if(r){b.disabled=true;if(idx===q.correctIndex)b.classList.add('correct');else if(idx===r.choice)b.classList.add('incorrect');else b.classList.add('unchosen')}a.append(b)});$('imageAnchor').classList.remove('failed');$('image').alt='תמונה להמחשת '+q.topic;$('image').onerror=()=>{$('imageAnchor').classList.add('failed')};if(q.imageUrl){$('image').src=q.imageUrl;}else{$('image').removeAttribute('src');$('imageAnchor').classList.add('failed');}$('next').innerHTML=pos===qs.length-1?'הצג סיכום <span class="chevron">‹</span>':'הבאה <span class="chevron">‹</span>';$('next').disabled=false;if(r){$('explainSection').hidden=false;$('feedbackTitle').textContent=r.correct?'✓ ענית נכון!':'התשובה הנכונה היא:';$('feedbackTitle').className=r.correct?'ok':'';$('correctAnswer').textContent=q.answers[q.correctIndex];$('explanation').textContent=q.explanation}else{$('explainSection').hidden=true;$('feedbackTitle').textContent='';$('explanation').textContent=''}}
+function render(){const q=current(),r=responses[q.id];nav();stat();$('topic').textContent=q.category+' · '+q.topic;$('question').textContent=q.question;let a=$('answers');a.replaceChildren();order[q.id].forEach((idx,i)=>{let b=document.createElement('button');b.className='answer';b.dataset.index=idx;let m=document.createElement('span');m.className='mark';m.textContent=alphabet[i];let t=document.createElement('span');t.textContent=q.answers[idx];b.append(m,t);b.onclick=()=>answer(idx);if(r){b.disabled=true;if(idx===q.correctIndex)b.classList.add('correct');else if(idx===r.choice)b.classList.add('incorrect');else b.classList.add('unchosen')}a.append(b)});$('imageAnchor').classList.remove('failed');$('image').alt='תמונה להמחשת '+q.topic;$('image').onerror=()=>{$('imageAnchor').classList.add('failed')};if(q.imageUrl){$('image').src=q.imageUrl;}else{$('image').removeAttribute('src');$('imageAnchor').classList.add('failed');}const isEnd=replay?replay.indexOf(pos)===replay.length-1:pos===qs.length-1;const nextLabel=isEnd?'הצג סיכום':'שאלה הבאה';$('next').setAttribute('aria-label',nextLabel);$('next').title=nextLabel;$('next').disabled=false;if(r){$('explainSection').hidden=false;$('feedbackTitle').textContent=r.correct?'✓ ענית נכון!':'התשובה הנכונה היא:';$('feedbackTitle').className=r.correct?'ok':'';$('correctAnswer').textContent=q.answers[q.correctIndex];$('explanation').textContent=q.explanation}else{$('explainSection').hidden=true;$('feedbackTitle').textContent='';$('explanation').textContent=''}}
 function answer(idx){let q=current();if(responses[q.id])return;responses[q.id]={choice:idx,correct:idx===q.correctIndex};render()}
 function next(){if(replay){let i=replay.indexOf(pos);if(i>=0&&i<replay.length-1){pos=replay[i+1];render();return}replay=null;result();return}if(pos<qs.length-1){pos++;render()}else result()}
 function result(){let c=counts();$('quizView').classList.add('hidden');$('resultView').classList.remove('hidden');$('bigScore').textContent=c.correct+' / '+qs.length;$('resultText').textContent=c.correct+' נכונות · '+c.wrong+' שגויות · '+(qs.length-c.answered)+' טרם נענו';let l=$('resultList');l.replaceChildren();qs.forEach((q,i)=>{let d=document.createElement('div');d.className='resultItem';let label=document.createElement('div');let title=document.createElement('strong');title.textContent=(i+1)+'. '+q.topic;let st=document.createElement('span');let r=responses[q.id];st.textContent=!r?'טרם נענה':r.correct?'✓ נכון':'✗ לא נכון';st.style.color=r?.correct?'var(--ok)':r?'var(--bad)':'var(--mute)';label.append(title,st);let btn=document.createElement('button');btn.className='review';btn.textContent='פתח';btn.onclick=()=>{pos=i;openQuiz();render()};d.append(label,btn);l.append(d)});$('retryWrong').disabled=!qs.some(q=>responses[q.id]&&!responses[q.id].correct)}
 function retry(){replay=qs.map((q,i)=>responses[q.id]&&!responses[q.id].correct?i:-1).filter(i=>i>=0);if(!replay.length)return;for(const i of replay){delete responses[qs[i].id];order[qs[i].id]=mix()}pos=replay[0];openQuiz();render()}
-$('prev').onclick=()=>{if(pos>0){pos--;render()}};$('next').onclick=next;$('restart').onclick=()=>{if(confirm('להתחיל את החידון מחדש ולמחוק את התוצאות הנוכחיות?'))reset()};$('newQuiz').onclick=()=>{showMenu(true);window.scrollTo(0,0)};$('resultBtn').onclick=result;$('resume').onclick=()=>{openQuiz();render()};$('retryWrong').onclick=retry;$('askAI').onclick=()=>{const q=current(),prompt='אני לומד מדע. הסבר בעברית פשוטה בהרחבה את הנושא '+q.topic+'. השאלה: '+q.question+' התשובה: '+q.answers[q.correctIndex]+'. תן דוגמה מעניינת והבחן בין עובדות לפרשנות.';window.open('https://chatgpt.com/?q='+encodeURIComponent(prompt),'_blank','noopener')};
+$('prev').onclick=()=>{if(pos>0){pos--;render()}};$('next').onclick=next;$('restart').onclick=()=>{if(confirm('להתחיל את החידון מחדש ולמחוק את התוצאות הנוכחיות?'))reset()};$('newQuiz').onclick=()=>{showMenu(true);window.scrollTo(0,0)};$('resume').onclick=()=>{openQuiz();render()};$('retryWrong').onclick=retry;$('askAI').onclick=()=>{const q=current(),prompt='אני לומד מדע. הסבר בעברית פשוטה בהרחבה את הנושא '+q.topic+'. השאלה: '+q.question+' התשובה: '+q.answers[q.correctIndex]+'. תן דוגמה מעניינת והבחן בין עובדות לפרשנות.';window.open('https://chatgpt.com/?q='+encodeURIComponent(prompt),'_blank','noopener')};
 document.addEventListener('keydown',e=>{if(!$('quizMenu').hidden||$('quizView').classList.contains('hidden')||e.ctrlKey||e.altKey||e.metaKey||e.target.tagName==='BUTTON')return;let n=Number(e.key);if(n>=1&&n<=4&&!responses[current().id]){answer(order[current().id][n-1]);e.preventDefault()}else if(e.key==='ArrowLeft'){next();e.preventDefault()}else if(e.key==='ArrowRight'&&pos>0){pos--;render();e.preventDefault()}});
 
 // Browsers require a trusted gesture for native full screen. Skip incompatible in-app viewers.
