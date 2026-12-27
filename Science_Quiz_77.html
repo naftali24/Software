@@ -226,6 +226,8 @@ button:hover:not(:disabled),.primary:hover:not(:disabled){background:linear-grad
  .compactTop .questionNav .score strong{font-size:1.1rem}
 }
 
+
+.translationStatus{font-size:.8rem;color:var(--gold);margin:.15rem 0 .45rem;text-align:center}.translationStatus[hidden]{display:none}.answer>span:not(.mark)[dir]{text-align:start;flex:1}.question[dir],#topic[dir],#quizTitle[dir],#correctAnswer[dir],#explanation[dir],#feedbackTitle[dir]{text-align:start;unicode-bidi:plaintext}
 </style>
 </head>
 <body>
@@ -235,10 +237,11 @@ button:hover:not(:disabled),.primary:hover:not(:disabled){background:linear-grad
 <button id="askAI" class="small gptButton" title="הרחבה באמצעות ChatGPT" aria-label="הרחבה באמצעות GPT">GPT</button>
 <div class="score" id="scoreCounter" role="status" aria-live="polite" dir="ltr" aria-label="0 תשובות נכונות מתוך 10 שאלות"><strong id="scoreCorrect">0</strong><span class="scoreDivider" aria-hidden="true">/</span><strong id="scoreTotal">10</strong></div>
 <button id="next" class="navButton primary arrowOnly arrowDown" type="button" aria-label="שאלה הבאה" title="שאלה הבאה"><span class="chevron" aria-hidden="true">⬇︎</span></button>
-</div></div><nav id="quizMenu" class="quizMenu" aria-label="בחירת חידון" hidden><div class="quizMenuHead"><strong>בחר חידון</strong><button id="closeMenu" class="ghost small" type="button" aria-label="סגור תפריט">✕</button></div><div id="quizChoices" class="quizChoices"></div></nav><nav id="languageMenu" class="languageMenu" aria-label="בחירת שפה" hidden><div class="quizMenuHead"><strong>שפות · Google Translate</strong><button id="closeLanguages" class="ghost small notranslate" translate="no" type="button" aria-label="סגור תפריט שפות">✕</button></div><p class="languageDescription">בחרו שפה. התרגום ייפתח באמצעות Google Translate, עם מצב החידון הנוכחי. לעברית בחרו שוב בתפריט.</p><div id="languageChoices" class="languageChoices notranslate" translate="no"></div></nav></header>
+</div></div><nav id="quizMenu" class="quizMenu" aria-label="בחירת חידון" hidden><div class="quizMenuHead"><strong>בחר חידון</strong><button id="closeMenu" class="ghost small" type="button" aria-label="סגור תפריט">✕</button></div><div id="quizChoices" class="quizChoices"></div></nav><nav id="languageMenu" class="languageMenu" aria-label="בחירת שפה" hidden><div class="quizMenuHead"><strong>שפות · Google Translate</strong><button id="closeLanguages" class="ghost small notranslate" translate="no" type="button" aria-label="סגור תפריט שפות">✕</button></div><p class="languageDescription">בחרו שפה · Choose a language. התרגום יתבצע כאן, בלי לצאת מהחידון. / Stay in the quiz while translating.</p><div id="languageChoices" class="languageChoices notranslate" translate="no"></div></nav></header>
 <main class="wrap app">
 <div class="heading"><h1 id="quizTitle">77 — מה זה שביט?</h1><span id="questionPosition" class="questionPosition" dir="ltr" aria-label="שאלה 1 מתוך 10">1/10</span><p id="quizNote" class="quizNote" hidden>גרסת השלמה מקורית לפי הנושאים הזמינים בדף מ־27.10.2017.</p></div>
 
+<p id="translationStatus" class="translationStatus notranslate" role="status" aria-live="polite" hidden></p>
 <div id="quizView">
 
 <div class="panel quizPanel">
@@ -294,15 +297,15 @@ function stat(){const c=counts();const questionPosition=$('questionPosition');qu
 function openQuiz(){$('questionPosition').hidden=false;$('quizView').classList.remove('hidden');$('resultView').classList.add('hidden');$('askAI').disabled=false}
 function current(){return qs[pos]}
 function nav(){$('prev').disabled=pos===0}
-function render(compact=false){const q=current(),r=responses[q.id];$('quizView').classList.toggle('isAnswered',!!r);$('quizView').classList.toggle('compactAnswer',!!r&&compact);nav();stat();syncHeaderHeight();$('topic').textContent=q.category+' · '+q.topic;$('question').textContent=q.question;let a=$('answers');a.replaceChildren();order[q.id].forEach((idx,i)=>{let b=document.createElement('button');b.className='answer';b.dataset.index=idx;let m=document.createElement('span');m.className='mark';m.textContent=alphabet[i];let t=document.createElement('span');t.textContent=q.answers[idx];b.append(m,t);b.onclick=()=>answer(idx);if(r){b.disabled=true;if(idx===q.correctIndex)b.classList.add('correct');else if(idx===r.choice)b.classList.add('incorrect');else b.classList.add('unchosen')}a.append(b)});$('imageAnchor').classList.remove('failed');$('image').alt='תמונה להמחשת '+(q.imageTopic||q.topic);$('image').title=q.imageCredit||'';if(q.imageCredit){$('image').setAttribute('aria-description',q.imageCredit+' '+(q.imageCreditUrl||'')+' '+(q.imageLicenseUrl||''))}else{$('image').removeAttribute('aria-description')}let fallbackUsed=false;$('image').onerror=()=>{if(!fallbackUsed&&q.imageFallbackUrl&&q.imageFallbackUrl!==q.imageUrl){fallbackUsed=true;$('image').alt='תמונה נושאית להמחשה: '+(q.imageFallbackTopic||q.topic);$('image').title='';$('image').removeAttribute('aria-description');$('image').src=q.imageFallbackUrl;return}$('imageAnchor').classList.add('failed')};if(q.imageUrl){$('image').src=q.imageUrl;}else{$('image').removeAttribute('src');$('imageAnchor').classList.add('failed');}const isEnd=replay?replay.indexOf(pos)===replay.length-1:pos===qs.length-1;const nextLabel=isEnd?'הצג סיכום':'שאלה הבאה';$('next').setAttribute('aria-label',nextLabel);$('next').title=nextLabel;$('next').disabled=false;$('explainNext').setAttribute('aria-label',nextLabel);$('explainNext').title=nextLabel;$('explainNext').disabled=false;if(r){$('explainSection').hidden=false;$('feedbackTitle').textContent=r.correct?'✓ ענית נכון!':'התשובה הנכונה היא:';$('feedbackTitle').className=r.correct?'ok':'';$('correctAnswer').textContent=q.answers[q.correctIndex];$('explanation').textContent=q.explanation}else{$('explainSection').hidden=true;$('feedbackTitle').textContent='';$('explanation').textContent=''}}
+function render(compact=false){const q=current(),r=responses[q.id];$('quizView').classList.toggle('isAnswered',!!r);$('quizView').classList.toggle('compactAnswer',!!r&&compact);nav();stat();syncHeaderHeight();$('topic').textContent=q.category+' · '+q.topic;$('question').textContent=q.question;let a=$('answers');a.replaceChildren();order[q.id].forEach((idx,i)=>{let b=document.createElement('button');b.className='answer';b.dataset.index=idx;let m=document.createElement('span');m.className='mark notranslate';m.setAttribute('translate','no');m.textContent=alphabet[i];let t=document.createElement('span');t.textContent=q.answers[idx];b.append(m,t);b.onclick=()=>answer(idx);if(r){b.disabled=true;if(idx===q.correctIndex)b.classList.add('correct');else if(idx===r.choice)b.classList.add('incorrect');else b.classList.add('unchosen')}a.append(b)});$('imageAnchor').classList.remove('failed');$('image').alt='תמונה להמחשת '+(q.imageTopic||q.topic);$('image').title=q.imageCredit||'';if(q.imageCredit){$('image').setAttribute('aria-description',q.imageCredit+' '+(q.imageCreditUrl||'')+' '+(q.imageLicenseUrl||''))}else{$('image').removeAttribute('aria-description')}let fallbackUsed=false;$('image').onerror=()=>{if(!fallbackUsed&&q.imageFallbackUrl&&q.imageFallbackUrl!==q.imageUrl){fallbackUsed=true;$('image').alt='תמונה נושאית להמחשה: '+(q.imageFallbackTopic||q.topic);$('image').title='';$('image').removeAttribute('aria-description');$('image').src=q.imageFallbackUrl;return}$('imageAnchor').classList.add('failed')};if(q.imageUrl){$('image').src=q.imageUrl;}else{$('image').removeAttribute('src');$('imageAnchor').classList.add('failed');}const isEnd=replay?replay.indexOf(pos)===replay.length-1:pos===qs.length-1;const nextLabel=isEnd?'הצג סיכום':'שאלה הבאה';$('next').setAttribute('aria-label',nextLabel);$('next').title=nextLabel;$('next').disabled=false;$('explainNext').setAttribute('aria-label',nextLabel);$('explainNext').title=nextLabel;$('explainNext').disabled=false;if(r){$('explainSection').hidden=false;$('feedbackTitle').textContent=r.correct?'✓ ענית נכון!':'התשובה הנכונה היא:';$('feedbackTitle').className=r.correct?'ok':'';$('correctAnswer').textContent=q.answers[q.correctIndex];$('explanation').textContent=q.explanation}else{$('explainSection').hidden=true;$('feedbackTitle').textContent='';$('explanation').textContent=''}translateQuizText()}
 function syncHeaderHeight(){const header=document.querySelector('.top');if(header)document.documentElement.style.setProperty('--quiz-header-height',header.getBoundingClientRect().height+'px')}
 window.addEventListener('resize',syncHeaderHeight,{passive:true});
 function scrollExplanation(){requestAnimationFrame(()=>{const section=$('explainSection');if(section.hidden)return;syncHeaderHeight();const header=document.querySelector('.top');const imageBox=$('quizImageBox');const stickyImage=window.matchMedia('(max-width:760px) and (min-height:420px)').matches;const offset=header.getBoundingClientRect().height+(stickyImage?imageBox.getBoundingClientRect().height:0)+8;const top=Math.max(0,window.scrollY+section.getBoundingClientRect().top-offset);const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;try{window.scrollTo({top,behavior:reduce?'auto':'smooth'})}catch(e){window.scrollTo(0,top)}})}
 function answer(idx){let q=current();if(responses[q.id])return;responses[q.id]={choice:idx,correct:idx===q.correctIndex};render(true);scrollExplanation()}
 function next(){if(replay){let i=replay.indexOf(pos);if(i>=0&&i<replay.length-1){pos=replay[i+1];render();return}replay=null;result();return}if(pos<qs.length-1){pos++;render()}else result()}
-function result(){let c=counts();$('questionPosition').hidden=true;$('quizView').classList.add('hidden');$('resultView').classList.remove('hidden');$('prev').disabled=true;$('next').disabled=true;$('askAI').disabled=true;$('bigScore').textContent=c.correct+' / '+qs.length;$('resultText').textContent=c.correct+' נכונות · '+c.wrong+' שגויות · '+(qs.length-c.answered)+' טרם נענו';let l=$('resultList');l.replaceChildren();qs.forEach((q,i)=>{let d=document.createElement('div');d.className='resultItem';let label=document.createElement('div');let title=document.createElement('strong');title.textContent=(i+1)+'. '+q.topic;let st=document.createElement('span');let r=responses[q.id];st.textContent=!r?'טרם נענה':r.correct?'✓ נכון':'✗ לא נכון';st.style.color=r?.correct?'var(--ok)':r?'var(--bad)':'var(--mute)';label.append(title,st);let btn=document.createElement('button');btn.className='review';btn.textContent='פתח';btn.onclick=()=>{pos=i;openQuiz();render()};d.append(label,btn);l.append(d)});$('retryWrong').disabled=!qs.some(q=>responses[q.id]&&!responses[q.id].correct)}
+function result(){let c=counts();$('questionPosition').hidden=true;$('quizView').classList.add('hidden');$('resultView').classList.remove('hidden');$('prev').disabled=true;$('next').disabled=true;$('askAI').disabled=true;$('bigScore').textContent=c.correct+' / '+qs.length;$('resultText').textContent=c.correct+' נכונות · '+c.wrong+' שגויות · '+(qs.length-c.answered)+' טרם נענו';let l=$('resultList');l.replaceChildren();qs.forEach((q,i)=>{let d=document.createElement('div');d.className='resultItem';let label=document.createElement('div');let title=document.createElement('strong');title.textContent=(i+1)+'. '+q.topic;let st=document.createElement('span');let r=responses[q.id];st.textContent=!r?'טרם נענה':r.correct?'✓ נכון':'✗ לא נכון';st.style.color=r?.correct?'var(--ok)':r?'var(--bad)':'var(--mute)';label.append(title,st);let btn=document.createElement('button');btn.className='review';btn.textContent='פתח';btn.onclick=()=>{pos=i;openQuiz();render()};d.append(label,btn);l.append(d)});$('retryWrong').disabled=!qs.some(q=>responses[q.id]&&!responses[q.id].correct);translateQuizText()}
 function retry(){replay=qs.map((q,i)=>responses[q.id]&&!responses[q.id].correct?i:-1).filter(i=>i>=0);if(!replay.length)return;for(const i of replay){delete responses[qs[i].id];order[qs[i].id]=mix()}pos=replay[0];openQuiz();render()}
-$('prev').onclick=()=>{if(pos>0){pos--;render();window.scrollTo(0,0)}};$('next').onclick=()=>{next();window.scrollTo(0,0)};$('explainNext').onclick=$('next').onclick;$('newQuiz').onclick=()=>{showMenu(true);window.scrollTo(0,0)};$('resume').onclick=()=>{openQuiz();render()};$('retryWrong').onclick=retry;$('askAI').onclick=()=>{const q=current(),prompt='אני לומד מדע. הסבר בעברית פשוטה בהרחבה את הנושא '+q.topic+'. השאלה: '+q.question+' התשובה: '+q.answers[q.correctIndex]+'. תן דוגמה מעניינת והבחן בין עובדות לפרשנות.'+(activeLang!=='he'?' Please answer in '+(LANGUAGES.find(x=>x[0]===activeLang)?.[2]||activeLang)+'.':'');window.open('https://chatgpt.com/?q='+encodeURIComponent(prompt),'_blank','noopener')};
+$('prev').onclick=()=>{if(pos>0){pos--;render();window.scrollTo(0,0)}};$('next').onclick=()=>{next();window.scrollTo(0,0)};$('explainNext').onclick=$('next').onclick;$('newQuiz').onclick=()=>{showMenu(true);window.scrollTo(0,0)};$('resume').onclick=()=>{openQuiz();render()};$('retryWrong').onclick=retry;$('askAI').onclick=()=>{const q=current(),prompt='אני לומד מדע. הסבר בעברית פשוטה בהרחבה את הנושא '+q.topic+'. השאלה: '+q.question+' התשובה: '+q.answers[q.correctIndex]+'. תן דוגמה מעניינת והבחן בין עובדות לפרשנות.'+(activeLang!=='he'?' Please answer in '+(ALL_LANGUAGES.find(x=>x[0]===activeLang)?.[2]||activeLang)+'.':'');window.open('https://chatgpt.com/?q='+encodeURIComponent(prompt),'_blank','noopener')};
 document.addEventListener('keydown',e=>{if(!$('quizMenu').hidden||!$('languageMenu').hidden||$('quizView').classList.contains('hidden')||e.ctrlKey||e.altKey||e.metaKey||e.target.tagName==='BUTTON')return;let n=Number(e.key);if(n>=1&&n<=4&&!responses[current().id]){answer(order[current().id][n-1]);e.preventDefault()}else if(e.key==='ArrowLeft'){next();e.preventDefault()}else if(e.key==='ArrowRight'&&pos>0){pos--;render();e.preventDefault()}});
 
 // Browsers require a trusted gesture for native full screen. Skip incompatible in-app viewers.
@@ -320,8 +323,7 @@ function firstTapFullscreen(event){
 document.addEventListener('click',firstTapFullscreen,false);
 
 
-/* Public Google Translate website translation, with compact quiz-state transfer. */
-const ORIGINAL_QUIZ_URL='https://naftali24.github.io/Software/Science_Quiz_77.html';
+/* In-place, text-only translation. Quiz state and event handlers stay on the original page. */
 const LANGUAGES=[
  ['he','🇮🇱','עברית'],['en','🇬🇧','English'],['ru','🇷🇺','Русский'],['fr','🇫🇷','Français'],
  ['es','🇪🇸','Español'],['de','🇩🇪','Deutsch'],['ar','🌐','العربية'],['it','🇮🇹','Italiano'],
@@ -330,36 +332,94 @@ const LANGUAGES=[
  ['hi','🇮🇳','हिन्दी'],['zh-CN','🇨🇳','中文'],['ja','🇯🇵','日本語'],['ko','🇰🇷','한국어']
 ];
 const PAGE_PARAMS=new URLSearchParams(window.location.search);
-const activeLang=(PAGE_PARAMS.get('_x_tr_tl')||'he').replace(/^iw$/,'he');
+let activeLang='he';
+let extraLanguages=false;
+const EXTRA_LANGUAGES=[
+ ['am','🇪🇹','አማርኛ'],['af','🇿🇦','Afrikaans'],['bn','🇧🇩','বাংলা'],['ca','🌐','Català'],
+ ['cs','🇨🇿','Čeština'],['da','🇩🇰','Dansk'],['fa','🌐','فارسی'],['fi','🇫🇮','Suomi'],['fil','🇵🇭','Filipino'],
+ ['hu','🇭🇺','Magyar'],['id','🇮🇩','Indonesia'],['ms','🇲🇾','Bahasa Melayu'],['no','🇳🇴','Norsk'],
+ ['sk','🇸🇰','Slovenčina'],['sr','🇷🇸','Српски'],['sv','🇸🇪','Svenska'],['sw','🌐','Kiswahili'],
+ ['th','🇹🇭','ไทย'],['ur','🇵🇰','اردو'],['vi','🇻🇳','Tiếng Việt'],['zh-TW','🌐','繁體中文']
+];
+const ALL_LANGUAGES=[...LANGUAGES,...EXTRA_LANGUAGES];
+const initialLang=(PAGE_PARAMS.get('lang')||PAGE_PARAMS.get('_x_tr_tl')||'he').replace(/^iw$/,'he');
+if(ALL_LANGUAGES.some(x=>x[0]===initialLang))activeLang=initialLang;
+const textTranslationCache=new Map(),textTranslationPending=new Map();
+let translationGeneration=0;
+function setTranslationStatus(message){
+ const el=$('translationStatus');el.textContent=message;el.hidden=!message;
+}
+async function translateTextOnly(source,lang){
+ if(!source||lang==='he'||!/[\u0590-\u05ff]/.test(source))return source;
+ const key=lang+'\u0000'+source;
+ if(textTranslationCache.has(key))return textTranslationCache.get(key);
+ if(textTranslationPending.has(key))return textTranslationPending.get(key);
+ const promise=(async()=>{
+  const url=new URL('https://translate.googleapis.com/translate_a/single');
+  url.search=new URLSearchParams({client:'gtx',sl:'iw',tl:lang,dt:'t',q:source}).toString();
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);
+  try{
+   const res=await fetch(url.href,{signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+   if(!res.ok)throw Error('Translation service unavailable');
+   const payload=await res.json();
+   const translated=Array.isArray(payload?.[0])?payload[0].map(x=>typeof x?.[0]==='string'?x[0]:'').join(''):'';
+   if(!translated.trim())throw Error('Empty translation');
+   if(textTranslationCache.size>=3000)textTranslationCache.delete(textTranslationCache.keys().next().value);
+   textTranslationCache.set(key,translated);return translated;
+  }finally{clearTimeout(timer)}
+ })();
+ textTranslationPending.set(key,promise);
+ try{return await promise}finally{textTranslationPending.delete(key)}
+}
+function quizTextEntries(){
+ const q=current(),r=responses[q.id],entries=[[$('quizTitle'),DATA.label]];
+ if(!$('resultView').classList.contains('hidden')){
+  $('resultList').querySelectorAll('.resultItem strong').forEach((el,i)=>entries.push([el,(i+1)+'. '+qs[i].topic]));
+ }else{
+  entries.push([$('topic'),q.category+' · '+q.topic],[$('question'),q.question]);
+  $('answers').querySelectorAll('button.answer').forEach(b=>entries.push([b.querySelector('span:not(.mark)'),q.answers[Number(b.dataset.index)]]));
+  if(r)entries.push([$('feedbackTitle'),r.correct?'✓ ענית נכון!':'התשובה הנכונה היא:'],[$('correctAnswer'),q.answers[q.correctIndex]],[$('explanation'),q.explanation]);
+ }
+ return entries.filter(([el,source])=>el&&typeof source==='string');
+}
+function applyQuizText(el,value,lang){
+ el.textContent=value;
+ el.setAttribute('lang',lang);
+ el.setAttribute('dir',lang==='he'||lang==='ar'||lang==='fa'||lang==='ur'?'rtl':'ltr');
+}
+async function translateQuizText(){
+ const generation=++translationGeneration,lang=activeLang,entries=quizTextEntries();
+ // Always restore authoritative Hebrew immediately; never translate previously translated text.
+ for(const [el,source] of entries)applyQuizText(el,source,'he');
+ if(lang==='he'){setTranslationStatus('');return}
+ setTranslationStatus('מתרגם… / Translating…');
+ try{
+  const translated=new Array(entries.length);let cursor=0;
+  await Promise.all(Array.from({length:Math.min(4,entries.length)},async()=>{
+   while(cursor<entries.length&&generation===translationGeneration){
+    const i=cursor++;
+    translated[i]=await translateTextOnly(entries[i][1],lang);
+   }
+  }));
+  if(generation!==translationGeneration||lang!==activeLang)return;
+  entries.forEach(([el],i)=>applyQuizText(el,translated[i],lang));
+  setTranslationStatus('');
+ }catch(error){
+  if(generation!==translationGeneration)return;
+  setTranslationStatus('התרגום אינו זמין כרגע. מוצגת עברית. 🌐 לנסות שוב / Translation unavailable. Choose the language again to retry.');
+ }
+}
 function validOrder(value){return Array.isArray(value)&&value.length===4&&value.every(i=>Number.isInteger(i)&&i>=0&&i<4)&&new Set(value).size===4}
-function activeQuizState(){
- return {v:1,n:DATA.number,p:pos,o:qs.map(q=>order[q.id]||mix()),r:qs.map(q=>responses[q.id]?responses[q.id].choice:-1),w:Array.isArray(replay)?replay:null,s:!$('resultView').classList.contains('hidden')};
-}
-function quizSourceURL(){
- const u=new URL(ORIGINAL_QUIZ_URL);
- u.searchParams.set('quiz',String(DATA.number));
- u.searchParams.set('question',String(pos+1));
- u.searchParams.set('sq',JSON.stringify(activeQuizState()));
- return u;
-}
-function translationURL(code){
- const source=quizSourceURL();
- if(code==='he')return source.href;
- const google=new URL('https://translate.google.com/translate');
- google.searchParams.set('sl','iw');google.searchParams.set('tl',code);google.searchParams.set('hl',code);
- google.searchParams.set('u',source.href);
- return google.href;
-}
 function selectLanguage(code){
- if(code===activeLang){showLanguages(false);return}
- const dest=translationURL(code);
+ if(!ALL_LANGUAGES.some(x=>x[0]===code))return;
+ activeLang=code;
  showLanguages(false);
- // Same-tab navigation, no popups. Only the active quiz selection/order is transferred.
- window.location.assign(dest);
+ translateQuizText();
 }
 function updateLanguages(){
  const list=$('languageChoices');list.replaceChildren();
- for(const [code,flag,name] of LANGUAGES){
+ const options=extraLanguages?ALL_LANGUAGES:LANGUAGES;
+ for(const [code,flag,name] of options){
   const btn=document.createElement('button');btn.type='button';btn.className='languageChoice notranslate';
   btn.setAttribute('translate','no');btn.setAttribute('lang',code);
   btn.setAttribute('aria-current',code===activeLang?'true':'false');
@@ -367,11 +427,8 @@ function updateLanguages(){
   if(code===activeLang){const check=document.createElement('span');check.textContent='✓';check.setAttribute('aria-hidden','true');btn.append(check)}
   btn.onclick=()=>selectLanguage(code);list.append(btn);
  }
- const more=document.createElement('button');more.type='button';more.className='languageChoice notranslate';more.textContent='🌐  More languages · שפות נוספות';
- more.onclick=()=>{
-  const u=new URL('https://translate.google.com/translate');u.searchParams.set('sl','iw');u.searchParams.set('tl',activeLang==='he'?'en':activeLang);u.searchParams.set('u',quizSourceURL().href);
-  showLanguages(false);window.location.assign(u.href);
- };
+ const more=document.createElement('button');more.type='button';more.className='languageChoice notranslate';more.textContent=extraLanguages?'🌐  Fewer languages · פחות שפות':'🌐  More languages · שפות נוספות';
+ more.onclick=()=>{extraLanguages=!extraLanguages;updateLanguages()};
  list.append(more);
 }
 function showLanguages(open){
