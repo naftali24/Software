@@ -320,7 +320,7 @@ function updateMenu(){
   const btn=document.createElement('button');btn.type='button';btn.className='quizChoice';
   btn.setAttribute('aria-current',quiz.number===DATA.number?'true':'false');
   const label=document.createElement('span');const labelText=document.createElement('span');labelText.textContent=quiz.label;labelText.dataset.hebrew=quiz.label;label.append(labelText);
-  if(quiz.substitute){const note=document.createElement('small');note.textContent='גרסה משלימה';note.dataset.hebrew='גרסה משלימה';label.append(note)}
+  if(quiz.substitute&&quiz.number!==2){const note=document.createElement('small');note.textContent='גרסה משלימה';note.dataset.hebrew='גרסה משלימה';label.append(note)}
   btn.append(label);if(quiz.number===DATA.number){const check=document.createElement('span');check.textContent='✓';check.setAttribute('aria-hidden','true');btn.append(check)}
   btn.onclick=()=>switchQuiz(quiz.number);list.append(btn);
  }
