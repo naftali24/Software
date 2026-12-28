@@ -266,6 +266,12 @@ body.showCover .app>.heading,body.showCover #quizView,body.showCover #resultView
 /* Separate adult and junior category controls without expanding the toolbar on small screens. */
 .compactTop #owlMenu{margin-inline-end:clamp(5px,1.6vw,13px)}
 @media(max-width:340px){.compactTop #owlMenu{margin-inline-end:4px}}
+/* Active quiz category and responsive image fitting. */
+.compactTop .owlButton.categoryActive,.compactTop .owlButton.categoryActive:hover{background:linear-gradient(#75df93,#25964d)!important;border-color:#1c723a!important;box-shadow:0 2px #14532d!important;outline:2px solid #b6f4c1;outline-offset:1px;color:#10311d}
+#imageAnchor.fitFrame{height:var(--fit-image-height);max-height:none;min-height:0;aspect-ratio:auto}
+#imageAnchor.fitFrame::before{display:none}
+#imageAnchor.fitFrame img{object-fit:contain}
+#imageAnchor.fitFrame .juniorIllustration{font-size:clamp(38px,calc(var(--fit-image-height) * .55),150px)}
 </style>
 </head>
 <body class="showCover">
@@ -311,7 +317,7 @@ function setTitle(){
  $('quizTitle').textContent=label;
  $('quizNote').hidden=!!DATA.junior||!DATA.substitute;
  $('quizNote').textContent=DATA.junior?'':'גרסת השלמה מקורית לפי הנושאים הזמינים בדף מ־27.10.2017.';
- $('juniorMenu').classList.toggle('juniorActive',!!DATA.junior);
+ syncCategoryButtons();
  document.title='חידוני מדע — '+label;
 }
 function updateMenu(){
@@ -328,11 +334,18 @@ function updateMenu(){
   btn.onclick=()=>switchQuiz(quiz.number);list.append(btn);
  }
 }
+function syncCategoryButtons(){
+ const group=document.body.classList.contains('showCover')?null:(!$('quizMenu').hidden?menuGroup:(DATA.junior?'junior':'adult'));
+ for(const [id,name] of [['owlMenu','adult'],['juniorMenu','junior']]){
+  const active=group===name;$(id).classList.toggle('categoryActive',active);$(id).setAttribute('aria-pressed',String(active));
+ }
+}
 function showMenu(open,group=menuGroup){
  if(open)menuGroup=group;
  $('quizMenu').hidden=!open;
  $('owlMenu').setAttribute('aria-expanded',String(open&&menuGroup==='adult'));
  $('juniorMenu').setAttribute('aria-expanded',String(open&&menuGroup==='junior'));
+ syncCategoryButtons();
  if(open){showLanguages(false);updateMenu();translateOpenMenu();}
  else if(menuObserver){menuObserver.disconnect();menuObserver=null;menuGeneration++;}
 }
@@ -358,9 +371,37 @@ $('imageAnchor').classList.toggle('juniorPhoto',childPhoto);
 $('imageAnchor').classList.toggle('juniorArt',!!DATA.junior&&!childPhoto);
 $('imageAnchor').classList.toggle('photoContain',childPhoto&&!!q.imageContain);
 $('juniorIllustration').textContent=DATA.junior?(q.juniorEmoji||DATA.emoji||'🔬'):'';
-const isEnd=replay?replay.indexOf(pos)===replay.length-1:pos===qs.length-1;const nextLabel=isEnd?'הצג סיכום':'שאלה הבאה';$('next').setAttribute('aria-label',nextLabel);$('next').title=nextLabel;$('next').disabled=false;$('explainNext').setAttribute('aria-label',nextLabel);$('explainNext').title=nextLabel;$('explainNext').disabled=false;if(r){$('explainSection').hidden=false;$('feedbackTitle').textContent=r.correct?'✓ ענית נכון!':'התשובה הנכונה היא:';$('feedbackTitle').className=r.correct?'ok':'';$('correctAnswer').textContent=q.answers[q.correctIndex];$('explanation').textContent=q.explanation}else{$('explainSection').hidden=true;$('feedbackTitle').textContent='';$('explanation').textContent=''}translateQuizText()}
+const isEnd=replay?replay.indexOf(pos)===replay.length-1:pos===qs.length-1;const nextLabel=isEnd?'הצג סיכום':'שאלה הבאה';$('next').setAttribute('aria-label',nextLabel);$('next').title=nextLabel;$('next').disabled=false;$('explainNext').setAttribute('aria-label',nextLabel);$('explainNext').title=nextLabel;$('explainNext').disabled=false;if(r){$('explainSection').hidden=false;$('feedbackTitle').textContent=r.correct?'✓ ענית נכון!':'התשובה הנכונה היא:';$('feedbackTitle').className=r.correct?'ok':'';$('correctAnswer').textContent=q.answers[q.correctIndex];$('explanation').textContent=q.explanation}else{$('explainSection').hidden=true;$('feedbackTitle').textContent='';$('explanation').textContent=''}translateQuizText();scheduleImageFit()}
 function syncHeaderHeight(){const header=document.querySelector('.top');if(header)document.documentElement.style.setProperty('--quiz-header-height',header.getBoundingClientRect().height+'px')}
-window.addEventListener('resize',syncHeaderHeight,{passive:true});
+// Size the image from the space left after the actual question and answer options.
+let fitRequest=0;
+function scheduleImageFit(){if(fitRequest)return;fitRequest=requestAnimationFrame(()=>{fitRequest=0;fitQuizImage()})}
+function fitQuizImage(){
+ const view=$('quizView'),frame=$('imageAnchor'),box=$('quizImageBox'),layout=view.querySelector('.qLayout'),app=document.querySelector('.app');
+ if(!frame||!layout||!layout.getClientRects().length)return;
+ const vp=window.visualViewport?.height||window.innerHeight;
+ const layoutTop=layout.getBoundingClientRect().top+window.scrollY;
+ const style=getComputedStyle(box),appStyle=getComputedStyle(app),layoutStyle=getComputedStyle(layout);
+ const px=v=>parseFloat(v)||0;
+ const overhead=px(style.paddingTop)+px(style.paddingBottom)+px(style.borderTopWidth)+px(style.borderBottomWidth)+px(appStyle.paddingBottom)+4;
+ const stacked=layoutStyle.display==='flex'&&layoutStyle.flexDirection==='column';
+ const questionHeight=stacked?$('questionContent').getBoundingClientRect().height:0;
+ const explanationHeight=stacked&&!$('explainSection').hidden?$('explainSection').getBoundingClientRect().height:0;
+ const free=vp-layoutTop-overhead-questionHeight-explanationHeight;
+ // Keep a usable image when unusually long text requires scrolling.
+ const minimum=stacked?76:100;
+ const height=Math.max(minimum,Math.floor(free));
+ const value=height+'px';
+ if(frame.style.getPropertyValue('--fit-image-height')!==value)frame.style.setProperty('--fit-image-height',value);
+ frame.classList.add('fitFrame');
+}
+window.addEventListener('resize',()=>{syncHeaderHeight();scheduleImageFit()},{passive:true});
+window.visualViewport?.addEventListener('resize',scheduleImageFit,{passive:true});
+document.addEventListener('fullscreenchange',()=>{syncHeaderHeight();scheduleImageFit()});
+if(typeof ResizeObserver!=='undefined'){
+ const imageFitObserver=new ResizeObserver(scheduleImageFit);
+ for(const element of [document.querySelector('.top'),document.querySelector('.heading'),$('questionContent'),$('explainSection'),$('translationStatus')])if(element)imageFitObserver.observe(element);
+}
 function scrollExplanation(){requestAnimationFrame(()=>{const section=$('explainSection');if(section.hidden)return;syncHeaderHeight();const header=document.querySelector('.top');const imageBox=$('quizImageBox');const stickyImage=window.matchMedia('(max-width:760px) and (min-height:420px)').matches;const offset=header.getBoundingClientRect().height+(stickyImage?imageBox.getBoundingClientRect().height:0)+8;const top=Math.max(0,window.scrollY+section.getBoundingClientRect().top-offset);const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;try{window.scrollTo({top,behavior:reduce?'auto':'smooth'})}catch(e){window.scrollTo(0,top)}})}
 function answer(idx){let q=current();if(responses[q.id])return;responses[q.id]={choice:idx,correct:idx===q.correctIndex};render(true);scrollExplanation()}
 function next(){if(replay){let i=replay.indexOf(pos);if(i>=0&&i<replay.length-1){pos=replay[i+1];render();return}replay=null;result();return}if(pos<qs.length-1){pos++;render()}else result()}
@@ -566,10 +607,11 @@ document.querySelector('.compactTop').addEventListener('click',e=>{
  if(!e.target.closest('button')||!document.body.classList.contains('showCover'))return;
  openingClick=true;
  document.body.classList.remove('showCover');
- nav();syncHeaderHeight();
+ nav();syncHeaderHeight();syncCategoryButtons();scheduleImageFit();
  setTimeout(()=>{openingClick=false},0);
 },true);
 initFromLanguageURL();
+scheduleImageFit();
 </script>
 </body>
 </html>
