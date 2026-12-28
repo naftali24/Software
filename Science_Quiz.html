@@ -427,16 +427,25 @@ function fitQuizImage(){
  if(!frame||!layout||!layout.getClientRects().length)return;
  const vp=window.visualViewport?.height||window.innerHeight;
  const layoutTop=layout.getBoundingClientRect().top+window.scrollY;
- const style=getComputedStyle(box),appStyle=getComputedStyle(app),layoutStyle=getComputedStyle(layout);
+ const style=getComputedStyle(box),appStyle=getComputedStyle(app),layoutStyle=getComputedStyle(layout),frameStyle=getComputedStyle(frame);
  const px=v=>parseFloat(v)||0;
- const overhead=px(style.paddingTop)+px(style.paddingBottom)+px(style.borderTopWidth)+px(style.borderBottomWidth)+px(appStyle.paddingBottom)+4;
+ const photoOverhead=px(style.paddingTop)+px(style.paddingBottom)+px(style.borderTopWidth)+px(style.borderBottomWidth);
+ const available=Math.max(0,vp-layoutTop-px(appStyle.paddingBottom)-4);
  const stacked=layoutStyle.display==='flex'&&layoutStyle.flexDirection==='column';
- const questionHeight=stacked?$('questionContent').getBoundingClientRect().height:0;
- const explanationHeight=stacked&&!$('explainSection').hidden?$('explainSection').getBoundingClientRect().height:0;
- const free=vp-layoutTop-overhead-questionHeight-explanationHeight;
- // Keep a usable image when unusually long text requires scrolling.
- const minimum=stacked?76:100;
- const height=Math.max(minimum,Math.floor(free));
+ const mobile=window.matchMedia('(max-width:760px)').matches;
+ // Original, stable image-box height: the historical aspect/padding recipe.
+ const frameBorder=px(frameStyle.borderTopWidth)+px(frameStyle.borderBottomWidth);
+ let minimum=frame.clientWidth*(mobile ? .4375 : .625)+70+frameBorder;
+ if(mobile)minimum=Math.min(minimum,window.matchMedia('(max-height:419px)').matches?160:(window.matchMedia('(orientation:landscape) and (max-height:540px)').matches?300:260));
+ const qHeight=$('questionContent').getBoundingClientRect().height;
+ const section=$('explainSection'),sectionStyle=getComputedStyle(section);
+ const explainHeight=section.hidden?0:(stacked?section.getBoundingClientRect().height:
+   section.querySelector('.explainBox').getBoundingClientRect().height+px(sectionStyle.paddingTop)+px(sectionStyle.paddingBottom)+px(sectionStyle.borderTopWidth)+px(sectionStyle.borderBottomWidth));
+ const textHeight=qHeight+explainHeight;
+ // A long page keeps the original minimum. A short page lets the image
+ // grow just enough to occupy the unused viewport (no shrinking below its minimum).
+ const free=stacked?available-photoOverhead-textHeight:available-photoOverhead;
+ const height=Math.ceil(Math.max(minimum,(!stacked&&textHeight>=available)?minimum:Math.floor(free)));
  const value=height+'px';
  if(frame.style.getPropertyValue('--fit-image-height')!==value)frame.style.setProperty('--fit-image-height',value);
  frame.classList.add('fitFrame');
