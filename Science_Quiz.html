@@ -275,7 +275,7 @@ body.showCover .app>.heading,body.showCover #quizView,body.showCover #resultView
 </div></div><nav id="quizMenu" class="quizMenu" aria-label="בחירת חידון" hidden><div class="quizMenuHead"><strong id="quizMenuLabel">בחר חידון</strong><button id="closeMenu" class="ghost small" type="button" aria-label="סגור תפריט">✕</button></div><p id="juniorMenuNote" class="juniorMenuNote" hidden>60 חידונים לילדים · 10 שאלות בכל חידון</p><details id="juniorCredits" class="juniorCredits" hidden><summary>מקורות התמונות</summary><div id="juniorCreditsList" class="notranslate" translate="no"></div></details><div id="quizChoices" class="quizChoices"></div></nav><nav id="languageMenu" class="languageMenu" aria-label="בחירת שפה" hidden><div class="quizMenuHead"><strong id="languageMenuLabel">שפות · Google Translate</strong><button id="closeLanguages" class="ghost small notranslate" translate="no" type="button" aria-label="סגור תפריט שפות">✕</button></div><p id="languageDescription" class="languageDescription">בחרו שפה. התרגום יתבצע כאן, בלי לצאת מהחידון.</p><div id="languageChoices" class="languageChoices notranslate" translate="no"></div></nav></header>
 <main class="wrap app">
 <div id="openingCover"><img src="https://naftali24.github.io/Software/sciene_cover.jpg" alt="טריוויה מדעים · Naftali &amp; AI" fetchpriority="high"></div>
-<div class="heading"><h1 id="quizTitle">1 — כוכבי ניטרונים</h1><span id="questionPosition" class="questionPosition" dir="ltr" aria-label="שאלה 1 מתוך 10">1/10</span><p id="quizNote" class="quizNote" hidden>גרסת השלמה מקורית לפי הנושאים הזמינים בדף מ־27.10.2017.</p><a id="juniorSource" class="juniorSource" target="_blank" rel="noopener noreferrer" hidden>חידון נוסף במכון דוידסון</a></div>
+<div class="heading"><h1 id="quizTitle">1 — כוכבי ניטרונים</h1><span id="questionPosition" class="questionPosition" dir="ltr" aria-label="שאלה 1 מתוך 10">1/10</span><p id="quizNote" class="quizNote" hidden>גרסת השלמה מקורית לפי הנושאים הזמינים בדף מ־27.10.2017.</p></div>
 
 <p id="translationStatus" class="translationStatus notranslate" role="status" aria-live="polite" hidden></p>
 <div id="quizView">
@@ -308,8 +308,6 @@ function setTitle(){
  $('quizTitle').textContent=label;
  $('quizNote').hidden=!!DATA.junior||!DATA.substitute;
  $('quizNote').textContent=DATA.junior?'':'גרסת השלמה מקורית לפי הנושאים הזמינים בדף מ־27.10.2017.';
- const source=$('juniorSource');source.hidden=!(DATA.junior&&DATA.sourceVerified);
- if(DATA.junior&&DATA.sourceVerified){source.href=DATA.sourceUrl;source.textContent='לחידון דוידסון בנושא'}else{source.removeAttribute('href');source.textContent=''}
  $('juniorMenu').classList.toggle('juniorActive',!!DATA.junior);
  document.title='חידוני מדע — '+label;
 }
@@ -452,7 +450,6 @@ async function translateTextOnly(source,lang){
 function quizTextEntries(){
  const q=current(),r=responses[q.id],c=counts(),entries=[
  [$('quizTitle'),DATA.junior?'ילדים · '+DATA.label:DATA.label],[$('quizNote'),DATA.junior?'':'גרסת השלמה מקורית לפי הנושאים הזמינים בדף מ־27.10.2017.'],
- ... (DATA.junior&&DATA.sourceVerified?[[$('juniorSource'),'לחידון דוידסון בנושא']]:[]),
  [$('quizMenuLabel'),menuGroup==='junior'?'חידוני ילדים':'בחר חידון'],[$('languageMenuLabel'),'שפות · Google Translate'],
  [$('languageDescription'),'בחרו שפה. התרגום יתבצע כאן, בלי לצאת מהחידון.'],
  [$('imageFallback'),'התמונה אינה זמינה כרגע.'],[$('resultHeading'),'סיכום החידון'],
