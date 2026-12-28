@@ -275,10 +275,24 @@ body.showCover .app>.heading,body.showCover #quizView,body.showCover #resultView
 #languageButton .polyglotIcon{display:block;width:40px;height:40px;stroke:none}
 @media(max-width:430px){#languageButton .polyglotIcon{width:34px;height:34px}}
 @media(max-width:340px){#languageButton .polyglotIcon{width:30px;height:30px}}
+#owlMenu .adultScientistIcon{display:block;width:40px;height:40px}
+@media(max-width:430px){#owlMenu .adultScientistIcon{width:34px;height:34px}}
+@media(max-width:340px){#owlMenu .adultScientistIcon{width:30px;height:30px}}
 </style>
 </head>
 <body class="showCover">
-<header class="top"><div class="wrap compactTop"><button id="owlMenu" class="owlButton" type="button" aria-label="חידוני מבוגרים" aria-expanded="false" aria-controls="quizMenu" title="חידוני מבוגרים">👨</button><button id="juniorMenu" class="owlButton juniorButton" type="button" aria-label="חידוני ילדים" title="חידוני ילדים" aria-expanded="false" aria-controls="quizMenu">👦</button>
+<header class="top"><div class="wrap compactTop"><button id="owlMenu" class="owlButton" type="button" aria-label="חידונים למבוגרים" aria-expanded="false" aria-controls="quizMenu" title="חידונים למבוגרים"><svg class="adultScientistIcon" viewBox="0 0 48 48" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<path d="M7 46c1-7 7-12 17-12s16 5 17 12z" fill="#44678b" stroke="#352926" stroke-width="1.5"/>
+<path d="M10 24C3 24 2 18 7 15 2 11 7 6 14 9 11 3 17 1 22 6 27 1 34 3 34 9 41 5 46 12 41 16 46 20 42 25 37 25L24 29Z" fill="#f4f2e9" stroke="#63594d" stroke-width="1.7" stroke-linejoin="round"/>
+<ellipse cx="24" cy="24" rx="15" ry="16" fill="#f7c797" stroke="#765139" stroke-width="1.4"/>
+<path d="M10 19c1-8 5-11 14-11s13 3 14 11c-3-4-4-7-7-7-4 3-7 4-12 1-4 0-6 2-9 6z" fill="#fffdf0"/>
+<path d="M10 28c3 2 5 1 7 4l7 2 7-2c2-3 4-2 7-4-1 10-6 15-14 15S11 38 10 28z" fill="#f3f1e6" stroke="#807368" stroke-width="1.1"/>
+<path d="M13 19q4-3 8 0m6 0q4-3 8 0" fill="none" stroke="#fffdf2" stroke-width="2.8" stroke-linecap="round"/>
+<circle cx="17.5" cy="23" r="1.5" fill="#342821"/><circle cx="30.5" cy="23" r="1.5" fill="#342821"/>
+<path d="M24 23l-2 5 3 1" stroke="#ba8060" fill="none" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M24 30c-3-5-8-4-12 0 5-1 8 5 12 2 4 3 7-3 12-2-4-4-9-5-12 0z" fill="#fffef6" stroke="#83766a" stroke-width=".9"/>
+<path d="M21 35q3 2 6 0" fill="none" stroke="#9a674f" stroke-width="1.1" stroke-linecap="round"/>
+</svg></button><button id="juniorMenu" class="owlButton juniorButton" type="button" aria-label="חידונים לילדים" title="חידונים לילדים" aria-expanded="false" aria-controls="quizMenu">👦</button>
 <div class="questionNav">
 <button id="prev" class="navButton arrowOnly arrowUp" type="button" aria-label="שאלה קודמת" title="שאלה קודמת"><span class="chevron" aria-hidden="true">⬆︎</span></button>
 <button type="button" id="askAI" class="small gptButton" title="הרחבה באמצעות ChatGPT" aria-label="הרחבה באמצעות GPT">GPT</button>
@@ -295,7 +309,7 @@ body.showCover .app>.heading,body.showCover #quizView,body.showCover #resultView
 </g>
 <g fill="#172032" stroke="none" text-anchor="middle" font-family="Arial,'Noto Sans',sans-serif" font-size="22" font-weight="800">
 <text x="16.5" y="21">A</text><text x="48.5" y="21">א</text><text x="16" y="55" font-size="21">Ж</text><text x="48.5" y="55" font-size="21">中</text>
-</g></svg></button></div><nav id="quizMenu" class="quizMenu" aria-label="בחירת חידון" hidden><div class="quizMenuHead"><strong id="quizMenuLabel">בחר חידון</strong><button id="closeMenu" class="ghost small" type="button" aria-label="סגור תפריט">✕</button></div><div id="quizChoices" class="quizChoices"></div></nav><nav id="languageMenu" class="languageMenu" aria-label="בחירת שפה" hidden><div class="quizMenuHead"><strong id="languageMenuLabel">שפות · Google Translate</strong><button id="closeLanguages" class="ghost small notranslate" translate="no" type="button" aria-label="סגור תפריט שפות">✕</button></div><p id="languageDescription" class="languageDescription">בחרו שפה. התרגום יתבצע כאן, בלי לצאת מהחידון.</p><div id="languageChoices" class="languageChoices notranslate" translate="no"></div></nav></header>
+</g></svg></button></div><nav id="quizMenu" class="quizMenu" aria-label="בחירת חידון" hidden><div class="quizMenuHead"><strong id="quizMenuLabel">חידונים למבוגרים</strong><button id="closeMenu" class="ghost small" type="button" aria-label="סגור תפריט">✕</button></div><div id="quizChoices" class="quizChoices"></div></nav><nav id="languageMenu" class="languageMenu" aria-label="בחירת שפה" hidden><div class="quizMenuHead"><strong id="languageMenuLabel">שפות · Google Translate</strong><button id="closeLanguages" class="ghost small notranslate" translate="no" type="button" aria-label="סגור תפריט שפות">✕</button></div><p id="languageDescription" class="languageDescription">בחרו שפה. התרגום יתבצע כאן, בלי לצאת מהחידון.</p><div id="languageChoices" class="languageChoices notranslate" translate="no"></div></nav></header>
 <main class="wrap app">
 <div id="openingCover"><img src="https://naftali24.github.io/Software/sciene_cover.jpg" alt="טריוויה מדעים · Naftali &amp; AI" fetchpriority="high"></div>
 <div class="heading"><h1 id="quizTitle">1 — כוכבי ניטרונים</h1><span id="questionPosition" class="questionPosition" dir="ltr" aria-label="שאלה 1 מתוך 10">1/10</span><p id="quizNote" class="quizNote" hidden>גרסת השלמה מקורית לפי הנושאים הזמינים בדף מ־27.10.2017.</p></div>
@@ -337,7 +351,7 @@ function setTitle(){
 function updateMenu(){
  const list=$('quizChoices');list.replaceChildren();
  const junior=menuGroup==='junior';
- $('quizMenuLabel').textContent=junior?'חידוני ילדים':'בחר חידון';
+ $('quizMenuLabel').textContent=junior?'חידונים לילדים':'חידונים למבוגרים';
  $('quizMenuLabel').dataset.hebrew=$('quizMenuLabel').textContent;
  for(const quiz of QUIZZES.filter(q=>!!q.junior===junior).sort((a,b)=>a.number-b.number)){
   const btn=document.createElement('button');btn.type='button';btn.className='quizChoice';
@@ -491,7 +505,7 @@ async function translateTextOnly(source,lang){
 function quizTextEntries(){
  const q=current(),r=responses[q.id],c=counts(),entries=[
  [$('quizTitle'),DATA.junior?'ילדים · '+DATA.label:DATA.label],[$('quizNote'),DATA.junior?'':'גרסת השלמה מקורית לפי הנושאים הזמינים בדף מ־27.10.2017.'],
- [$('quizMenuLabel'),menuGroup==='junior'?'חידוני ילדים':'בחר חידון'],[$('languageMenuLabel'),'שפות · Google Translate'],
+ [$('quizMenuLabel'),menuGroup==='junior'?'חידונים לילדים':'חידונים למבוגרים'],[$('languageMenuLabel'),'שפות · Google Translate'],
  [$('languageDescription'),'בחרו שפה. התרגום יתבצע כאן, בלי לצאת מהחידון.'],
  [$('imageFallback'),'התמונה אינה זמינה כרגע.'],[$('resultHeading'),'סיכום החידון'],
  [$('retryWrong'),'חזור על הטעויות'],[$('resume'),'חזרה לחידון'],[$('newQuiz'),'חידון חדש ↻']
