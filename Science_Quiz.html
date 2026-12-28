@@ -278,6 +278,8 @@ body.showCover .app>.heading,body.showCover #quizView,body.showCover #resultView
 #owlMenu .adultScientistIcon{display:block;width:40px;height:40px}
 @media(max-width:430px){#owlMenu .adultScientistIcon{width:34px;height:34px}}
 @media(max-width:340px){#owlMenu .adultScientistIcon{width:30px;height:30px}}
+/* Increase the opening cover height only; keep its original fitted width. */
+#openingCover img.tallerCover{width:var(--cover-width);height:var(--cover-height);max-height:none;object-fit:fill}
 </style>
 </head>
 <body class="showCover">
@@ -638,7 +640,29 @@ document.querySelector('.compactTop').addEventListener('click',e=>{
  nav();syncHeaderHeight();syncCategoryButtons();scheduleImageFit();
  setTimeout(()=>{openingClick=false},0);
 },true);
+function resizeOpeningCover(){
+ const cover=$('openingCover'),img=cover.querySelector('img');
+ if(!document.body.classList.contains('showCover')||!img.naturalWidth||!img.naturalHeight||!cover.clientWidth)return;
+ const viewport=window.visualViewport?.height||window.innerHeight;
+ const header=document.querySelector('.top').getBoundingClientRect().height;
+ const rem=parseFloat(getComputedStyle(document.documentElement).fontSize)||17;
+ const oldCap=Math.max(1,viewport-header-2*rem);
+ const scale=Math.min(1,cover.clientWidth/img.naturalWidth,oldCap/img.naturalHeight);
+ const baseWidth=img.naturalWidth*scale,baseHeight=img.naturalHeight*scale;
+ const top=cover.getBoundingClientRect().top+window.scrollY;
+ const bottom=parseFloat(getComputedStyle(document.querySelector('.app')).paddingBottom)||0;
+ const available=Math.max(1,viewport-top-bottom);
+ const height=Math.min(baseHeight+133,available);
+ img.style.setProperty('--cover-width',baseWidth+'px');
+ img.style.setProperty('--cover-height',height+'px');
+ img.classList.add('tallerCover');
+}
+$('openingCover').querySelector('img').addEventListener('load',resizeOpeningCover);
+window.addEventListener('resize',resizeOpeningCover,{passive:true});
+window.visualViewport?.addEventListener('resize',resizeOpeningCover,{passive:true});
+document.addEventListener('fullscreenchange',resizeOpeningCover);
 initFromLanguageURL();
+resizeOpeningCover();
 scheduleImageFit();
 </script>
 </body>
