@@ -131,7 +131,7 @@ button:hover:not(:disabled),.primary:hover:not(:disabled){background:linear-grad
 
 /* Compact vertical arrows, GPT and two-colour score on one line. */
 .questionNav{display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:clamp(5px,2vw,13px);width:100%;max-width:410px;margin-inline:auto;min-width:0}
-.questionNav .arrowOnly{display:grid;place-items:center;flex:0 0 46px;width:46px;min-width:46px;max-width:46px;height:48px;min-height:48px;padding:3px;border-radius:9px;line-height:1}
+.compactTop .arrowOnly{display:grid;place-items:center;flex:0 0 46px;width:46px;min-width:46px;max-width:46px;height:48px;min-height:48px;padding:3px;border-radius:9px;line-height:1}
 .arrowOnly .chevron{font-size:2rem;font-weight:900;line-height:1;display:grid;place-items:center}
 @supports(clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)){
 .arrowOnly .chevron{font-size:0;width:36px;height:36px}
@@ -144,15 +144,15 @@ button:hover:not(:disabled),.primary:hover:not(:disabled){background:linear-grad
 .questionNav .score #scoreTotal{color:#ff7777}
 .questionNav .score .scoreDivider{color:#ffe9b0;font-size:1.15rem;font-weight:600}
 .questionNav .gptButton{flex:0 0 auto;font-size:1.15rem!important;font-weight:900;min-width:64px;min-height:44px;padding:.4rem .5rem;letter-spacing:.035em}
-@media(max-width:360px){.questionNav{gap:5px}.questionNav .arrowOnly{flex-basis:44px;width:44px;min-width:44px;max-width:44px}.questionNav .gptButton{min-width:60px}.questionNav .score strong{font-size:1.35rem}}
+@media(max-width:360px){.questionNav{gap:5px}.compactTop .arrowOnly{flex-basis:44px;width:44px;min-width:44px;max-width:44px}.questionNav .gptButton{min-width:60px}.questionNav .score strong{font-size:1.35rem}}
 
 /* All main controls in the fixed upper toolbar, without a brand row. */
 .top .compactTop{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:clamp(5px,1.7vw,12px);width:100%;max-width:500px;margin-inline:auto;padding-top:.38rem;padding-bottom:.42rem}
 .compactTop .owlButton{flex:0 0 46px;width:46px;min-width:46px;height:46px;padding:0!important}
 .compactTop .questionNav{flex:1 1 0;max-width:none;margin:0;min-width:0}
-.compactTop .questionNav .arrowOnly{height:46px;min-height:46px}
+.compactTop .arrowOnly{height:46px;min-height:46px}
 .quizMenu{left:auto;right:max(12px,calc((100% - 476px)/2))}
-@media(max-width:360px){.top .compactTop{gap:5px}.compactTop .owlButton{flex-basis:44px;width:44px;min-width:44px;height:44px}.compactTop .questionNav{gap:5px}.compactTop .questionNav .arrowOnly{height:44px;min-height:44px}.compactTop .questionNav .gptButton{min-width:56px;padding:.35rem .4rem}}
+@media(max-width:360px){.top .compactTop{gap:5px}.compactTop .owlButton{flex-basis:44px;width:44px;min-width:44px;height:44px}.compactTop .questionNav{gap:5px}.compactTop .arrowOnly{height:44px;min-height:44px}.compactTop .questionNav .gptButton{min-width:56px;padding:.35rem .4rem}}
 
 /* The selected answer remains readable in a shorter, 70% question area. */
 .quizPanel{overflow:visible}
@@ -225,7 +225,7 @@ button:hover:not(:disabled),.primary:hover:not(:disabled){background:linear-grad
  .compactTop .owlButton,.compactTop .languageButton{flex:0 0 39px;width:39px;min-width:39px;height:44px;min-height:44px;font-size:1.32rem!important}
  .languageButton svg{width:23px;height:23px}
  .compactTop .questionNav{gap:4px}
- .compactTop .questionNav .arrowOnly{flex:0 0 38px;width:38px;min-width:38px;max-width:38px;height:44px;min-height:44px}
+ .compactTop .arrowOnly{flex:0 0 38px;width:38px;min-width:38px;max-width:38px;height:44px;min-height:44px}
  .compactTop .arrowOnly .chevron,.compactTop .arrowOnly .chevron::before{width:31px;height:31px}
  .compactTop .questionNav .gptButton{min-width:43px;padding:.3rem .35rem;font-size:1rem!important}
  .compactTop .questionNav .score{padding:0;gap:.1rem}
@@ -234,7 +234,7 @@ button:hover:not(:disabled),.primary:hover:not(:disabled){background:linear-grad
 }
 @media(max-width:330px){
  .compactTop .owlButton,.compactTop .languageButton{flex-basis:36px;width:36px;min-width:36px}
- .compactTop .questionNav .arrowOnly{flex-basis:35px;width:35px;min-width:35px;max-width:35px}
+ .compactTop .arrowOnly{flex-basis:35px;width:35px;min-width:35px;max-width:35px}
  .compactTop .questionNav .gptButton{min-width:40px;font-size:.9rem!important}
  .compactTop .questionNav .score strong{font-size:1.1rem}
 }
@@ -257,7 +257,7 @@ button:hover:not(:disabled),.primary:hover:not(:disabled){background:linear-grad
 .juniorCredits h3{font-size:.9rem;margin:.15rem 0}
 .juniorCredits p{margin:.25rem 0;overflow-wrap:anywhere}
 .juniorCredits a{color:var(--gold)}
-@media(max-width:340px){.top .compactTop{gap:3px;padding-inline:4px}.compactTop .owlButton,.compactTop .languageButton{flex-basis:33px;width:33px;min-width:33px}.compactTop .questionNav .arrowOnly{flex-basis:33px;width:33px;min-width:33px;max-width:33px}.compactTop .questionNav .gptButton{min-width:36px;padding-inline:2px}.compactTop .questionNav{gap:3px}.compactTop .questionNav .score strong{font-size:1rem}}
+@media(max-width:340px){.top .compactTop{gap:3px;padding-inline:4px}.compactTop .owlButton,.compactTop .languageButton{flex-basis:33px;width:33px;min-width:33px}.compactTop .arrowOnly{flex-basis:33px;width:33px;min-width:33px;max-width:33px}.compactTop .questionNav .gptButton{min-width:36px;padding-inline:2px}.compactTop .questionNav{gap:3px}.compactTop .questionNav .score strong{font-size:1rem}}
 /* Opening cover: preserve the whole image on phone and desktop. */
 #openingCover{display:none}
 body.showCover #openingCover{display:grid;place-items:center;width:100%;min-height:0}
@@ -292,9 +292,9 @@ body.showCover .app>.heading,body.showCover #quizView,body.showCover #resultView
 <path d="M24 23l-2 5 3 1" stroke="#ba8060" fill="none" stroke-width="1.4" stroke-linecap="round"/>
 <path d="M24 30c-3-5-8-4-12 0 5-1 8 5 12 2 4 3 7-3 12-2-4-4-9-5-12 0z" fill="#fffef6" stroke="#83766a" stroke-width=".9"/>
 <path d="M21 35q3 2 6 0" fill="none" stroke="#9a674f" stroke-width="1.1" stroke-linecap="round"/>
-</svg></button><button id="juniorMenu" class="owlButton juniorButton" type="button" aria-label="חידונים לילדים" title="חידונים לילדים" aria-expanded="false" aria-controls="quizMenu">👦</button>
+</svg></button><button id="prev" class="navButton arrowOnly arrowUp" type="button" aria-label="שאלה קודמת" title="שאלה קודמת"><span class="chevron" aria-hidden="true">⬆︎</span></button><button id="juniorMenu" class="owlButton juniorButton" type="button" aria-label="חידונים לילדים" title="חידונים לילדים" aria-expanded="false" aria-controls="quizMenu">👦</button>
 <div class="questionNav">
-<button id="prev" class="navButton arrowOnly arrowUp" type="button" aria-label="שאלה קודמת" title="שאלה קודמת"><span class="chevron" aria-hidden="true">⬆︎</span></button>
+
 <button type="button" id="askAI" class="small gptButton" title="הרחבה באמצעות ChatGPT" aria-label="הרחבה באמצעות GPT">GPT</button>
 <div class="score" id="scoreCounter" role="status" aria-live="polite" dir="ltr" aria-label="0 תשובות נכונות מתוך 10 שאלות"><strong id="scoreCorrect">0</strong><span class="scoreDivider" aria-hidden="true">/</span><strong id="scoreTotal">10</strong></div>
 <button id="next" class="navButton primary arrowOnly arrowDown" type="button" aria-label="שאלה הבאה" title="שאלה הבאה"><span class="chevron" aria-hidden="true">⬇︎</span></button>
