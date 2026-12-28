@@ -272,6 +272,9 @@ body.showCover .app>.heading,body.showCover #quizView,body.showCover #resultView
 #imageAnchor.fitFrame::before{display:none}
 #imageAnchor.fitFrame img{object-fit:contain}
 #imageAnchor.fitFrame .juniorIllustration{font-size:clamp(38px,calc(var(--fit-image-height) * .55),150px)}
+#languageButton .polyglotIcon{display:block;width:40px;height:40px;stroke:none}
+@media(max-width:430px){#languageButton .polyglotIcon{width:34px;height:34px}}
+@media(max-width:340px){#languageButton .polyglotIcon{width:30px;height:30px}}
 </style>
 </head>
 <body class="showCover">
@@ -281,7 +284,18 @@ body.showCover .app>.heading,body.showCover #quizView,body.showCover #resultView
 <button type="button" id="askAI" class="small gptButton" title="הרחבה באמצעות ChatGPT" aria-label="הרחבה באמצעות GPT">GPT</button>
 <div class="score" id="scoreCounter" role="status" aria-live="polite" dir="ltr" aria-label="0 תשובות נכונות מתוך 10 שאלות"><strong id="scoreCorrect">0</strong><span class="scoreDivider" aria-hidden="true">/</span><strong id="scoreTotal">10</strong></div>
 <button id="next" class="navButton primary arrowOnly arrowDown" type="button" aria-label="שאלה הבאה" title="שאלה הבאה"><span class="chevron" aria-hidden="true">⬇︎</span></button>
-</div><button id="languageButton" class="languageButton notranslate" translate="no" type="button" aria-label="Languages / שפות" aria-expanded="false" aria-controls="languageMenu" title="Google Translate / שפות"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><path d="M2.5 12h19M12 2.5c3 3 4.5 6.2 4.5 9.5S15 18.5 12 21.5C9 18.5 7.5 15.3 7.5 12S9 5.5 12 2.5Z"></path></svg></button></div><nav id="quizMenu" class="quizMenu" aria-label="בחירת חידון" hidden><div class="quizMenuHead"><strong id="quizMenuLabel">בחר חידון</strong><button id="closeMenu" class="ghost small" type="button" aria-label="סגור תפריט">✕</button></div><div id="quizChoices" class="quizChoices"></div></nav><nav id="languageMenu" class="languageMenu" aria-label="בחירת שפה" hidden><div class="quizMenuHead"><strong id="languageMenuLabel">שפות · Google Translate</strong><button id="closeLanguages" class="ghost small notranslate" translate="no" type="button" aria-label="סגור תפריט שפות">✕</button></div><p id="languageDescription" class="languageDescription">בחרו שפה. התרגום יתבצע כאן, בלי לצאת מהחידון.</p><div id="languageChoices" class="languageChoices notranslate" translate="no"></div></nav></header>
+</div><button id="languageButton" class="languageButton notranslate" translate="no" type="button" aria-label="Languages / שפות" aria-expanded="false" aria-controls="languageMenu" title="Google Translate / שפות"><svg class="polyglotIcon" viewBox="0 0 64 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<circle cx="32" cy="32" r="28" fill="#5acde9" stroke="#152133" stroke-width="2.8"/>
+<path d="M12 17l9-8 12 3-1 7-7 2-2 8-10-2zm24 17 10-4 11 7-3 10-9 10-11-3-2-10zM9 37l10-3 5 10-4 8-8-3z" fill="#9bd35e" stroke="#152133" stroke-width="1.4" stroke-linejoin="round"/>
+<g stroke="#152133" stroke-width="2.3" stroke-linejoin="round">
+<path d="M3 5Q3 2 6 2H27Q30 2 30 5V22Q30 25 27 25H19L13 30V25H6Q3 25 3 22Z" fill="#fffaf0"/>
+<path d="M35 3Q35 1 38 1H59Q62 1 62 4V22Q62 25 59 25H52V30L46 25H38Q35 25 35 22Z" fill="#f06491"/>
+<path d="M2 38Q2 35 5 35H27Q30 35 30 38V56Q30 59 27 59H19L13 63V59H5Q2 59 2 56Z" fill="#ffbe54"/>
+<path d="M35 39Q35 36 38 36H59Q62 36 62 39V57Q62 60 59 60H51L46 63V60H38Q35 60 35 57Z" fill="#b6eaff"/>
+</g>
+<g fill="#172032" stroke="none" text-anchor="middle" font-family="Arial,'Noto Sans',sans-serif" font-size="22" font-weight="800">
+<text x="16.5" y="21">A</text><text x="48.5" y="21">א</text><text x="16" y="55">Я</text><text x="48.5" y="55" font-size="21">中</text>
+</g></svg></button></div><nav id="quizMenu" class="quizMenu" aria-label="בחירת חידון" hidden><div class="quizMenuHead"><strong id="quizMenuLabel">בחר חידון</strong><button id="closeMenu" class="ghost small" type="button" aria-label="סגור תפריט">✕</button></div><div id="quizChoices" class="quizChoices"></div></nav><nav id="languageMenu" class="languageMenu" aria-label="בחירת שפה" hidden><div class="quizMenuHead"><strong id="languageMenuLabel">שפות · Google Translate</strong><button id="closeLanguages" class="ghost small notranslate" translate="no" type="button" aria-label="סגור תפריט שפות">✕</button></div><p id="languageDescription" class="languageDescription">בחרו שפה. התרגום יתבצע כאן, בלי לצאת מהחידון.</p><div id="languageChoices" class="languageChoices notranslate" translate="no"></div></nav></header>
 <main class="wrap app">
 <div id="openingCover"><img src="https://naftali24.github.io/Software/sciene_cover.jpg" alt="טריוויה מדעים · Naftali &amp; AI" fetchpriority="high"></div>
 <div class="heading"><h1 id="quizTitle">1 — כוכבי ניטרונים</h1><span id="questionPosition" class="questionPosition" dir="ltr" aria-label="שאלה 1 מתוך 10">1/10</span><p id="quizNote" class="quizNote" hidden>גרסת השלמה מקורית לפי הנושאים הזמינים בדף מ־27.10.2017.</p></div>
