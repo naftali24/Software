@@ -272,7 +272,7 @@ body.showCover .app>.heading,body.showCover #quizView,body.showCover #resultView
 <button type="button" id="askAI" class="small gptButton" title="הרחבה באמצעות ChatGPT" aria-label="הרחבה באמצעות GPT">GPT</button>
 <div class="score" id="scoreCounter" role="status" aria-live="polite" dir="ltr" aria-label="0 תשובות נכונות מתוך 10 שאלות"><strong id="scoreCorrect">0</strong><span class="scoreDivider" aria-hidden="true">/</span><strong id="scoreTotal">10</strong></div>
 <button id="next" class="navButton primary arrowOnly arrowDown" type="button" aria-label="שאלה הבאה" title="שאלה הבאה"><span class="chevron" aria-hidden="true">⬇︎</span></button>
-</div></div><nav id="quizMenu" class="quizMenu" aria-label="בחירת חידון" hidden><div class="quizMenuHead"><strong id="quizMenuLabel">בחר חידון</strong><button id="closeMenu" class="ghost small" type="button" aria-label="סגור תפריט">✕</button></div><p id="juniorMenuNote" class="juniorMenuNote" hidden>60 חידונים לילדים · 10 שאלות בכל חידון</p><details id="juniorCredits" class="juniorCredits" hidden><summary>מקורות התמונות</summary><div id="juniorCreditsList" class="notranslate" translate="no"></div></details><div id="quizChoices" class="quizChoices"></div></nav><nav id="languageMenu" class="languageMenu" aria-label="בחירת שפה" hidden><div class="quizMenuHead"><strong id="languageMenuLabel">שפות · Google Translate</strong><button id="closeLanguages" class="ghost small notranslate" translate="no" type="button" aria-label="סגור תפריט שפות">✕</button></div><p id="languageDescription" class="languageDescription">בחרו שפה. התרגום יתבצע כאן, בלי לצאת מהחידון.</p><div id="languageChoices" class="languageChoices notranslate" translate="no"></div></nav></header>
+</div></div><nav id="quizMenu" class="quizMenu" aria-label="בחירת חידון" hidden><div class="quizMenuHead"><strong id="quizMenuLabel">בחר חידון</strong><button id="closeMenu" class="ghost small" type="button" aria-label="סגור תפריט">✕</button></div><div id="quizChoices" class="quizChoices"></div></nav><nav id="languageMenu" class="languageMenu" aria-label="בחירת שפה" hidden><div class="quizMenuHead"><strong id="languageMenuLabel">שפות · Google Translate</strong><button id="closeLanguages" class="ghost small notranslate" translate="no" type="button" aria-label="סגור תפריט שפות">✕</button></div><p id="languageDescription" class="languageDescription">בחרו שפה. התרגום יתבצע כאן, בלי לצאת מהחידון.</p><div id="languageChoices" class="languageChoices notranslate" translate="no"></div></nav></header>
 <main class="wrap app">
 <div id="openingCover"><img src="https://naftali24.github.io/Software/sciene_cover.jpg" alt="טריוויה מדעים · Naftali &amp; AI" fetchpriority="high"></div>
 <div class="heading"><h1 id="quizTitle">1 — כוכבי ניטרונים</h1><span id="questionPosition" class="questionPosition" dir="ltr" aria-label="שאלה 1 מתוך 10">1/10</span><p id="quizNote" class="quizNote" hidden>גרסת השלמה מקורית לפי הנושאים הזמינים בדף מ־27.10.2017.</p></div>
@@ -316,10 +316,6 @@ function updateMenu(){
  const junior=menuGroup==='junior';
  $('quizMenuLabel').textContent=junior?'חידוני ילדים':'בחר חידון';
  $('quizMenuLabel').dataset.hebrew=$('quizMenuLabel').textContent;
- $('juniorMenuNote').hidden=!junior;
- $('juniorMenuNote').dataset.hebrew=JUNIOR_QUIZZES.length+' חידונים לילדים · 10 שאלות בכל חידון';
- $('juniorCredits').hidden=!junior;$('juniorCredits').open=false;
- $('juniorMenuNote').textContent=$('juniorMenuNote').dataset.hebrew;
  for(const quiz of QUIZZES.filter(q=>!!q.junior===junior).sort((a,b)=>a.number-b.number)){
   const btn=document.createElement('button');btn.type='button';btn.className='quizChoice';
   btn.setAttribute('aria-current',quiz.number===DATA.number?'true':'false');
@@ -329,19 +325,6 @@ function updateMenu(){
   btn.onclick=()=>switchQuiz(quiz.number);list.append(btn);
  }
 }
-$('juniorCredits').addEventListener('toggle',()=>{
- const details=$('juniorCredits'),list=$('juniorCreditsList');
- if(!details.open||list.childElementCount)return;
- for(const quiz of JUNIOR_QUIZZES){
-  const section=document.createElement('section'),h=document.createElement('h3');h.textContent=quiz.label;section.append(h);
-  for(const [i,q] of quiz.questions.entries()){
-   if(!q.imageCreditUrl)continue;
-   const p=document.createElement('p'),source=document.createElement('a');source.href=q.imageCreditUrl;source.target='_blank';source.rel='noopener noreferrer';source.textContent=q.imageArtist||'Wikimedia Commons';
-   const license=document.createElement('a');license.href=q.imageLicenseUrl||q.imageCreditUrl;license.target='_blank';license.rel='noopener noreferrer';license.textContent=q.imageLicense||'Commons';
-   p.append(document.createTextNode((i+1)+'. '+q.topic+' — '),source,document.createTextNode(' · '),license);section.append(p);
-  }list.append(section);
- }
-});
 function showMenu(open,group=menuGroup){
  if(open)menuGroup=group;
  $('quizMenu').hidden=!open;
