@@ -401,22 +401,11 @@ function closeStationDialog(){
  else if(typeof d.close==='function'&&isMenuOpen()){d.close();}
 }
 
-const key='nafi-stations-v1';
-let state={index:0,answers:{},answerResetRevision:1};
-try{
- const x=JSON.parse(localStorage.getItem(key)||'{}');
- if(Number.isInteger(x.index)&&x.index>=0&&x.index<stations.length)state.index=x.index;
- if(x.answers&&typeof x.answers==='object'&&!Array.isArray(x.answers)){
-  for(let i=0;i<stations.length;i++){
-   const value=x.answers[i];
-   if(Number.isInteger(value)&&value>=0&&value<stations[i].choices.length)state.answers[i]=value;
-  }
- }
- // Reset only stations 7 and 8 once for existing devices; later answers are kept.
- if(x.answerResetRevision!==1){delete state.answers[6];delete state.answers[7];}
-}catch(e){}
+// A new page opening always begins at station 1 with no answers.
+// Store answers only in memory for the current learning session.
+let state={index:0,answers:{}};
+try{localStorage.removeItem('nafi-stations-v1')}catch(e){}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function persist(){try{localStorage.setItem(key,JSON.stringify(state));}catch(e){}}
 function countCorrect(){return stations.filter((s,i)=>state.answers[i]===s.correct).length}
 function render(){
  const s=stations[state.index];
@@ -439,12 +428,12 @@ function render(){
  $('finish').innerHTML=state.index===stations.length-1?'<div class="finish"><strong>השלמת את המסע!</strong><p>ענית נכון על '+countCorrect()+' מתוך '+stations.length+' שאלות. אפשר לחזור לכל תחנה מתפריט התחנות, לתקן תשובות ולגלות שוב את המדע של נאפי.</p><button class="tool" id="finishMenu">לתפריט התחנות</button></div>':'';
  if($('finishMenu'))$('finishMenu').onclick=openMenu;
  renderInteractive(s.interactive);
- persist();
+ 
 }
 function renderQuiz(){
  const s=stations[state.index],answer=state.answers[state.index];
  const target=$('choices');target.replaceChildren();
- s.choices.forEach((c,i)=>{const b=document.createElement('button');b.className='choice';b.innerHTML='<span class="letter">'+['א','ב','ג'][i]+'</span><span>'+esc(c)+'</span>';if(answer===i)b.classList.add(i===s.correct?'good':'bad');b.onclick=()=>{state.answers[state.index]=i;renderQuiz();persist();$('answered').textContent=countCorrect()+' / '+stations.length+' תשובות נכונות';if(state.index===stations.length-1)render()};target.append(b)});
+ s.choices.forEach((c,i)=>{const b=document.createElement('button');b.className='choice';b.innerHTML='<span class="letter">'+['א','ב','ג'][i]+'</span><span>'+esc(c)+'</span>';if(answer===i)b.classList.add(i===s.correct?'good':'bad');b.onclick=()=>{state.answers[state.index]=i;renderQuiz();$('answered').textContent=countCorrect()+' / '+stations.length+' תשובות נכונות';if(state.index===stations.length-1)render()};target.append(b)});
  const fb=$('feedback');fb.className='feedback';fb.textContent='';
  if(Number.isInteger(answer)){const correct=answer===s.correct;fb.classList.add('show');if(!correct)fb.classList.add('wrong');fb.textContent=correct?'✓ '+s.feedback:'לא בדיוק. נסה שוב — חזור להסבר המדעי מעל.'}
 }
@@ -479,7 +468,7 @@ function openMenu(){
 }
 $('menuBtn').onclick=openMenu;$('closeMenu').onclick=closeStationDialog;$('menuBackdrop').onclick=closeStationDialog;
 $('prevBtn').onclick=()=>go(state.index-1);$('nextBtn').onclick=()=>go(state.index+1);
-$('restartBtn').onclick=()=>{if(confirm('להתחיל את המסע מחדש ולמחוק את ההתקדמות במכשיר הזה?')){state={index:0,answers:{},answerResetRevision:1};go(0)}};
+$('restartBtn').onclick=()=>{if(confirm('להתחיל את המסע מחדש ולמחוק את ההתקדמות במכשיר הזה?')){state={index:0,answers:{}};go(0)}};
 // A trusted first tap is required by browsers for native fullscreen.
 // Do not interrupt or cancel the tap. Avoid unsupported in-app viewers.
 function tryFirstTapFullscreen(event){
@@ -509,6 +498,10 @@ $('downloadBtn').onclick=()=>{const root=document.documentElement.cloneNode(true
 $('coverBtn').onclick=()=>{const a=document.createElement('a');a.href=assets.cover;a.download='Nimrod_Nafi_Cover.jpg';a.click();};
 document.addEventListener('keydown',e=>{if(isMenuOpen()){if(e.key==='Escape')closeStationDialog();return;}if(['INPUT','BUTTON','SUMMARY','TEXTAREA'].indexOf(document.activeElement&&document.activeElement.tagName)!==-1)return;if(e.key==='ArrowLeft'){e.preventDefault();go(state.index+1)}if(e.key==='ArrowRight'){e.preventDefault();go(state.index-1)}});
 render();
+// Browsers may restore a previously closed/navigated page from their back-forward cache.
+window.addEventListener('pageshow',function(event){
+ if(event.persisted){state={index:0,answers:{}};go(0);}
+});
 </script>
 </body>
 </html>
