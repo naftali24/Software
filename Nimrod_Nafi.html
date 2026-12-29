@@ -402,8 +402,19 @@ function closeStationDialog(){
 }
 
 const key='nafi-stations-v1';
-let state={index:0,answers:{}};
-try{const x=JSON.parse(localStorage.getItem(key)||'{}');if(Number.isInteger(x.index)&&x.index>=0&&x.index<stations.length)state.index=x.index;if(x.answers&&typeof x.answers==='object')state.answers=x.answers;}catch(e){}
+let state={index:0,answers:{},answerResetRevision:1};
+try{
+ const x=JSON.parse(localStorage.getItem(key)||'{}');
+ if(Number.isInteger(x.index)&&x.index>=0&&x.index<stations.length)state.index=x.index;
+ if(x.answers&&typeof x.answers==='object'&&!Array.isArray(x.answers)){
+  for(let i=0;i<stations.length;i++){
+   const value=x.answers[i];
+   if(Number.isInteger(value)&&value>=0&&value<stations[i].choices.length)state.answers[i]=value;
+  }
+ }
+ // Reset only stations 7 and 8 once for existing devices; later answers are kept.
+ if(x.answerResetRevision!==1){delete state.answers[6];delete state.answers[7];}
+}catch(e){}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function persist(){try{localStorage.setItem(key,JSON.stringify(state));}catch(e){}}
 function countCorrect(){return stations.filter((s,i)=>state.answers[i]===s.correct).length}
@@ -468,7 +479,7 @@ function openMenu(){
 }
 $('menuBtn').onclick=openMenu;$('closeMenu').onclick=closeStationDialog;$('menuBackdrop').onclick=closeStationDialog;
 $('prevBtn').onclick=()=>go(state.index-1);$('nextBtn').onclick=()=>go(state.index+1);
-$('restartBtn').onclick=()=>{if(confirm('להתחיל את המסע מחדש ולמחוק את ההתקדמות במכשיר הזה?')){state={index:0,answers:{}};go(0)}};
+$('restartBtn').onclick=()=>{if(confirm('להתחיל את המסע מחדש ולמחוק את ההתקדמות במכשיר הזה?')){state={index:0,answers:{},answerResetRevision:1};go(0)}};
 // A trusted first tap is required by browsers for native fullscreen.
 // Do not interrupt or cancel the tap. Avoid unsupported in-app viewers.
 function tryFirstTapFullscreen(event){
