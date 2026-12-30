@@ -148,9 +148,10 @@
     .button-container button.letter-start {
         color:#a8d7ff !important;
     }
-    #nimi .back-to-word-bar { width:100%; text-align:right; }
+    #nimi .back-to-word-bar { width:100%; text-align:left; }
     #nimi #backToWordButton {
-        float:none; min-width:88px; min-height:64px; font-size:48px;
+        float:none; min-width:144px; min-height:96px; font-size:76px; font-weight:900;
+        display:inline-flex; align-items:center; justify-content:center; padding:8px 20px;
         line-height:1; background:linear-gradient(#ffe788,#d99a16) !important;
         color:#241300 !important; border-radius:14px;
     }
@@ -6983,7 +6984,7 @@
             const backButton = document.createElement("button");
             backButton.type = "button";
             backButton.id = "backToWordButton";
-            backButton.innerText = "↩";
+            backButton.innerHTML = '<svg width="88" height="62" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><path d="M 24 8 L 8 24 L 24 40 M 8 24 H 43 Q 56 24 56 11" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
             backButton.title = "חזרה למילה שבחרתי";
             backButton.setAttribute("aria-label", "חזרה למילה שבחרתי");
             backButton.addEventListener("click", goBackToWord);
