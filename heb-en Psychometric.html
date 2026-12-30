@@ -58,11 +58,6 @@
             color: black;
         }
 
-        #nimi button#exitButton {
-            background-color: red;
-            color: white;
-        }
-
         #counter {
             position: absolute;
             top: 65px;
@@ -139,11 +134,10 @@
     #nimi > button:nth-of-type(1) { color:#b5ffc8 !important; background:linear-gradient(#276744,#12402a) !important; border-color:#5cbd79 !important; }
     #nimi > button:nth-of-type(2) { color:#a1f2b1 !important; }
     #nimi > button:nth-of-type(5), #nimi > button:nth-of-type(6) { color:#ffe58a !important; }
-    #nimi button#exitButton { background:linear-gradient(#ff9d8f,#d83f2f) !important; color:#fff !important; border-color:#d83f2f; }
     button:focus-visible { outline:3px solid #fff2a4; outline-offset:2px; }
 
     /* Light gold word outlines and light blue alphabet section markers. */
-    .button-container button[onclick*="showNumber"], #nimi button:not(#exitButton) {
+    .button-container button[onclick*="showNumber"], #nimi button {
         border:2px solid #ffe58a !important;
     }
     .button-container button.letter-start {
@@ -7053,15 +7047,6 @@
                 button.style.backgroundColor = "yellow";
                 buttonList.appendChild(button);
             }
-
-            const exitButton = document.createElement("button");
-            exitButton.innerText = "Restart";
-            exitButton.id = "exitButton";
-            exitButton.addEventListener("click", function () {
-                location.reload();  // Reload the page
- 
-            });
-            buttonList.appendChild(exitButton);
 
             document.getElementById("nimi").style.display = "flex";
 
