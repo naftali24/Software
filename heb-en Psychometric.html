@@ -192,6 +192,10 @@
     }
     #wordList .word-entry:focus-visible { outline:3px solid #fff2a4; outline-offset:2px; }
     #wordList button[onclick*="startRandomClicks"] { float:none; vertical-align:baseline; line-height:1.2; margin:0; }
+    .alphabet-buttons button.active-letter {
+        background:linear-gradient(#276744,#12402a); color:#b5ffc8;
+        border-color:#79db97; box-shadow:0 2px 0 #092619;
+    }
     </style>
 </head>
 <body>
@@ -7154,6 +7158,11 @@ function speakText(text) {
         });
 
         function filterButtons(letter) {
+            document.querySelectorAll('.alphabet-buttons button').forEach(button => {
+                const active = button.textContent.trim() === letter;
+                button.classList.toggle('active-letter', active);
+                button.setAttribute('aria-pressed', String(active));
+            });
             const allButtons = document.querySelectorAll('#wordList .word-entry, .button-container button:not(#backToWordButton):not(#topRestartButton)');
             allButtons.forEach(button => {
                 if (!button.innerText.startsWith(letter)) {
