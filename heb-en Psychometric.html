@@ -135,9 +135,9 @@
         max-width:100%; white-space:normal; overflow-wrap:anywhere; text-align:center;
         background:#21170d !important; color:#a8d7ff !important; border-color:#805b17;
     }
-    #nimi button:nth-child(1) { color:#ffd95e !important; }
-    #nimi button:nth-child(2) { color:#a1f2b1 !important; }
-    #nimi button:nth-child(5), #nimi button:nth-child(6) { color:#ddd4c1 !important; }
+    #nimi > button:nth-of-type(1) { color:#ffd95e !important; }
+    #nimi > button:nth-of-type(2) { color:#a1f2b1 !important; }
+    #nimi > button:nth-of-type(5), #nimi > button:nth-of-type(6) { color:#ddd4c1 !important; }
     #nimi button#exitButton { background:linear-gradient(#ff9d8f,#d83f2f) !important; color:#fff !important; border-color:#d83f2f; }
     button:focus-visible { outline:3px solid #fff2a4; outline-offset:2px; }
 
@@ -147,6 +147,12 @@
     }
     .button-container button.letter-start {
         color:#a8d7ff !important;
+    }
+    #nimi .back-to-word-bar { width:100%; text-align:right; }
+    #nimi #backToWordButton {
+        float:none; min-width:88px; min-height:64px; font-size:48px;
+        line-height:1; background:linear-gradient(#ffe788,#d99a16) !important;
+        color:#241300 !important; border-radius:14px;
     }
     </style>
 </head>
@@ -6944,6 +6950,28 @@
         ];
 
         let counter = 0;
+        let returnToWord = null;
+
+        function goBackToWord(event) {
+            event.stopPropagation();
+            const saved = returnToWord;
+            returnToWord = null;
+            const details = document.getElementById("nimi");
+            details.style.display = "none";
+            details.innerHTML = "";
+            if (!saved) return;
+            const { button, parent, next, top, scrollX, scrollY } = saved;
+            if (button.parentNode === parent) {
+                parent.insertBefore(button, next && next.parentNode === parent ? next : null);
+            }
+            requestAnimationFrame(() => {
+                if (button.getClientRects().length) {
+                    window.scrollTo({ left: scrollX, top: window.scrollY + button.getBoundingClientRect().top - top, behavior: "instant" });
+                } else {
+                    window.scrollTo({ left: scrollX, top: scrollY, behavior: "instant" });
+                }
+            });
+        }
 
         function showNumber(number) {
             document.getElementById("naftali").innerText = "" + number;
@@ -6951,6 +6979,18 @@
             const words = lists[number - 1];
 
             buttonList.innerHTML = "";
+
+            const backBar = document.createElement("div");
+            backBar.className = "back-to-word-bar";
+            const backButton = document.createElement("button");
+            backButton.type = "button";
+            backButton.id = "backToWordButton";
+            backButton.innerText = "↩";
+            backButton.title = "חזרה למילה שבחרתי";
+            backButton.setAttribute("aria-label", "חזרה למילה שבחרתי");
+            backButton.addEventListener("click", goBackToWord);
+            backBar.appendChild(backButton);
+            buttonList.appendChild(backBar);
 
             for (let i = 0; i < words.length; i++) {
                 const button = document.createElement("button");
@@ -6993,6 +7033,11 @@ function speakText(text) {
 
         function moveButtonToTop(button) {
             const buttonContainer = button.parentNode;
+            returnToWord = {
+                button, parent: buttonContainer, next: button.nextSibling,
+                top: button.getBoundingClientRect().top,
+                scrollX: window.scrollX, scrollY: window.scrollY
+            };
             button.style.backgroundColor = 'lightgreen';
             buttonContainer.insertBefore(button, buttonContainer.firstChild);
             counter++;
@@ -7009,7 +7054,7 @@ function speakText(text) {
         }
 
         function simulateRandomClick() {
-            const buttons = document.querySelectorAll('.button-container button');
+            const buttons = document.querySelectorAll('.button-container button:not(#backToWordButton)');
             const randomIndex = getRandomInt(buttons.length - 1);
             buttons[randomIndex].click();
         }
@@ -7018,6 +7063,7 @@ function speakText(text) {
         }
 
         function handleKeyPress(event) {
+         if (event.target.id === "backToWordButton") return;
          simulateRandomClick();
 
     // Scroll to the top of the page after a 1-second delay
@@ -7036,7 +7082,7 @@ function speakText(text) {
         });
 
         function filterButtons(letter) {
-            const allButtons = document.querySelectorAll('.button-container button');
+            const allButtons = document.querySelectorAll('.button-container button:not(#backToWordButton)');
             allButtons.forEach(button => {
                 if (!button.innerText.startsWith(letter)) {
                     button.style.display = 'none';
