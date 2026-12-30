@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120b04">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ממיסים — דיפוזיה ואוסמוזה">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="ממסים, תמיסות, דיפוזיה, אוסמוזה, פלסמוליזה ודפלסמוליזה — לימוד עם המחשות ושאלות.">
+<title>ממיסים — דיפוזיה ואוסמוזה</title>
+<style>
+:root{
+  color-scheme:dark;--bg:#120b04;--panel:#21170d;--panel2:#2b1d0e;--line:#9a711f;
+  --gold:#ffd85b;--gold-light:#fff3a9;--ink:#fff;--muted:#ddd4c1;
+  --radius:15px;--blue:#bfe7ff;font-family:Arial,"Noto Sans Hebrew",sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink)}
+body{background:radial-gradient(ellipse at 85% 0%,#3a220c 0%,#120b04 52%,#080600 100%);font-size:17px;overflow:hidden;overscroll-behavior:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:disabled{opacity:.28;cursor:default}
+.app{max-width:1320px;margin:auto;width:100%;height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;
+ padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right));padding-bottom:max(8px,env(safe-area-inset-bottom));}
+.top{
+ flex:none;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:10px;
+ padding:calc(7px + env(safe-area-inset-top)) 4px 8px;border-bottom:1px solid #aa7d2e;
+ background:#120b04c9;box-shadow:0 4px 12px #0005;
+}
+.brand{font-weight:800;font-size:clamp(19px,5vw,26px);color:var(--gold-light);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25;text-shadow:0 1px 3px #000}
+.brand .subtitle{display:block;color:#d5b878;font-size:12px;font-weight:normal;margin-top:2px}
+.gold-btn{background:linear-gradient(180deg,#ffeba7 0%,#f5c83f 46%,#c08613 100%);border:1px solid #f3ce66;border-bottom:3px solid #875c10;border-radius:12px;box-shadow:inset 0 1px 2px #fff9,0 3px 8px #0005;color:#221604;
+ display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;font-weight:800}
+.owl{font-size:29px;line-height:1}
+.topic-count{color:#ffecab;text-align:center;font-size:16px;font-weight:700;direction:ltr;font-variant-numeric:tabular-nums}
+.topicbar{
+ flex:none;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:8px;
+ padding:8px 3px;min-height:49px;
+}
+.topic-title{color:var(--gold-light);font-weight:800;font-size:clamp(16px,4.25vw,25px);line-height:1.26;text-align:center;margin:0;overflow-wrap:anywhere;text-shadow:0 1px 2px #000}
+.arrow{height:42px;min-height:42px;min-width:44px}
+.chevron{display:block;width:14px;height:14px;border:solid #3a2503;border-width:0 5px 5px 0;border-radius:2px}
+.prev .chevron{transform:rotate(-45deg);margin-left:-4px}
+.next .chevron{transform:rotate(135deg);margin-right:-4px}
+.main{flex:1;min-height:0;display:grid;gap:9px;grid-template-rows:minmax(80px,22vh) minmax(0,1fr) minmax(106px,22vh);
+ grid-template-rows:minmax(80px,22dvh) minmax(0,1fr) minmax(106px,22dvh);grid-template-areas:"picture" "text" "qa";
+}
+.main.answer-open{grid-template-rows:minmax(72px,20vh) minmax(0,1fr) minmax(150px,32vh);grid-template-rows:minmax(72px,20dvh) minmax(0,1fr) minmax(150px,32dvh)}
+.main.no-picture{grid-template-rows:48px minmax(0,1fr) minmax(106px,22vh);grid-template-rows:48px minmax(0,1fr) minmax(106px,22dvh)}
+.main.no-picture.answer-open{grid-template-rows:48px minmax(0,1fr) minmax(150px,32vh);grid-template-rows:48px minmax(0,1fr) minmax(150px,32dvh)}
+.card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;min-width:0;min-height:0;box-shadow:0 4px 16px #0004;background:linear-gradient(145deg,var(--panel2),var(--panel))}
+.visual{grid-area:picture;display:grid;place-items:center;background:#080705;border:1.5px solid #c39840}
+.visual img{width:100%;height:100%;min-width:0;min-height:0;display:block;object-fit:contain;object-position:center}
+.visual .placeholder{color:#bba16c;font-size:14px;text-align:center;padding:6px}
+.reader{grid-area:text;display:flex;flex-direction:column}
+.text-scroll{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 14px 18px;scrollbar-width:thin;scrollbar-color:#ac8237 #21170d;}
+.text-scroll:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+.read-block{border-right:2px solid transparent;padding-right:10px;margin-right:-3px}
+.read-block.active{border-right-color:#d5a747}
+.read-block p{font-size:clamp(17px,4.6vw,21px);font-weight:400;line-height:1.7;margin:0 0 15px;overflow-wrap:break-word}
+.read-block p:last-child{margin-bottom:15px}
+.qa{grid-area:qa;display:flex;flex-direction:column;background:linear-gradient(150deg,#33230f,#1d140a);border-color:#d7a947;overflow:hidden}
+.qa-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#b78c3f #20150b;}
+.question{padding:11px 12px 10px;width:100%;background:transparent;text-align:right;border:0;display:block;color:#fff3a9;min-height:100%;font-weight:700;font-size:clamp(16px,4.35vw,21px);line-height:1.42;white-space:normal;overflow-wrap:break-word}
+.question[aria-expanded=true]{min-height:0}
+.q-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:#dfc480;font-weight:700;margin-bottom:6px}
+.q-number{font-variant-numeric:tabular-nums;direction:ltr;letter-spacing:.3px}
+.q-action{display:flex;align-items:center;gap:5px}
+.q-action span{font-size:19px;line-height:1;color:#ffe28c}
+.question-text{display:block}
+.answer{border-top:1px solid #896428;margin:0 12px;padding:10px 0 13px;color:#fff4d1;font-size:clamp(16px,4.1vw,20px);line-height:1.55}
+.answer strong{display:block;color:#bfe7ff;font-size:13px;margin-bottom:4px}
+.overlay{position:fixed;z-index:20;inset:0;background:#000a;display:flex;justify-content:center;align-items:center;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));}
+.menu{width:min(620px,100%);max-height:100%;min-height:0;border:1px solid #ad8132;border-radius:18px;background:#25190d;box-shadow:0 18px 70px #000b;display:flex;flex-direction:column;overflow:hidden}
+.menu-head{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#120b04;padding:10px 13px;border-bottom:1px solid #ac8031;color:var(--gold-light)}
+.menu-head h2{font-size:21px;margin:0}
+.close{width:42px;min-width:42px;height:42px;min-height:42px;font-size:24px}
+.menu-body{padding:9px 10px;overflow:auto;min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.menu-item{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:5px 0;text-align:right;border:1px solid #7f5b25;border-radius:10px;background:#2c1c0d;color:#fff2c4;font-weight:700;font-size:17px;padding:9px 11px}
+.menu-item.current{border:2px solid var(--gold);background:#5b3b10;color:#fff5a0;padding:8px 10px}
+.menu-item .n{font-size:15px;color:#d5ac50;flex:0 0 23px;text-align:center}
+.menu-item .title{flex:1;min-width:0}
+.menu-item .mark{font-size:12px;color:#dfc072}
+.menu-source{font-size:12px;color:#c9ad79;text-align:center;margin:14px 0 7px;line-height:1.5}
+@media(min-width:850px), (orientation:landscape) and (max-height:660px) and (min-width:570px){
+ .app{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+ .top{padding-left:7px;padding-right:7px}
+ .topicbar{padding:9px 4px}
+ .main,.main.answer-open,.main.no-picture,.main.no-picture.answer-open{grid-template-columns:minmax(0,1.26fr) minmax(0,.74fr);grid-template-rows:minmax(100px,40%) minmax(0,1fr);grid-template-areas:"text picture" "text qa";gap:12px}
+ .main.no-picture,.main.no-picture.answer-open{grid-template-rows:48px minmax(0,1fr)}
+ .text-scroll{padding:20px 20px 22px}
+ .read-block p{font-size:clamp(18px,1.6vw,22px);line-height:1.85}
+ .visual img{object-fit:contain}
+ .question{padding:18px 17px;font-size:clamp(18px,1.7vw,23px)}
+ .answer{margin:0 17px;padding:14px 0;font-size:clamp(18px,1.5vw,22px)}
+ .q-top{font-size:14px}
+}
+@media(max-width:360px){
+ .top{gap:5px;padding-bottom:5px}
+ .brand{font-size:19px}.brand .subtitle{display:none}
+ .topicbar{gap:4px;padding:6px 1px}
+ .topic-title{font-size:16px}
+ .main{gap:6px}
+ .text-scroll{padding:9px 10px 13px}
+ .read-block p{font-size:17px;line-height:1.6}
+ .question{padding:9px 10px;font-size:16px}
+ .answer{margin:0 10px;font-size:16px}
+}
+@media(max-height:550px) and (orientation:portrait){
+ .brand .subtitle{display:none}
+ .main{grid-template-rows:minmax(66px,18dvh) minmax(0,1fr) minmax(95px,23dvh)}
+ .main.answer-open{grid-template-rows:minmax(60px,15dvh) minmax(0,1fr) minmax(125px,33dvh)}
+ .main.no-picture{grid-template-rows:35px minmax(0,1fr) minmax(95px,23dvh)}
+ .main.no-picture.answer-open{grid-template-rows:35px minmax(0,1fr) minmax(125px,33dvh)}
+}
+@media(orientation:landscape) and (max-height:450px){
+ .top{padding-top:calc(3px + env(safe-area-inset-top));padding-bottom:4px}
+ .brand{font-size:20px}.brand .subtitle{display:none}.gold-btn{min-height:38px;min-width:38px}
+ .topicbar{padding:4px;min-height:40px}
+ .topic-title{font-size:18px}.arrow{min-height:36px;height:36px}
+ .main,.main.answer-open,.main.no-picture,.main.no-picture.answer-open{gap:6px}
+ .text-scroll{padding:8px 12px}
+ .question{padding:8px 10px;font-size:16px}
+ .answer{margin:0 10px;font-size:16px}
+}
+
+/* Stable image and question dimensions; the reading pane alone gives up
+   space when an answer is opened. All sizes adapt to the usable viewport. */
+.app{--vh:1vh}
+@supports(height:100dvh){.app{--vh:1dvh}}
+.brand{white-space:normal;overflow:visible;text-overflow:clip;font-size:clamp(17px,4.4vw,26px);line-height:1.2}
+.prev .chevron{transform:rotate(225deg);margin:5px 0 0}
+.next .chevron{transform:rotate(45deg);margin:-5px 0 0}
+.main{
+ --image-height:calc(22 * var(--vh) + 40px);
+ --question-height:clamp(96px,calc(17 * var(--vh)),146px);
+ --answer-height:clamp(80px,calc(18 * var(--vh)),168px);
+ --picture-row:var(--image-height);
+ grid-template-columns:minmax(0,1fr);
+ grid-template-rows:var(--picture-row) minmax(0,1fr) var(--question-height);
+ grid-template-areas:"picture" "text" "qa";
+}
+.main.no-picture{--picture-row:48px}
+.main.answer-open,.main.no-picture.answer-open{
+ grid-template-rows:var(--picture-row) minmax(0,1fr) calc(var(--question-height) + var(--answer-height));
+}
+.main.no-picture{grid-template-rows:var(--picture-row) minmax(0,1fr) var(--question-height)}
+.main.no-picture.answer-open{grid-template-rows:var(--picture-row) minmax(0,1fr) calc(var(--question-height) + var(--answer-height))}
+.visual{height:100%;width:100%;min-height:0;overflow:hidden}
+.visual img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:cover;object-position:center}
+.read-block p{color:var(--blue);line-height:1.54;margin-bottom:13px}
+.read-block p:last-child{margin-bottom:13px}
+.qa-scroll{display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.question,.question[aria-expanded=true]{
+ flex:0 0 calc(var(--question-height) - 2px);height:calc(var(--question-height) - 2px);min-height:0;overflow:auto;
+ scrollbar-width:thin;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+}
+.answer{color:var(--blue);flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+ scrollbar-width:thin;scrollbar-color:#b78c3f #20150b;line-height:1.48;margin-top:0;margin-bottom:0;
+}
+.q-marker{display:inline-grid;place-items:center;vertical-align:baseline;width:21px;height:21px;padding:0;margin:0 3px;
+ border-radius:50%;border:1px solid #edbb4e;background:#36240b;color:#ffd85b;font-size:15px;font-weight:900;line-height:1;box-shadow:0 1px 3px #0005}
+.read-block.active .q-marker{background:#eac24a;color:#271a05;border-color:#fff2ab}
+@media(min-width:850px), (orientation:landscape) and (max-height:660px) and (min-width:570px){
+ .main,.main.answer-open,.main.no-picture,.main.no-picture.answer-open{
+  --question-height:clamp(86px,calc(17 * var(--vh)),146px);
+  --answer-height:clamp(64px,calc(18 * var(--vh)),160px);
+  grid-template-columns:minmax(0,1.26fr) minmax(0,.74fr);
+  grid-template-rows:minmax(0,1fr) var(--question-height);
+  grid-template-areas:"text picture" "qa picture";
+ }
+ .main.answer-open,.main.no-picture.answer-open{grid-template-rows:minmax(0,1fr) calc(var(--question-height) + var(--answer-height))}
+ .visual{height:min(100%,calc(40% + 40px));align-self:start}
+ .main.no-picture .visual{height:48px}
+ .read-block p{line-height:1.65}
+ .question{padding:12px 15px}
+ .answer{padding:10px 0 12px}
+}
+@media(max-height:550px) and (orientation:portrait){
+ .main{
+  --image-height:calc(18 * var(--vh) + 40px);
+  --question-height:clamp(84px,calc(17 * var(--vh)),100px);
+  --answer-height:clamp(63px,calc(16 * var(--vh)),90px)
+ }
+ .main.no-picture{--picture-row:35px}
+}
+@media(orientation:landscape) and (max-height:450px){
+ .main,.main.answer-open,.main.no-picture,.main.no-picture.answer-open{
+  --question-height:clamp(76px,calc(22 * var(--vh)),100px);
+  --answer-height:clamp(53px,calc(20 * var(--vh)),87px)
+ }
+}
+@media(max-width:360px){.brand{font-size:17px}.read-block p{line-height:1.48}}
+
+
+/* Observation photographs are embedded, so they also work offline.
+   The outer picture box retains exactly the previous fixed dimensions. */
+.visual{display:flex;flex-direction:column;align-items:stretch;justify-content:center;position:relative}
+.photo-frame{flex:1 1 0%;min-height:0;min-width:0;width:100%;padding:0;margin:0;border:0;background:#080705;overflow:hidden;display:block}
+.photo-frame:disabled{opacity:1;cursor:default}
+.photo-frame img{width:100%;height:100%;display:block;object-fit:cover}
+.visual.observation .photo-frame img{object-fit:cover;object-position:center}
+.visual .placeholder{margin:auto}
+.photo-caption{flex:0 0 auto;max-height:54%;overflow:auto;padding:5px 8px 6px;background:#170e05;border-bottom:1px solid #b99342;color:#fff3ba;line-height:1.28;overscroll-behavior:contain}
+.photo-caption-text{font-size:clamp(12px,3.3vw,15px);font-weight:normal}
+.photo-caption-text strong{color:#ffdc72;font-weight:800}
+.photo-credit{display:block;color:#d9dddf;font-size:11px;line-height:1.2;margin-top:4px;text-decoration:underline;direction:ltr;text-align:left;overflow-wrap:anywhere}
+#photoViewer{z-index:25;background:#000e;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+.photo-viewer{width:min(1160px,100%);height:100%;max-height:100%;min-height:0;display:flex;flex-direction:column;border:1px solid #b99342;border-radius:14px;background:#100b04;overflow:hidden}
+.photo-viewer-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;flex:none;color:#fff3a9}
+.photo-viewer-head strong{font-size:clamp(17px,4.5vw,24px)}
+.photo-viewer-img{flex:1 1 0%;min-height:0;width:100%;object-fit:contain;background:#000;display:block}
+.photo-viewer-info{flex:none;max-height:35%;overflow:auto;padding:9px 12px;color:#bfe7ff;font-size:clamp(15px,4vw,19px);line-height:1.4}
+.photo-viewer-info .photo-credit{font-size:12px}
+@media(max-width:360px){.photo-caption{padding:4px 6px}.photo-credit{font-size:10px}.photo-caption-text{font-size:12px}}
+
+
+/* Original instructional diagrams stay fully visible, with no external images. */
+.visual{background:#07131e}
+.photo-frame,.visual.observation .photo-frame img,.photo-frame img{object-fit:contain;background:#07131e}
+.photo-caption{max-height:40%;padding:5px 9px;background:#170e05}
+.photo-caption-text{font-size:clamp(12px,3.4vw,16px)}
+.photo-viewer-img{background:#07131e}
+@media(min-width:850px), (orientation:landscape) and (min-width:570px) and (max-height:660px){
+ .visual{height:min(100%,calc(49% + 65px))}
+}
+@media(orientation:portrait) and (min-height:620px){
+ .main{--image-height:calc(24 * var(--vh) + 40px)}
+}
+@media(max-height:550px) and (orientation:portrait){
+ .main{--image-height:calc(18 * var(--vh) + 28px)}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+ <header class="top">
+  <button class="gold-btn owl" id="menuBtn" aria-label="תפריט נושאים" aria-haspopup="dialog" title="תפריט נושאים">🦉</button>
+  <div class="brand">ממיסים — דיפוזיה ואוסמוזה</div>
+  <div class="topic-count" id="topicCount" aria-label="מספר נושא" dir="ltr">1/13</div>
+ </header>
+ <div class="topicbar">
+  <button class="gold-btn arrow prev" id="prevBtn" aria-label="הנושא הקודם"><span class="chevron" aria-hidden="true"></span></button>
+  <h1 class="topic-title" id="topicTitle"></h1>
+  <button class="gold-btn arrow next" id="nextBtn" aria-label="הנושא הבא"><span class="chevron" aria-hidden="true"></span></button>
+ </div>
+ <main class="main" id="main">
+  <div class="visual card" id="visual">
+   <div class="photo-caption" id="photoCaption" hidden>
+    <div class="photo-caption-text"><strong id="photoTitle"></strong> — <span id="photoDescription"></span></div>
+   </div>
+   <button class="photo-frame" id="photoTap" type="button" disabled aria-label="הגדלת ההמחשה">
+    <img id="hero" decoding="async" alt="">
+   </button>
+   <span class="placeholder" id="placeholder" hidden>המחשה מדעית</span>
+  </div>
+  <section class="reader card" aria-label="טקסט לקריאה">
+   <div class="text-scroll" id="reader" tabindex="0" aria-label="טקסט לקריאה ולגלילה"></div>
+  </section>
+  <section class="qa card" aria-label="שאלה ותשובה">
+   <div class="qa-scroll" id="qaScroll">
+    <button class="question" id="questionBtn" aria-expanded="false" aria-controls="answer">
+     <span class="q-top"><span class="q-number" id="questionNumber"></span><span class="q-action" id="actionText">לחץ על השאלה לתשובה <span aria-hidden="true">＋</span></span></span>
+     <span class="question-text" id="questionText"></span>
+    </button>
+    <div class="answer" id="answer" hidden><strong>התשובה</strong><div id="answerText"></div></div>
+   </div>
+  </section>
+ </main>
+</div>
+<div class="overlay" id="overlay" hidden>
+ <section class="menu" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+  <div class="menu-head"><h2 id="menuTitle">🦉 נושאים</h2><button id="closeMenu" class="gold-btn close" aria-label="סגור תפריט">×</button></div>
+  <div class="menu-body" id="menuBody"></div>
+ </section>
+</div>
+<div class="overlay" id="photoViewer" hidden>
+ <section class="photo-viewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+  <div class="photo-viewer-head"><strong id="viewerTitle"></strong><button class="gold-btn close" id="viewerClose" type="button" aria-label="סגור המחשה">×</button></div>
+  <img class="photo-viewer-img" id="viewerImage" alt="">
+  <div class="photo-viewer-info"><div id="viewerDescription"></div><a class="photo-credit" id="viewerCredit" href="#" target="_blank" rel="noopener noreferrer" dir="ltr"></a></div>
+ </section>
+</div>
+<script id="topic-data" type="application/json">[{"title":"ממס, מומס ותמיסה","blocks":[{"paragraphs":["מהי תמיסה? — תמיסה היא תערובת אחידה של שני חומרים או יותר. הממס הוא החומר שבתוכו מתפזר המומס. בכוס מי מלח, המים הם הממס והמלח הוא המומס. לאחר ההמסה לא רואים גבישי מלח, אבל המלח לא נעלם: חלקיקיו מפוזרים בין מולקולות המים."],"question":"כיצד יודעים שהמלח נשאר במים?","answer":"אפשר לאדות את המים ולקבל גבישי מלח מחדש. ההמסה אינה גורמת למלח להיעלם.","marker":{"paragraph":0,"offset":220},"diagram":"solution","caption":"גבישי מלח מתפזרים במים כי יוני הנתרן והכלוריד מוקפים במולקולות מים.","title":"מהי תמיסה?"},{"paragraphs":["מים כממס — למים יש תכונה חשובה: מולקולת מים היא קוטבית, כלומר יש בה אזור עם מטען חשמלי חלקי חיובי ואזור עם מטען חלקי שלילי. לכן מים ממיסים היטב מלחים וחומרים קוטביים רבים. לעומת זאת, שמן כמעט אינו מתמוסס במים, משום שהוא ברובו לא קוטבי."],"question":"מדוע שמן ומים יוצרים שכבות?","answer":"המשיכה בין מים לשמן חלשה יחסית למשיכה בין מולקולות המים. הם מתערבבים מעט מאוד; השמן בדרך כלל צף מפני שצפיפותו נמוכה יותר.","marker":{"paragraph":0,"offset":235},"diagram":"oil","caption":"שמן ומים: שתי שכבות נפרדות, לעומת מומס המתפזר באופן אחיד.","title":"מים כממס"}]},{"title":"ריכוז ומצבי תמיסה","blocks":[{"paragraphs":["תמיסה דלילה ומרוכזת — ריכוז מציין כמה מומס יש בכמות נתונה של תמיסה. אם מוסיפים עוד מלח לאותה כמות מים וממיסים אותו, הריכוז גדל. אם מוסיפים מים בלי להוסיף מלח, הריכוז קטן. אפשר למדוד ריכוז למשל בגרמים לליטר או במולים לליטר."],"question":"בשתי כוסות אותה כמות מים. באחת כפית סוכר ובשנייה שלוש כפיות. איזו מרוכזת יותר?","answer":"הכוס עם שלוש הכפיות, בתנאי שכל הסוכר התמוסס.","marker":{"paragraph":0,"offset":222},"diagram":"concentration","caption":"שני נפחים זהים, אבל בכוס המרוכזת יותר יש יותר חלקיקי מומס.","title":"תמיסה דלילה ומרוכזת"},{"paragraphs":["בלתי רוויה, רוויה ועל־רוויה — לתמיסה בלתי רוויה אפשר להוסיף עוד מומס שיתמוסס בתנאים הנתונים. בתמיסה רוויה נוצר שיווי משקל עם המומס המוצק: עוד חומר עשוי להישאר בתחתית. תמיסה על־רוויה מכילה יותר מומס מהמותר בשיווי משקל והיא אינה יציבה; גבישים יכולים להיווצר בעקבות הפרעה קטנה. המסיסות תלויה בחומר ובטמפרטורה."],"question":"אם נשאר סוכר מוצק בתחתית גם אחרי ערבוב ממושך, מה ייתכן?","answer":"התמיסה הגיעה לרוויה בטמפרטורה הנוכחית. הוספת סוכר נוסף לא תגדיל את הריכוז בשיווי משקל.","marker":{"paragraph":0,"offset":306},"diagram":"saturation","caption":"בתמיסה רוויה עודף מומס יכול להישאר כגבישים בתחתית.","title":"בלתי רוויה, רוויה ועל־רוויה"}]},{"title":"דיפוזיה — תנועה אקראית","blocks":[{"paragraphs":["מהי דיפוזיה? — כל החלקיקים בנוזל ובגז נמצאים בתנועה מתמדת ואקראית. כאשר ריכוזו של חומר גבוה באזור אחד ונמוך באזור אחר, יש מעבר נטו של החומר מהאזור המרוכז אל האזור הדליל. זהו תהליך הדיפוזיה, והוא מתרחש באופן פסיבי, ללא השקעת אנרגיה ישירה מצד התא."],"question":"מדוע ריח בושם מתפשט בחדר?","answer":"מולקולות הבושם נעות באקראי באוויר. בתחילה יש יותר מהן סמוך למקור, ובהדרגה הן מתפזרות גם לאזורים הרחוקים. זרמי אוויר יכולים להאיץ את הפיזור.","marker":{"paragraph":0,"offset":245},"diagram":"diffusion","caption":"חלקיקים מתפזרים מאזור צפוף לאזור דליל עד לפיזור אחיד בקירוב.","title":"מהי דיפוזיה?"},{"paragraphs":["שיווי משקל דינמי — כשהחלקיקים מפוזרים באופן אחיד, הם אינם מפסיקים לנוע. חלקיקים ממשיכים לעבור לכל הכיוונים, אך בממוצע אין שינוי נטו בריכוז בין האזורים. חשוב להבדיל בין תנועה מיקרוסקופית של מולקולות לבין התנועה הכוללת של החומר."],"question":"האם החלקיקים נעצרים כשהריכוז שווה בכל מקום?","answer":"לא. התנועה האקראית ממשיכה, אבל אין מעבר נטו בכיוון אחד.","marker":{"paragraph":0,"offset":226},"diagram":"equilibrium","caption":"גם בשיווי משקל חלקיקים נעים לשני הכיוונים.","title":"שיווי משקל דינמי"}]},{"title":"דיפוזיה במערכות חיות","blocks":[{"paragraphs":["מעבר גזים בריאות — בנאדיות הריאה ריכוז החמצן ולחצו החלקי גבוהים יותר בדרך כלל מאשר בדם המגיע לריאות, ולכן חמצן עובר בדיפוזיה אל הדם. פחמן דו־חמצני עובר בכיוון ההפוך. הדופן הדקה ושטח הפנים הגדול מקלים על חילוף הגזים."],"question":"מדוע דופן נאדית דקה במיוחד?","answer":"מרחק דיפוזיה קטן מאפשר לחילוף הגזים להתרחש במהירות גדולה יותר.","marker":{"paragraph":0,"offset":215},"diagram":"lungs","caption":"חמצן עובר מהנאדית לדם, ופחמן דו־חמצני בכיוון הנגדי.","title":"מעבר גזים בריאות"},{"paragraphs":["קרום התא — קרום התא הוא מחסום בררני. מולקולות קטנות ולא קוטביות, כגון חמצן, יכולות לעבור בהמסה בשכבת השומן של הקרום. חומרים אחרים עוברים בדיפוזיה מזורזת באמצעות תעלות או נשאים, אם קיים מפל מתאים. לא כל חומר יכול לעבור בחופשיות."],"question":"האם יון נתרן עובר בחופשיות דרך שכבת השומן של קרום התא?","answer":"לא בדרך כלל. הוא טעון ולכן נדרש מסלול מתאים, למשל תעלת יונים.","marker":{"paragraph":0,"offset":227},"diagram":"membrane","caption":"חלקיקים קטנים מסוימים חוצים את הקרום, ואחרים זקוקים לחלבון מעבר.","title":"קרום התא"}]},{"title":"אוסמוזה — מעבר מים","blocks":[{"paragraphs":["ההגדרה — אוסמוזה היא מעבר נטו של מים דרך קרום בררני. כאשר הקרום חדיר למים אך לא למומס, ובהיעדר הפרשי לחץ משמעותיים, מים נעים נטו מצד שבו ריכוז המומס שאינו חודר נמוך יותר אל הצד שבו ריכוזו גבוה יותר. מים יכולים לעבור בשני הכיוונים, אך הסכום אינו שווה בתחילה."],"question":"מה עובר דרך הקרום באוסמוזה?","answer":"מים. בדגם שלפנינו המומס נשאר בצד שלו משום שהקרום אינו חדיר אליו.","marker":{"paragraph":0,"offset":257},"diagram":"osmosis","caption":"מים כחולים יכולים לעבור; המומס הכתום נשאר בכל צד.","title":"ההגדרה"},{"paragraphs":["מדוע גובה הנוזל משתנה? — בניסוי עם צינור בצורת U, קרום בררני מפריד בין שתי התמיסות. כאשר מים עוברים נטו אל הצד המרוכז, גובה הנוזל בצד זה עולה. העלייה יוצרת הפרש לחץ המתנגד להמשך מעבר המים. בשיווי משקל אין מעבר נטו, גם אם הריכוזים אינם זהים."],"question":"האם אוסמוזה תמיד נמשכת עד ששני הריכוזים שווים?","answer":"לא. לחץ הידרוסטטי או לחץ בתוך התא יכולים לאזן את הכוח המניע של האוסמוזה עוד לפני השוואת הריכוזים.","marker":{"paragraph":0,"offset":240},"diagram":"utube","caption":"מפלס הנוזל עולה בצד שאליו עוברים מים נטו.","title":"מדוע גובה הנוזל משתנה?"}]},{"title":"שלושה מצבי תמיסה ביחס לתא","blocks":[{"paragraphs":["היפוטונית, איזוטונית והיפרטונית — המונחים מתארים את השפעת התמיסה החיצונית על נפח התא. תמיסה היפוטונית גורמת לכניסת מים נטו, איזוטונית אינה גורמת לשינוי מתמשך בנפח, והיפרטונית גורמת ליציאת מים נטו. ההשוואה מתייחסת בעיקר למומסים שאינם חוצים את הקרום בקלות, ולא לכל החומרים המומסים סתם."],"question":"בתמיסה היפרטונית ביחס לתא, לאיזה כיוון ינועו המים נטו?","answer":"מן התא החוצה, אל התמיסה החיצונית.","marker":{"paragraph":0,"offset":283},"diagram":"tonicity","caption":"משמאל: תא מתנפח; במרכז: נפחו נשמר; מימין: תא מתכווץ.","title":"היפוטונית, איזוטונית והיפרטונית"},{"paragraphs":["תאי דם אדומים — לתאי דם אדומים אין דופן תא קשיחה. בתמיסה היפוטונית מאוד, מים נכנסים והם עלולים להתנפח ולהיקרע. בתמיסה איזוטונית נפחם נשמר בקירוב. בתמיסה היפרטונית מים יוצאים והם מתכווצים. לכן סביבת התא צריכה להיות מתאימה."],"question":"מה ההבדל בין ריכוז מומסים גבוה בתא לבין תמיסה היפרטונית?","answer":"היפרטונית היא תכונה יחסית: התמיסה החיצונית גורמת למים לצאת מהתא משום שריכוז המומסים האפקטיביים החיצוני גבוה יותר.","marker":{"paragraph":0,"offset":221},"diagram":"tonicity","caption":"השוואת תאי דם אדומים בשלוש סביבות שונות.","title":"תאי דם אדומים"}]},{"title":"אוסמוזה בתאי צמח","blocks":[{"paragraphs":["דופן התא והחלולית — לתא צמח יש דופן קשיחה מחוץ לקרום התא, ובתאים רבים חלולית מרכזית גדולה. כאשר סביבת התא היפוטונית, מים חודרים לתא, החלולית מתרחבת ותכולת התא לוחצת על הדופן. הלחץ הזה נקרא טורגור. הדופן מתנגדת להתרחבות נוספת ומסייעת במניעת התפוצצות התא."],"question":"מדוע תא צמח אינו מתפוצץ בקלות כמו תא דם אדום במים?","answer":"דופן התא הקשיחה מתנגדת להתרחבות ומאפשרת ללחץ הטורגור לאזן את מעבר המים.","marker":{"paragraph":0,"offset":252},"diagram":"turgor","caption":"כניסת מים מרחיבה את החלולית; הדופן נשארת יציבה.","title":"דופן התא והחלולית"},{"paragraphs":["טורגור ונבילה — כאשר לצמח יש מחסור במים, לחץ הטורגור בתאים יורד. תאים נעשים פחות נוקשים, והעלים והגבעולים הרכים יכולים לנבול. השקיה עשויה לשקם את הטורגור אם התאים עדיין חיים ושורשי הצמח מתפקדים."],"question":"מה הקשר בין אוסמוזה לעלה נבול?","answer":"איבוד מים מוריד את לחץ הטורגור. חזרת מים לתאים יכולה להחזיר להם את הקשיחות.","marker":{"paragraph":0,"offset":194},"diagram":"wilt","caption":"תא מלא מים לעומת תא שאיבד מים ולחץ טורגור.","title":"טורגור ונבילה"}]},{"title":"פלסמוליזה","blocks":[{"paragraphs":["מה מתרחש בתא? — כשמכניסים תא צמח לתמיסה היפרטונית, מים עוזבים אותו באוסמוזה. החלולית מצטמקת ותכולת התא מתכווצת. בתנאים מתאימים קרום התא ניתק בחלקו מהדופן. לתהליך הזה קוראים פלסמוליזה. הדופן עצמה אינה מתכווצת כמו הקרום."],"question":"איזה חלק מתרחק מדופן התא בפלסמוליזה?","answer":"קרום התא ותכולתו המתכווצת. הדופן נשארת במקומה בקירוב.","marker":{"paragraph":0,"offset":218},"diagram":"plasmolysis","caption":"החלולית ותכולת התא מתכווצות; הקרום מתנתק מהדופן.","title":"מה מתרחש בתא?"},{"paragraphs":["המחשה במיקרוסקופ — אפשר לצפות בתאי אפידרמיס של בצל במים, ואחר כך בתמיסת מלח. אם התמיסה מרוכזת מספיק והתאים תקינים, אפשר לראות כיצד תכולת התא מצטמקת ונפער רווח בינה לבין הדופן. זהו סימן אופייני לפלסמוליזה, ולא סתם שינוי בצבע."],"question":"למה רואים רווח בדופן לאחר הוספת מלח?","answer":"מים יצאו מהתא; נפח תכולתו קטן. הדופן הקשיחה שומרת על צורתה בעוד הקרום מתרחק ממנה.","marker":{"paragraph":0,"offset":224},"diagram":"plasmolysis","caption":"תא צמח בתמיסת מלח: המרווח בין הדופן לקרום נראה בבירור.","title":"המחשה במיקרוסקופ"}]},{"title":"דפלסמוליזה","blocks":[{"paragraphs":["תהליך הפוך — דפלסמוליזה היא חזרה של תא צמח ממצב פלסמוליזה לכיוון תא מלא מים. אם מעבירים תא חי מתמיסה היפרטונית למים או לתמיסה היפוטונית, מים נכנסים נטו, החלולית מתרחבת וקרום התא מתקרב שוב לדופן. הטורגור יכול להתחדש."],"question":"איזו תמיסה תסייע בדפלסמוליזה?","answer":"תמיסה היפוטונית ביחס לתא. היא מאפשרת כניסת מים נטו.","marker":{"paragraph":0,"offset":215},"diagram":"deplasmolysis","caption":"תא שהתכווץ חוזר ומתמלא כאשר מים נכנסים אליו.","title":"תהליך הפוך"},{"paragraphs":["האם התהליך תמיד הפיך? — פלסמוליזה קלה עשויה להיות הפיכה כאשר התא שומר על שלמות הקרום ותפקודו. חשיפה קשה או ממושכת לתמיסה מרוכזת עלולה להזיק לתא. במקרה כזה גם מעבר למים לא בהכרח יתקן את הנזק."],"question":"אם תא נפגע קשות בפלסמוליזה, האם מים תמיד ישקמו אותו?","answer":"לא. דפלסמוליזה תקינה מחייבת תא חי שקרומו ומערכותיו מתפקדים.","marker":{"paragraph":0,"offset":190},"diagram":"recovery","caption":"חזרה לנפח תקין אפשרית אם התא לא ניזוק.","title":"האם התהליך תמיד הפיך?"}]},{"title":"מה משפיע על קצב הדיפוזיה?","blocks":[{"paragraphs":["טמפרטורה ומפל ריכוזים — ככל שהטמפרטורה גבוהה יותר, החלקיקים נעים בדרך כלל מהר יותר וקצב הדיפוזיה עולה. מפל ריכוזים גדול מניע מעבר נטו גדול יותר, כששאר התנאים זהים. ככל שההפרש קטן, כך קטן גם המעבר הנטו. אין פירוש הדבר שהחלקיקים מפסיקים לנוע."],"question":"טיפה של צבע במים חמים מול מים קרים — היכן צפוי פיזור מהיר יותר?","answer":"במים החמים, אם שאר התנאים שווים. בניסוי מעשי גם הסעת מים עקב הפרשי טמפרטורה יכולה להשפיע.","marker":{"paragraph":0,"offset":240},"diagram":"temperature","caption":"במים חמים הפיזור מתקדם מהר יותר בתנאים זהים.","title":"טמפרטורה ומפל ריכוזים"},{"paragraphs":["שטח פנים, מרחק וגודל החלקיק — שטח מעבר גדול ומרחק קצר מאפשרים מעבר מהיר יותר. לכן נאדיות הריאה רבות ודקות. גודל החלקיק, צמיגות הסביבה וחדירות הקרום משפיעים גם הם על מקדם הדיפוזיה. בדרך כלל חלקיקים קטנים נעים מהר יותר בסביבה נתונה, אך יש גם השפעה של צורה ואינטראקציות עם הסביבה."],"question":"מדוע מעי דק מכיל סיסים רבים?","answer":"הם מגדילים את שטח הפנים הזמין לספיגה. חומרים מסוימים עוברים בדיפוזיה ואחרים בדרכי העברה נוספות.","marker":{"paragraph":0,"offset":277},"diagram":"distance","caption":"שטח מעבר גדול ומחסום דק מאפשרים מעבר רב יותר ליחידת זמן.","title":"שטח פנים, מרחק וגודל החלקיק"}]},{"title":"מה משפיע על קצב האוסמוזה?","blocks":[{"paragraphs":["הפרש ריכוזים וחדירות — קצב האוסמוזה תלוי בהפרש הפוטנציאל הכימי של המים בין הצדדים, הנקבע בין היתר על ידי ריכוזי המומסים והלחצים. ככל שהפרש הריכוז של מומסים שאינם חוצים את הקרום גדול יותר, ובהנחה שיתר התנאים קבועים, עשוי לגדול קצב מעבר המים. בקרומים ביולוגיים תעלות מים (אקוופורינים) מאפשרות מעבר מים מהיר."],"question":"מה צפוי לקרות אם חדירות קרום התא למים תעלה?","answer":"אם קיים כוח מניע לאוסמוזה, קצב מעבר המים עשוי לגדול. חדירות גבוהה כשלעצמה אינה יוצרת כיוון מעבר נטו.","marker":{"paragraph":0,"offset":305},"diagram":"permeability","caption":"קרום בעל יותר תעלות מים מאפשר מעבר מהיר יותר באותו מפל.","title":"הפרש ריכוזים וחדירות"},{"paragraphs":["לחץ, שטח וטמפרטורה — שטח קרום גדול מאפשר יותר מעבר מים. גם הטמפרטורה ותכונות הקרום עשויות לשנות את הקצב. לחץ נגדי יכול להאט ואף לעצור את המעבר הנטו. למשל, בדופן הצמח מצטבר לחץ טורגור שמתנגד לכניסת מים נוספת. לכן כיוון וקצב האוסמוזה אינם תלויים בריכוז בלבד."],"question":"מה יקרה אם לחץ נגדי מספיק בדיוק לאזן את הכוח האוסמוטי?","answer":"לא יהיה מעבר נטו של מים, אף שמולקולות מים יכולות להמשיך לעבור לשני הכיוונים.","marker":{"paragraph":0,"offset":256},"diagram":"pressure","caption":"לחץ נגדי יכול לאזן את המעבר הנגרם מהפרש ריכוזי המומסים.","title":"לחץ, שטח וטמפרטורה"}]},{"title":"ניסוי: תפוח אדמה במי מלח","blocks":[{"paragraphs":["איך מתכננים ניסוי הוגן? — חותכים חתיכות תפוח אדמה בעלות ממדים דומים, מודדים את המסה ההתחלתית ומניחים אותן בתמיסות מלח בריכוזים שונים, עם נפח וטמפרטורה זהים ולמשך אותו זמן. אפשר להשתמש במים ללא מלח כקבוצת השוואה. מנגבים בעדינות לפני השקילה השנייה."],"question":"מה המשתנה הבלתי תלוי בניסוי?","answer":"ריכוז המלח בתמיסה. השינוי היחסי במסה הוא המשתנה התלוי שבודקים.","marker":{"paragraph":0,"offset":246},"diagram":"experiment","caption":"חתיכות תפוח אדמה זהות בתמיסות בריכוזים הולכים וגדלים.","title":"איך מתכננים ניסוי הוגן?"},{"paragraphs":["איך מפרשים את התוצאות? — אם חתיכה עולה במסה, סביר שנכנסו אליה מים נטו. אם היא יורדת במסה, סביר שיצאו ממנה מים נטו. הריכוז שבו השינוי במסה קרוב לאפס נותן אומדן למצב איזוטוני בתנאי הניסוי. חזרות על הניסוי ושמירה על התנאים עוזרות להבחין בתוצאה אמינה."],"question":"האם ירידה במסה היא הוכחה שכל המלח נכנס לתוך תפוח האדמה?","answer":"לא. השינוי במסה משקף בעיקר תנועת מים בתנאי הניסוי; צריך לשקול גם חדירות למומסים ותהליכים נוספים.","marker":{"paragraph":0,"offset":247},"diagram":"graph","caption":"גרף סכמטי: ככל שריכוז המלח עולה, שינוי המסה עשוי להפוך מחיובי לשלילי.","title":"איך מפרשים את התוצאות?"}]},{"title":"סיכום: דיפוזיה מול אוסמוזה","blocks":[{"paragraphs":["מה משותף ומה שונה? — שני התהליכים פסיביים ונובעים מתנועה פיזיקלית וממפל מתאים. דיפוזיה מתארת פיזור של חומר כתוצאה ממפל ריכוזים; היא אינה דורשת בהכרח קרום. אוסמוזה מתארת מעבר נטו של מים דרך קרום בררני עקב הפרש בפוטנציאל המים. בשניהם אפשר להגיע לשיווי משקל דינמי."],"question":"האם דיפוזיה חייבת קרום? והאם אוסמוזה חייבת קרום בררני?","answer":"דיפוזיה אינה חייבת קרום. אוסמוזה במובנה הביולוגי כן מחייבת קרום בררני למים ולמומסים.","marker":{"paragraph":0,"offset":261},"diagram":"compare","caption":"בדיפוזיה מומס מתפזר; באוסמוזה מים עוברים דרך קרום בררני.","title":"מה משותף ומה שונה?"},{"paragraphs":["שאלת חזרה מסכמת — נניח שהכנסנו תא צמח לתמיסה מרוכזת מאוד של מלח, והמומס אינו חודר לקרום בזמן הניסוי. מים יוצאים מן התא, החלולית קטנה, ואם התהליך משמעותי הקרום מתרחק מהדופן. אחר כך מעבירים את התא למים נקיים."],"question":"מהם שמות שני התהליכים ומה כיוון מעבר המים בכל אחד?","answer":"בתמיסת המלח: פלסמוליזה עקב יציאת מים. במים נקיים: דפלסמוליזה עקב כניסת מים, בתנאי שהתא נשאר חי.","marker":{"paragraph":0,"offset":206},"diagram":"cycle","caption":"פלסמוליזה ודפלסמוליזה הן תגובות הפוכות לשינוי סביבת התא.","title":"שאלת חזרה מסכמת"}]}]</script>
+<script>
+(function(){
+'use strict';
+const data=JSON.parse(document.getElementById('topic-data').textContent);
+const diagramCache=new Map();
+
+function makeDiagram(kind){
+ if(diagramCache.has(kind))return diagramCache.get(kind);
+ const c=document.createElement('canvas');c.width=960;c.height=460;
+ const g=c.getContext('2d'), W=c.width,H=c.height;
+ const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#142c39');bg.addColorStop(1,'#07131e');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ const C={water:'#65dfff',solute:'#ffab50',gold:'#ffdb7a',white:'#f4f9ff',muted:'#a8c5d9',wall:'#a7df83',mem:'#b7f197'};
+ function rr(x,y,w,h,r,fill,stroke,lw=3){g.beginPath();g.roundRect(x,y,w,h,r);if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.stroke()}}
+ function circle(x,y,r,fill,stroke,lw=2){g.beginPath();g.arc(x,y,r,0,Math.PI*2);if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.stroke()}}
+ function text(s,x,y,size=29,color=C.white){g.font='700 '+size+'px Arial, sans-serif';g.textAlign='center';g.textBaseline='middle';g.direction='rtl';g.fillStyle=color;g.fillText(s,x,y)}
+ function line(x,y,x2,y2,color,lw=4){g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.strokeStyle=color;g.lineWidth=lw;g.stroke()}
+ function arrow(x,y,x2,y2,color=C.water,lw=6){line(x,y,x2,y2,color,lw);let a=Math.atan2(y2-y,x2-x);g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-19*Math.cos(a-.53),y2-19*Math.sin(a-.53));g.lineTo(x2-19*Math.cos(a+.53),y2-19*Math.sin(a+.53));g.closePath();g.fillStyle=color;g.fill()}
+ let seed=17;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+ function dots(x,y,w,h,n,color,r=7){for(let i=0;i<n;i++)circle(x+rand()*w,y+rand()*h,r,color)}
+ function gridDots(x,y,w,h,n,color,r=7){const cols=Math.ceil(Math.sqrt(n*w/h));const rows=Math.ceil(n/cols);for(let i=0;i<n;i++){let a=i%cols,b=Math.floor(i/cols);circle(x+(a+.5)*w/cols+(rand()-.5)*8,y+(b+.5)*h/rows+(rand()-.5)*8,r,color)}}
+ function caption(s){text(s,W/2,427,27,C.gold)}
+ function legend(){circle(230,425,9,C.water);text('מים',285,425,24,C.water);circle(545,425,9,C.solute);text('מומס',610,425,24,C.solute)}
+ function tank(x,y,w,h,n,label,level=.85,solid=false,oil=false){rr(x,y,w,h,12,'#081c29','#86aebd',4);let ly=y+h*(1-level);rr(x+5,ly,w-10,h*(level)-5,6,'#21688799',null);line(x+7,ly,x+w-7,ly,C.water,3);if(oil){rr(x+5,y+8,w-10,ly-y-8,5,'#d8a23fbd',null);text('שמן',x+w/2,y+(ly-y)/2,28,'#fff1ab');text('מים',x+w/2,ly+(y+h-ly)/2,30,C.water)}else gridDots(x+15,ly+14,w-30,y+h-ly-27,n,C.solute,8);if(solid){for(let i=0;i<13;i++){let a=x+15+i*(w-30)/13;rr(a,y+h-18,14,12,2,C.gold,null)}}text(label,x+w/2,y-24,28,C.white)}
+ function box(x,y,w,h,nLeft,nRight,barrier=false,net=true,labelLeft='ריכוז נמוך',labelRight='ריכוז גבוה'){
+  rr(x,y,w,h,16,'#13435b99','#7aafbe',4);text(labelLeft,x+w*.25,y-25,28);text(labelRight,x+w*.75,y-25,28);
+  gridDots(x+15,y+22,w*.5-34,h-44,nLeft,C.solute,8);gridDots(x+w*.5+19,y+22,w*.5-34,h-44,nRight,C.solute,8);
+  if(barrier){for(let yy=y+8;yy<y+h-8;yy+=24){rr(x+w/2-6,yy,12,13,4,C.gold,null)}dots(x+22,y+12,w-44,h-25,32,C.water,4)}
+  if(net){arrow(x+w*.34,y+h*.50,x+w*.67,y+h*.50,barrier?C.water:C.gold,8)}else{arrow(x+w*.35,y+h*.43,x+w*.65,y+h*.43,C.water,5);arrow(x+w*.65,y+h*.65,x+w*.35,y+h*.65,C.water,5)}
+ }
+ function plant(x,y,w,h,state,heading,arrows=''){text(heading,x+w/2,y-27,28);rr(x,y,w,h,21,'#173b31',C.wall,9);let inset=state==='full'?10:state==='mid'?21:55;rr(x+inset,y+inset,w-inset*2,h-inset*2,24,'#357f63',C.mem,4);let v=inset+17;rr(x+v,y+v,w-v*2,h-v*2,22,'#2b9fb3','#73dce0',3);circle(x+inset+20,y+inset+22,13,'#e2c66c','#faf1b5',2);if(w>300&&h>230){text('חלולית',x+w/2,y+h/2,26);text('דופן',x+w/2,y+h+24,22,C.wall)}if(arrows==='in'){arrow(x-58,y+h/2,x+inset+19,y+h/2,C.water,7);arrow(x+w+58,y+h/2,x+w-inset-19,y+h/2,C.water,7)}if(arrows==='out'){arrow(x+inset+35,y+h/2,x-57,y+h/2,C.water,7);arrow(x+w-inset-35,y+h/2,x+w+57,y+h/2,C.water,7)}}
+ function membrane(x,y,h,channels=2){for(let i=0;i<2;i++){for(let yy=y;yy<=y+h;yy+=19){circle(x+(i===0?-12:12),yy,8,'#f4c96a');line(x+(i===0?-7:7),yy,x,yy+7,'#f4c96a',3)}}for(let k=0;k<channels;k++){let yy=y+(k+1)*h/(channels+1);rr(x-24,yy-13,48,26,7,'#3b96c3','#a7edff',3);line(x-25,yy,x+25,yy,'#133546',5)}}
+ switch(kind){
+ case 'solution':tank(95,90,270,260,0,'מים',.80);for(let i=0;i<9;i++)rr(180+(i%3)*21,122+Math.floor(i/3)*18,17,17,3,C.gold,null);arrow(389,220,545,220,C.gold,8);tank(595,90,270,260,28,'תמיסת מלח',.80);caption('החלקיקים נשארים בתמיסה');break;
+ case 'oil':tank(305,70,350,300,0,'שתי שכבות',.54,false,true);caption('שמן ומים אינם יוצרים תמיסה אחידה');break;
+ case 'concentration':tank(120,90,280,265,9,'תמיסה דלילה');tank(560,90,280,265,39,'תמיסה מרוכזת');caption('אותו נפח — מספר שונה של חלקיקי מומס');break;
+ case 'saturation':tank(50,100,245,245,13,'בלתי רוויה');tank(357,100,245,245,35,'רוויה',.85,true);tank(665,100,245,245,49,'על־רוויה');caption('על־רוויה היא מצב בלתי יציב');break;
+ case 'diffusion':rr(55,100,360,235,18,'#194c6490','#8db7c5',4);gridDots(72,120,125,195,35,C.solute,8);text('בתחילה',235,74,30);arrow(430,220,530,220,C.gold,7);rr(545,100,360,235,18,'#194c6490','#8db7c5',4);gridDots(564,120,322,195,35,C.solute,8);text('לאחר זמן',725,74,30);caption('התנועה האקראית יוצרת פיזור הדרגתי');break;
+ case 'equilibrium':box(105,90,750,255,21,21,false,false,'ריכוז שווה','ריכוז שווה');caption('תנועה בשני הכיוונים — אין מעבר נטו');break;
+ case 'lungs':rr(75,100,350,220,80,'#276c88','#9ce6ff',4);text('אוויר בנאדית',247,70,30);gridDots(100,125,290,165,27,C.water,7);rr(550,100,335,220,45,'#772b45','#f38d9b',4);text('נימית דם',720,70,30);for(let i=0;i<5;i++){circle(600+(i%3)*104,160+Math.floor(i/3)*97,31,'#cb4058','#ff979e',3);circle(600+(i%3)*104,160+Math.floor(i/3)*97,13,'#7e2036')}arrow(385,165,570,165,C.water,7);text('O₂',477,136,32,C.water);arrow(575,260,385,260,C.gold,7);text('CO₂',477,288,30,C.gold);caption('מעבר גזים דרך דופן דקה');break;
+ case 'membrane':rr(80,90,800,270,14,'#12445a90','#678ca0',3);membrane(480,112,218,2);text('מחוץ לתא',260,65,30);text('בתוך התא',700,65,30);dots(110,120,260,210,21,C.gold,8);dots(590,120,250,210,7,C.gold,8);arrow(350,185,600,185,C.water,7);arrow(350,256,455,256,C.solute,5);circle(445,295,15,C.solute);line(432,282,458,308,'#fff',4);line(458,282,432,308,'#fff',4);caption('קרום בררני: מעבר תלוי בתכונות החלקיק');break;
+ case 'osmosis':box(95,105,770,245,8,32,true,true);legend();break;
+ case 'utube':g.strokeStyle='#789cad';g.lineWidth=88;g.lineJoin='round';g.lineCap='round';g.beginPath();g.moveTo(260,55);g.lineTo(260,308);g.quadraticCurveTo(260,360,330,360);g.lineTo(630,360);g.quadraticCurveTo(700,360,700,308);g.lineTo(700,55);g.stroke();g.strokeStyle='#0e2533';g.lineWidth=74;g.stroke();g.strokeStyle='#2f91bb';g.lineWidth=65;g.beginPath();g.moveTo(260,175);g.lineTo(260,308);g.quadraticCurveTo(260,360,330,360);g.lineTo(630,360);g.quadraticCurveTo(700,360,700,308);g.lineTo(700,95);g.stroke();line(227,175,293,175,C.water,4);line(667,95,733,95,C.water,4);for(let i=0;i<4;i++)circle(260,210+i*32,7,C.solute);for(let i=0;i<9;i++)circle(700+(i%2)*14-7,112+i*22,7,C.solute);for(let i=0;i<5;i++)rr(475,324+i*16,10,10,2,C.gold,null);arrow(360,360,620,360,C.white,6);text('קרום',480,309,26,C.gold);text('מפלס נמוך',147,175,26);text('מפלס גבוה',807,95,26);caption('הפרש גובה גורם ללחץ נגדי');break;
+ case 'tonicity':{
+  const xs=[175,480,785], labels=['היפוטונית','איזוטונית','היפרטונית'], sub=['כניסת מים','ללא מעבר נטו','יציאת מים'];
+  for(let i=0;i<3;i++){rr(xs[i]-130,100,260,250,15,'#143e5699','#719caf',3);text(labels[i],xs[i],66,30);dots(xs[i]-115,116,230,215,[7,21,39][i],C.solute,6);const rad=[72,55,36][i];circle(xs[i],230,rad,'#cb5666','#ffa7a4',5);circle(xs[i],230,rad*.48,'#ad344e','#e27d85',2);if(i===0){arrow(xs[i]-116,230,xs[i]-rad+8,230,C.water,6);arrow(xs[i]+116,230,xs[i]+rad-8,230,C.water,6)}if(i===1){arrow(xs[i]-110,205,xs[i]-54,205,C.water,5);arrow(xs[i]-56,261,xs[i]-110,261,C.water,5)}if(i===2){arrow(xs[i]-31,230,xs[i]-116,230,C.water,6);arrow(xs[i]+31,230,xs[i]+116,230,C.water,6)}text(sub[i],xs[i],382,24,C.gold)}break}
+ case 'turgor':plant(260,70,440,300,'full','תא צמח מלא מים','in');caption('לחץ הטורגור דוחף את הקרום כנגד הדופן');break;
+ case 'wilt':plant(110,100,300,235,'full','טורגור גבוה');plant(550,100,300,235,'mid','טורגור נמוך');arrow(435,217,520,217,C.water,6);caption('הפחתת מים מפחיתה את קשיחות התא');break;
+ case 'plasmolysis':plant(250,70,460,300,'shrunk','תא בתמיסת מלח','out');text('רווח בין הקרום לדופן',480,394,24,C.gold);break;
+ case 'deplasmolysis':case 'cycle':case 'recovery':plant(85,110,330,220,'shrunk','תא בפלסמוליזה');plant(545,110,330,220,'full','תא מתאושש');if(kind==='cycle'){arrow(431,195,527,195,C.water,7);arrow(527,255,431,255,C.gold,7)}else arrow(431,222,527,222,C.water,8);caption(kind==='cycle'?'פלסמוליזה ↔ דפלסמוליזה':'כניסת מים מחזירה את נפח התא');break;
+ case 'temperature':rr(90,110,340,235,16,'#174f7699','#6cb9ff',3);rr(530,110,340,235,16,'#80502d90','#f9ac56',3);dots(120,145,100,165,30,C.solute,8);gridDots(550,130,300,195,30,C.solute,8);text('מים קרים',260,72,30,C.water);text('מים חמים',700,72,30,C.gold);caption('לאחר אותו פרק זמן — המחשה סכמטית');break;
+ case 'distance':rr(75,110,355,233,16,'#184356','#8bb5c5',3);rr(530,110,355,233,16,'#184356','#8bb5c5',3);rr(238,120,30,212,3,'#aa9061');rr(700,120,9,212,3,C.gold);dots(96,130,125,193,22,C.solute,7);dots(550,130,125,193,22,C.solute,7);arrow(202,230,305,230,C.gold,5);for(let y of [170,230,290])arrow(640,y,772,y,C.gold,6);text('מחסום עבה',250,69,30);text('מחסום דק',710,69,30);caption('מרחק דיפוזיה קטן מאיץ את המעבר');break;
+ case 'permeability':rr(60,85,388,270,14,'#15465c90','#719caf',3);rr(512,85,388,270,14,'#15465c90','#719caf',3);membrane(254,105,230,1);membrane(706,105,230,4);dots(75,120,350,209,32,C.water,5);dots(530,120,350,209,32,C.water,5);arrow(211,220,300,220,C.water,6);for(let i=1;i<=4;i++){let yy=105+i*230/5;arrow(660,yy,750,yy,C.water,5)}text('מעט תעלות',254,52,30);text('יותר תעלות',706,52,30);caption('יותר תעלות מים → מעבר מהיר יותר');break;
+ case 'pressure':box(100,105,760,235,7,32,true,true);arrow(710,287,505,287,C.gold,7);text('לחץ נגדי',674,323,25,C.gold);caption('לחץ עשוי לאזן את המעבר הנטו');break;
+ case 'experiment':for(let i=0;i<3;i++){let x=60+i*325;tank(x,100,230,250,[0,13,37][i],['מים','מעט מלח','יותר מלח'][i]);rr(x+87,160,56,150,7,'#d9b36a','#ffe39d',3)}caption('משווים את שינוי המסה לאחר זמן זהה');break;
+ case 'graph':line(158,70,158,340,C.white,4);line(158,205,865,205,C.white,4);arrow(158,205,875,205,C.white,4);line(160,90,840,320,C.water,7);circle(495,205,10,C.gold);text('ריכוז מלח →',710,366,27);text('עלייה במסה',348,70,27);text('ירידה במסה',332,325,27);text('שינוי ≈ 0',550,176,24,C.gold);caption('דגם איכותי — לא תוצאות מדידה');break;
+ case 'compare':rr(55,100,405,245,14,'#123b5099','#75a6b6',3);gridDots(75,120,135,200,25,C.solute,7);gridDots(310,120,130,200,8,C.solute,7);arrow(185,225,345,225,C.gold,7);text('דיפוזיה',258,66,32);rr(500,100,405,245,14,'#123b5099','#75a6b6',3);for(let yy=112;yy<335;yy+=22)rr(696,yy,10,14,3,C.gold);gridDots(519,120,150,200,7,C.solute,7);gridDots(728,120,155,200,28,C.solute,7);dots(523,120,354,200,26,C.water,4);arrow(628,225,781,225,C.water,8);text('אוסמוזה',703,66,32);caption('מומס לעומת מים; ללא קרום לעומת קרום בררני');break;
+ default:caption('המחשה מדעית');
+ }
+ const url=c.toDataURL('image/png');diagramCache.set(kind,url);return url;
+}
+
+const photos=data.map(t=>t.blocks.map(b=>({title:b.title,caption:b.caption,get image(){return makeDiagram(b.diagram)}})));
+const $=id=>document.getElementById(id);
+const reader=$('reader'), main=$('main'), qaScroll=$('qaScroll'), overlay=$('overlay'), app=$('app');
+let topic=0, activeBlock=-1, blocks=[], raf=0, hideTimer=0, suppressUntil=0;
+let menuFocus=null, markers=[], visualIndex=-2, currentPhoto=null;
+function renderPicture(index){
+ const photo=(photos[topic]||[])[Math.max(0,index)]||null;
+ const next=photo?Math.max(0,index):-1;
+ if(visualIndex===next)return;
+ visualIndex=next;currentPhoto=photo;
+ const hero=$('hero'), visual=$('visual'), tap=$('photoTap'), cap=$('photoCaption');
+ visual.classList.toggle('observation',Boolean(photo));
+ cap.hidden=!photo;
+ if(photo){
+   hero.src=photo.image;hero.alt='המחשה מדעית: '+photo.title;
+   $('photoTitle').textContent=photo.title;
+   $('photoDescription').textContent=photo.caption;
+   tap.disabled=false;
+   tap.title='לחיצה להגדלת ההמחשה';
+ }else{
+   tap.disabled=true;tap.title='';
+   hero.alt='איור: '+data[topic].title;
+   hero.removeAttribute('src');
+ }
+ const hasImage=Boolean(photo);
+ hero.hidden=!hasImage;tap.hidden=!hasImage;$('placeholder').hidden=hasImage;
+ main.classList.toggle('no-picture',!hasImage);
+}
+function openPhoto(){
+ if(!currentPhoto)return;
+ const p=currentPhoto;
+ $('viewerTitle').textContent=p.title;
+ $('viewerImage').src=p.image;$('viewerImage').alt='המחשה מדעית: '+p.title;
+ $('viewerDescription').textContent=p.caption;
+ $('viewerCredit').hidden=true;
+ $('photoViewer').hidden=false;
+ app.setAttribute('inert','');app.setAttribute('aria-hidden','true');
+ $('viewerClose').focus({preventScroll:true});
+}
+function closePhoto(){
+ $('photoViewer').hidden=true;
+ app.removeAttribute('inert');app.removeAttribute('aria-hidden');
+ $('photoTap').focus({preventScroll:true});
+}
+$('photoTap').addEventListener('click',openPhoto);
+$('viewerClose').addEventListener('click',closePhoto);
+$('photoViewer').addEventListener('click',e=>{if(e.target===$('photoViewer'))closePhoto()});
+function setAnswer(show){
+ const a=$('answer');
+ a.hidden=!show;
+ $('questionBtn').setAttribute('aria-expanded',String(show));
+ $('actionText').replaceChildren(document.createTextNode(show?'לחץ להסתרה ':'לחץ על השאלה לתשובה '));
+ const sign=document.createElement('span');sign.setAttribute('aria-hidden','true');sign.textContent=show?'−':'＋';$('actionText').append(sign);
+ // Leave the image and question at their original height. Only the reading
+ // pane shrinks, and the answer gets its own scrollable space underneath.
+ suppressUntil=show?performance.now()+160:0;
+ main.classList.toggle('answer-open',show);
+ a.scrollTop=0;
+ $('questionBtn').scrollTop=0;
+}
+function activate(index,force=false){
+ if(index<0||index>=blocks.length||(!force&&activeBlock===index))return;
+ if(activeBlock>=0&&blocks[activeBlock])blocks[activeBlock].classList.remove('active');
+ activeBlock=index;blocks[index].classList.add('active');
+ const b=data[topic].blocks[index];
+ $('questionText').textContent=b.question;
+ $('answerText').textContent=b.answer;
+ $('questionNumber').textContent=(index+1)+'/'+data[topic].blocks.length;
+ setAnswer(false);
+}
+function syncQuestion(){
+ if(performance.now()<suppressUntil || !blocks.length)return;
+ const view=reader.getBoundingClientRect();
+ const bottom=view.bottom===undefined?view.top+view.height:view.bottom;
+ const anchor=view.top+Math.min(120,view.height*.40);
+ let selected=0;
+ for(let i=0;i<blocks.length;i++){
+   if(blocks[i].getBoundingClientRect().top<=anchor)selected=i;else break;
+ }
+ if(reader.scrollHeight-reader.clientHeight-reader.scrollTop<3 && reader.scrollTop>0)selected=blocks.length-1;
+ if(reader.scrollTop<3)selected=0;
+ // When a golden question mark enters the reading window, select that
+ // question and its corresponding observation photograph immediately.
+ if(photos[topic]){
+   let nearest=-1, distance=Infinity;
+   markers.forEach((mark,i)=>{
+     if(!mark)return;
+     const r=mark.getBoundingClientRect();
+     const end=r.bottom===undefined?r.top+(r.height||21):r.bottom;
+     if(r.top<bottom-1&&end>view.top+1){
+       const delta=Math.abs((r.top+end)/2-anchor);
+       if(delta<distance){distance=delta;nearest=i}
+     }
+   });
+   if(nearest>=0)selected=nearest;
+ }
+ activate(selected);
+ // At the very beginning use the topic's original illustration, until
+ // the relevant sentence/marker has entered or passed the reading window.
+ const marker=markers[selected];
+ const reached=marker&&marker.getBoundingClientRect().top<bottom-1;
+ renderPicture(selected);
+}
+function resumeReading(){
+ if(!$('answer').hidden){
+   setAnswer(false);
+ }
+}
+reader.addEventListener('wheel',resumeReading,{passive:true});
+reader.addEventListener('touchmove',resumeReading,{passive:true});
+reader.addEventListener('keydown',e=>{
+ if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key))resumeReading();
+});
+reader.addEventListener('scroll',()=>{
+ // A scrollbar drag also restores the full reading box. Ignore layout-only
+ // scroll events immediately after opening or closing an answer.
+ if(!$('answer').hidden&&performance.now()>=suppressUntil)resumeReading();
+ if(raf)return;
+ raf=requestAnimationFrame(()=>{raf=0;syncQuestion()});
+},{passive:true});
+function loadTopic(index){
+ if(index<0||index>=data.length)return;
+ if(raf)cancelAnimationFrame(raf);
+ raf=0;
+ topic=index;
+ const t=data[topic];activeBlock=-1;
+ $('topicTitle').textContent=t.title;
+ $('topicCount').textContent=(topic+1)+'/'+data.length;
+ $('prevBtn').disabled=topic===0;$('nextBtn').disabled=topic===data.length-1;
+ visualIndex=-2;markers=[];renderPicture(-1);
+ const f=document.createDocumentFragment();
+ blocks=t.blocks.map((b,index)=>{
+   const d=document.createElement('div');d.className='read-block';
+   b.paragraphs.forEach((s,pi)=>{
+     const p=document.createElement('p');
+     if(b.marker&&pi===b.marker.paragraph){
+       const pos=b.marker.offset;
+       p.append(document.createTextNode(s.slice(0,pos)+' '));
+       const mark=document.createElement('button');
+       mark.type='button';mark.className='q-marker';mark.textContent='?';
+       mark.setAttribute('aria-label','הצג שאלה '+(index+1));
+       mark.title='השאלה על המשפט הזה';
+       markers[index]=mark;
+       mark.addEventListener('click',()=>{resumeReading();activate(index,true);renderPicture(index);});
+       p.append(mark,document.createTextNode(' '+s.slice(pos)));
+     }else{p.textContent=s;}
+     d.append(p);
+   });
+   f.append(d);return d;
+ });
+ reader.replaceChildren(f);
+ reader.scrollTop=0;
+ activate(0,true);
+ requestAnimationFrame(()=>{reader.scrollTop=0;qaScroll.scrollTop=0;syncQuestion()});
+}
+function closeMenu(){
+ overlay.hidden=true;app.removeAttribute('inert');app.removeAttribute('aria-hidden');
+ if(menuFocus&&menuFocus.isConnected)menuFocus.focus({preventScroll:true});
+}
+function openMenu(){
+ menuFocus=document.activeElement;
+ const body=$('menuBody');body.replaceChildren();
+ data.forEach((t,i)=>{
+ const b=document.createElement('button');b.className='menu-item'+(i===topic?' current':'');
+ b.setAttribute('aria-current',i===topic?'true':'false');
+ const n=document.createElement('span');n.className='n';n.textContent=i+1;
+ const title=document.createElement('span');title.className='title';title.textContent=t.title;
+ b.append(n,title);
+ if(i===topic){const mark=document.createElement('span');mark.className='mark';mark.textContent='●';b.append(mark)}
+ b.addEventListener('click',()=>{loadTopic(i);closeMenu()});
+ body.append(b);
+ });
+ const credit=document.createElement('p');credit.className='menu-source';credit.textContent='המחשות סכמטיות מקוריות • לחיצה על האיור להגדלה';body.append(credit);
+ overlay.hidden=false;app.setAttribute('inert','');app.setAttribute('aria-hidden','true');
+ $('closeMenu').focus({preventScroll:true});
+ const current=body.querySelector('.current');
+ if(current)body.scrollTop=Math.max(0,current.offsetTop-body.offsetTop-body.clientHeight/2);
+}
+$('menuBtn').addEventListener('click',openMenu);
+$('closeMenu').addEventListener('click',closeMenu);
+overlay.addEventListener('click',e=>{if(e.target===overlay)closeMenu()});
+$('prevBtn').addEventListener('click',()=>loadTopic(topic-1));
+$('nextBtn').addEventListener('click',()=>loadTopic(topic+1));
+$('questionBtn').addEventListener('click',()=>{if($('answer').hidden)renderPicture(activeBlock);setAnswer($('answer').hidden)});
+document.addEventListener('keydown',e=>{
+ if(!$('photoViewer').hidden){
+   if(e.key==='Escape'){closePhoto();return}
+   if(e.key==='Tab'){
+     const first=$('viewerClose'),last=first;
+     if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+     else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+   }
+   return;
+ }
+ if(e.key==='Escape'&&!overlay.hidden){closeMenu();return}
+ if(!overlay.hidden){
+  if(e.key==='Tab'){
+   const f=Array.from(overlay.querySelectorAll('button'));
+   const first=f[0],last=f[f.length-1];
+   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  }return
+ }
+ if(e.target===reader||e.target.closest('button'))return;
+ if(e.key==='ArrowUp'){e.preventDefault();loadTopic(topic-1);}
+ if(e.key==='ArrowDown'){e.preventDefault();loadTopic(topic+1);}
+});
+window.addEventListener('resize',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;syncQuestion()})},{passive:true});
+// Start in the largest available viewport; request true fullscreen on the first user gesture.
+// iOS Safari may not allow document-wide fullscreen in a normal browser tab. Standalone
+// home-screen launch already provides the larger viewport, and failure never blocks reading.
+let fullscreenTried=false;
+function enterFullscreen(e){
+ if(fullscreenTried||!e.isTrusted)return;
+ fullscreenTried=true;
+ document.removeEventListener('pointerup',enterFullscreen,true);
+ document.removeEventListener('click',enterFullscreen,true);
+ if(document.fullscreenElement||document.webkitFullscreenElement||navigator.standalone)return;
+ const root=document.documentElement;
+ const enter=root.requestFullscreen||root.webkitRequestFullscreen||root.webkitRequestFullScreen;
+ if(enter){try{let p=enter.call(root);if(p&&p.catch)p.catch(()=>{});}catch(_){}}
+}
+document.addEventListener('pointerup',enterFullscreen,true);
+document.addEventListener('click',enterFullscreen,true);
+loadTopic(0);
+})();
+</script>
+</body>
+</html>
