@@ -2,6 +2,7 @@
 <html>
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="author" content="נפתלי דוידוביץ">
     <meta name="theme-color" content="#120b04">
     <title>פסיכומטרי – עברית אנגלית</title>
@@ -159,6 +160,29 @@
         background:linear-gradient(#ff9d8f,#d83f2f) !important;
         color:#fff !important; border-color:#d83f2f !important;
     }
+    /* Responsive sizing also applies when the browser changes its viewport in fullscreen. */
+    html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    body > .button-container:not(#nimi) { display:flow-root; padding:4px; }
+    .button-container button {
+        box-sizing:border-box; max-width:100%; white-space:normal; overflow-wrap:anywhere;
+        font-size:clamp(20px,2.6vw,33px); padding:5px 8px; border-radius:12px;
+    }
+    .alphabet-buttons { padding:3px; gap:3px; }
+    .alphabet-buttons button {
+        box-sizing:border-box; width:clamp(31px,3.8vw,46px); height:clamp(34px,4vw,48px);
+        font-size:clamp(22px,2.7vw,30px); margin:0; padding:0;
+    }
+    #banner {
+        display:flex; align-items:center; justify-content:space-between; gap:10px;
+        font-size:clamp(16px,2.2vw,26px); padding:5px 10px;
+    }
+    #counter { position:static; font-size:clamp(24px,3vw,40px); min-width:2ch; line-height:1; }
+    #nimi > button { font-size:clamp(21px,2.6vw,33px); }
+    #nimi #backToWordButton, #nimi #topRestartButton {
+        min-width:clamp(78px,9vw,108px); min-height:clamp(52px,6vw,72px);
+        padding:5px 12px; border-radius:12px;
+    }
+    #nimi .back-to-word-bar svg { width:clamp(46px,6vw,66px); height:clamp(36px,4.5vw,48px); }
     </style>
 </head>
 <body>
@@ -187,7 +211,7 @@
         <button onclick="filterButtons('ב')">ב</button>
         <button onclick="filterButtons('א')">א</button>
     </div>
-    <div id="banner">עריכת הקוד: נפתלי דוידוביץ</div>
+    <div id="banner"><div id="counter">0</div><span>עריכת הקוד: נפתלי דוידוביץ</span></div>
     <div id="nimi" class="button-container"></div>
 
     <div class="button-container"> 
@@ -3571,7 +3595,6 @@
     </div>
 
     <div id="naftali"></div>
-    <div id="counter">0</div>
 
     <script>
         const lists = [
