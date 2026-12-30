@@ -150,8 +150,8 @@
     }
     #nimi .back-to-word-bar { width:100%; display:flex; justify-content:flex-start; align-items:center; gap:8px; flex-wrap:wrap; }
     #nimi #backToWordButton, #nimi #topRestartButton {
-        float:none; min-width:144px; min-height:96px; font-size:76px; font-weight:900;
-        display:inline-flex; align-items:center; justify-content:center; padding:8px 20px;
+        float:none; min-width:124px; min-height:80px; font-size:64px; font-weight:900;
+        display:inline-flex; align-items:center; justify-content:center; padding:6px 16px;
         line-height:1; background:linear-gradient(#ffe788,#d99a16) !important;
         color:#241300 !important; border-radius:14px;
     }
@@ -6988,7 +6988,7 @@
             const backButton = document.createElement("button");
             backButton.type = "button";
             backButton.id = "backToWordButton";
-            backButton.innerHTML = '<svg width="88" height="62" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><path d="M 24 8 L 8 24 L 24 40 M 8 24 H 43 Q 56 24 56 11" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+            backButton.innerHTML = '<svg width="76" height="52" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><path d="M 24 8 L 8 24 L 24 40 M 8 24 H 43 Q 56 24 56 11" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
             backButton.title = "חזרה למילה שבחרתי";
             backButton.setAttribute("aria-label", "חזרה למילה שבחרתי");
             backButton.addEventListener("click", goBackToWord);
@@ -6998,7 +6998,7 @@
             topRestartButton.id = "topRestartButton";
             topRestartButton.title = "התחלה מחדש – איפוס המילים והמונה";
             topRestartButton.setAttribute("aria-label", "התחלה מחדש – איפוס המילים והמונה");
-            topRestartButton.innerHTML = '<svg width="88" height="62" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><path d="M 13 20 A 20 20 0 1 1 16 37 M 13 20 V 5 M 13 20 H 28" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+            topRestartButton.innerHTML = '<svg width="76" height="52" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><path d="M 13 20 A 20 20 0 1 1 16 37 M 13 20 V 5 M 13 20 H 28" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
             topRestartButton.addEventListener("click", function(event) {
                 event.stopPropagation();
                 location.reload();
@@ -7094,6 +7094,23 @@ function speakText(text) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }, 1000); // 1000 milliseconds = 1 second
         }
+
+        // Fullscreen requires a trusted user gesture in browsers such as Chrome.
+        function enterFullscreenOnFirstClick(event) {
+            if (!event.isTrusted) return;
+            document.removeEventListener("click", enterFullscreenOnFirstClick, true);
+            if (document.fullscreenElement || document.webkitFullscreenElement) return;
+            const root = document.documentElement;
+            try {
+                if (root.requestFullscreen) {
+                    const result = root.requestFullscreen({ navigationUI: "hide" });
+                    if (result && result.catch) result.catch(() => {});
+                } else if (root.webkitRequestFullscreen) {
+                    root.webkitRequestFullscreen();
+                }
+            } catch (_) { /* Normal browsing remains usable if fullscreen is blocked. */ }
+        }
+        document.addEventListener("click", enterFullscreenOnFirstClick, true);
 
         document.body.addEventListener('keypress', handleKeyPress);
 
