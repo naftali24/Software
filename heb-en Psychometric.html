@@ -6951,6 +6951,7 @@
 
         let counter = 0;
         let returnToWord = null;
+        const reviewCopies = new WeakMap();
 
         function goBackToWord(event) {
             event.stopPropagation();
@@ -6960,10 +6961,7 @@
             details.style.display = "none";
             details.innerHTML = "";
             if (!saved) return;
-            const { button, parent, next, top, scrollX, scrollY } = saved;
-            if (button.parentNode === parent) {
-                parent.insertBefore(button, next && next.parentNode === parent ? next : null);
-            }
+            const { button, top, scrollX, scrollY } = saved;
             requestAnimationFrame(() => {
                 if (button.getClientRects().length) {
                     window.scrollTo({ left: scrollX, top: window.scrollY + button.getBoundingClientRect().top - top, behavior: "instant" });
@@ -7034,18 +7032,27 @@ function speakText(text) {
         function moveButtonToTop(button) {
             const buttonContainer = button.parentNode;
             returnToWord = {
-                button, parent: buttonContainer, next: button.nextSibling,
+                button,
                 top: button.getBoundingClientRect().top,
                 scrollX: window.scrollX, scrollY: window.scrollY
             };
             button.style.backgroundColor = 'lightgreen';
-            buttonContainer.insertBefore(button, buttonContainer.firstChild);
-            counter++;
+            if (!button.hasAttribute("data-review-copy")) {
+                let copy = reviewCopies.get(button);
+                if (!copy) {
+                    copy = button.cloneNode(true);
+                    copy.setAttribute("data-review-copy", "true");
+                    copy.removeAttribute("id");
+                    reviewCopies.set(button, copy);
+                    counter++;
+                }
+                buttonContainer.insertBefore(copy, buttonContainer.firstChild);
+            }
             updateGreenButtonCount();
         }
 
         function updateGreenButtonCount() {
-            const greenButtons = document.querySelectorAll('.button-container button[style*="lightgreen"]');
+            const greenButtons = document.querySelectorAll('.button-container button[style*="lightgreen"]:not([data-review-copy])');
             document.getElementById("counter").innerText = greenButtons.length;
         }
 
@@ -7054,8 +7061,8 @@ function speakText(text) {
         }
 
         function simulateRandomClick() {
-            const buttons = document.querySelectorAll('.button-container button:not(#backToWordButton)');
-            const randomIndex = getRandomInt(buttons.length - 1);
+            const buttons = document.querySelectorAll('.button-container button[onclick*="showNumber"]:not([data-review-copy])');
+            const randomIndex = getRandomInt(buttons.length);
             buttons[randomIndex].click();
         }
         function startRandomClicks() {
