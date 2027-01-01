@@ -7,6 +7,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="middle-east-assets/manifest.json">
+<link rel="icon" type="image/png" href="middle-east-assets/icon-192.png">
+<link rel="apple-touch-icon" href="middle-east-assets/icon-192.png">
 <meta name="description" content="היסטוריית המזרח התיכון וארץ ישראל, מהאדם הקדמון ועד רומא, על ציר זמן מקביל.">
 <title>המזרח התיכון — נפתלי וה־AI</title>
 <style>
@@ -39,33 +42,20 @@ main{width:100%;max-width:1180px;margin:auto;padding:8px 14px;flex:1;min-height:
 .heading .meta{display:flex;align-items:center;justify-content:center;gap:6px 11px;flex-wrap:wrap}
 .heading .date{color:var(--gold);font-weight:800;font-size:clamp(15px,2.2vw,21px);line-height:1.25}
 .era{color:#d2b685;font-size:13px;line-height:1.2}
-.image-panel{margin:0;flex:0 0 clamp(105px,28vh,245px);min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;border:1px solid #b38a45;border-radius:11px;background:linear-gradient(145deg,#312216,#21160e);box-shadow:0 5px 18px #0005}
-.image-button{padding:5px 8px 2px;width:100%;flex:1;min-height:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.art-slot{flex:1;min-height:0;height:100%;max-width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.art{display:block;flex:none;height:100%;width:auto;max-height:100%;max-width:100%;aspect-ratio:4/3;background-image:url(middle-east-assets/atlas.webp);background-size:400% 400%;background-repeat:no-repeat;background-color:#49301b;box-shadow:0 2px 10px #0009;border-radius:3px}
-figcaption{flex:none;min-height:24px;padding:4px 9px 5px;display:flex;align-items:center;justify-content:center;gap:6px 12px;flex-wrap:wrap;font-size:13px;color:#ebd3ac;text-align:center;line-height:1.2}
-figcaption .image-note{color:#bfae92;font-size:11px}
+.image-panel{margin:0;flex:0 0 clamp(120px,31vh,270px);min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;border:1px solid #b38a45;border-radius:11px;background:linear-gradient(145deg,#312216,#21160e);box-shadow:0 5px 18px #0005}
+
+.art-slot{flex:1;min-height:0;width:100%;height:100%;display:block;overflow:hidden}
+.art{display:block;height:100%;width:100%;background-image:url(middle-east-assets/atlas.webp);background-size:400% 400%;background-repeat:no-repeat;background-color:#49301b;box-shadow:0 2px 10px #0009;border-radius:3px}
 .comparison{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:0;flex:1;gap:8px;align-items:stretch}
 .panel{min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(150deg,#362416,#23170e 80%);border:1.5px solid var(--line);border-radius:12px;box-shadow:0 5px 15px #0004}
 .panel.local{border-color:#af8b4a;background:linear-gradient(150deg,#2b2823,#211b16 80%)}
-.panel.active{border-color:#f2c96a;box-shadow:0 0 0 1px #b08a42,0 5px 20px #0007}
-.panel-label{flex:none;display:flex;align-items:center;gap:7px;justify-content:space-between;text-align:right;width:100%;background:#3b291b;border:0;border-bottom:1px solid #a8783b66;padding:8px 11px;color:var(--gold);font-size:clamp(16px,2.1vw,21px);font-weight:800;line-height:1.22}
+.panel-label{margin:0;flex:none;display:flex;align-items:center;gap:7px;justify-content:space-between;text-align:right;width:100%;background:#3b291b;border:0;border-bottom:1px solid #a8783b66;padding:8px 11px;color:var(--gold);font-size:clamp(16px,2.1vw,21px);font-weight:800;line-height:1.22}
 .panel.local .panel-label{background:#302a22}
 .label-content{display:flex;align-items:center;gap:6px;min-width:0}
 .panel-label .symbol{font-size:20px;flex:none}
-.panel-label .caret{font-size:19px;line-height:1;flex:none;color:#eac382}
-.panel-label[aria-expanded="true"] .caret{transform:rotate(180deg)}
 .panel-body{min-height:0;flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ae8a4b #302114;padding:10px 13px 12px;touch-action:pan-y}
 .panel-body p{margin:0;color:var(--light);font-size:clamp(18px,2.1vw,23px);line-height:1.55;white-space:normal;overflow-wrap:anywhere}
 .panel.local .panel-body p{color:var(--blue)}
-.panel.active .panel-body p{font-size:clamp(19px,2.25vw,24px)}
-.panel.collapsed .panel-body{display:none}
-.panel.collapsed .panel-label{border-bottom:0}
-main[data-active="region"] .comparison{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
-main[data-active="local"] .comparison{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
-main[data-active="region"] .image-panel,main[data-active="local"] .image-panel{flex-basis:clamp(55px,13vh,112px)}
-main[data-active="image"] .image-panel{flex:1 1 auto;min-height:0;border-color:#f2c96a}
-main[data-active="image"] .comparison{flex:0 0 auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .bottom{flex:none;position:relative;z-index:10;background:#1b110b;border-top:1px solid #946a31;box-shadow:0 -5px 20px #0005}
 .nav{max-width:650px;margin:auto;display:flex;align-items:center;gap:9px;padding:7px 12px calc(7px + env(safe-area-inset-bottom,0px))}
 .gold{border:1px solid #ffe7a1;border-bottom:3px solid #9f641b;color:#29180b;background:linear-gradient(180deg,#ffe6a1,#d6a248);box-shadow:0 3px 8px #0007;border-radius:10px;min-height:46px;padding:5px 11px;font-size:17px;font-weight:900;flex:1;display:flex;align-items:center;justify-content:center;gap:7px}
@@ -91,19 +81,10 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
  .tools{gap:4px}.tool{min-width:36px;height:38px;padding:0 6px;font-size:15px}.tool.owl{font-size:22px}.tool.restart{font-size:25px}.tool.gpt{font-size:14px}
  main{padding:6px 8px;gap:6px}
  .heading{gap:3px;padding:1px 0}.heading h2{font-size:clamp(20px,5.1vw,27px)}.heading .date{font-size:clamp(15px,4.2vw,19px)}.era{font-size:12px}
- .image-panel{flex-basis:clamp(99px,25vh,190px)}
+ .image-panel{flex-basis:clamp(112px,28vh,210px)}
  .comparison{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:6px}
  .panel{border-radius:10px}
  .panel-label{font-size:18px;padding:7px 10px}
- .panel-label .symbol{font-size:19px}.panel-label .caret{font-size:17px}
- .panel-body{padding:8px 10px 10px}.panel-body p{font-size:18px;line-height:1.5}.panel.active .panel-body p{font-size:19px}
- main[data-active="region"] .comparison,main[data-active="local"] .comparison,main[data-active="image"] .comparison{grid-template-columns:minmax(0,1fr)}
- main[data-active="region"] .comparison{grid-template-rows:minmax(0,1fr) auto}
- main[data-active="local"] .comparison{grid-template-rows:auto minmax(0,1fr)}
- main[data-active="image"] .comparison{grid-template-rows:auto auto}
- main[data-active="region"] .image-panel,main[data-active="local"] .image-panel{flex-basis:clamp(54px,11vh,87px)}
- figcaption{gap:3px 7px;padding:3px 5px;min-height:17px;font-size:12px}.image-note{font-size:10px!important}
- .image-button{padding:3px 5px 1px}
  .nav{padding:5px 8px calc(5px + env(safe-area-inset-bottom,0px));gap:7px}
  .gold{min-height:44px;font-size:16px}.gold .direction{font-size:23px}.nav-count{min-width:58px;font-size:14px}.nav-count small{display:none}
 }
@@ -111,11 +92,17 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
 @media(max-height:550px){
  .top{padding-block:4px;padding-top:calc(4px + env(safe-area-inset-top,0px))}.brand-icon{display:none}.brand p{display:none}.brand h1{font-size:19px}.tool{height:35px;min-width:35px}
  main{padding-block:4px;gap:5px}.heading{gap:2px}.heading h2{font-size:clamp(18px,3vw,23px)}.heading .date{font-size:15px}.era{font-size:11px}
- .image-panel{flex-basis:clamp(64px,24vh,115px)}
- main[data-active="region"] .image-panel,main[data-active="local"] .image-panel{flex-basis:clamp(44px,10vh,65px)}
- .panel-label{font-size:16px;padding:5px 8px}.panel-label .symbol{font-size:17px}.panel-body{padding:6px 10px}.panel-body p{font-size:17px;line-height:1.45}.panel.active .panel-body p{font-size:18px}
- .image-button{padding:2px 4px 1px}figcaption{padding:2px 5px 3px;font-size:11px;gap:4px;min-height:15px}.image-note{font-size:10px!important}
+ .image-panel{flex-basis:clamp(72px,26vh,128px)}
  .nav{padding-block:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}.gold{min-height:36px;font-size:15px}.gold .direction{font-size:22px}.nav-count small{display:none}
+}
+
+@media(max-width:700px) and (orientation:portrait){
+ .panel-body{padding:8px 10px 10px}.panel-body p{font-size:18px;line-height:1.5}
+ .panel-label .symbol{font-size:19px}
+}
+@media(max-height:550px){
+ .panel-label{font-size:16px;padding:5px 8px}.panel-label .symbol{font-size:17px}
+ .panel-body{padding:6px 10px}.panel-body p{font-size:17px;line-height:1.45}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -136,19 +123,18 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
   </div>
   <div class="progress" aria-hidden="true"><div id="progressFill"></div></div>
 </header>
-<main id="main" data-active="">
+<main id="main">
   <section class="heading" aria-live="polite"><h2 id="period"></h2><div class="meta"><span class="date" id="date"></span><span class="era" id="era"></span></div></section>
   <figure class="image-panel" id="imagePanel">
-    <button id="imageToggle" class="image-button" aria-label="הגדל או הקטן את התמונה" aria-expanded="false"><span class="art-slot" id="artSlot"><span id="art" class="art" role="img"></span></span></button>
-    <figcaption><span id="caption"></span><span class="image-note">המחשה שנוצרה ב־AI</span></figcaption>
+    <div class="art-slot" id="artSlot"><div id="art" class="art" role="img"></div></div>
   </figure>
   <div class="comparison">
     <section class="panel" id="regionPanel">
-      <button class="panel-label" id="regionToggle" aria-controls="regionBody" aria-expanded="true"><span class="label-content"><span class="symbol" aria-hidden="true">🌍</span> המזרח התיכון — זמן ותהליכים</span><span class="caret" aria-hidden="true">⌄</span></button>
+      <h3 class="panel-label"><span class="label-content"><span class="symbol" aria-hidden="true">🌍</span> המזרח התיכון — זמן ותהליכים</span></h3>
       <div class="panel-body" id="regionBody" tabindex="0" aria-label="המזרח התיכון – טקסט"><p id="region"></p></div>
     </section>
     <section class="panel local" id="localPanel">
-      <button class="panel-label" id="localToggle" aria-controls="localBody" aria-expanded="true"><span class="label-content"><span class="symbol" aria-hidden="true">📍</span> ארץ ישראל</span><span class="caret" aria-hidden="true">⌄</span></button>
+      <h3 class="panel-label"><span class="label-content"><span class="symbol" aria-hidden="true">📍</span> ארץ ישראל</span></h3>
       <div class="panel-body" id="localBody" tabindex="0" aria-label="ארץ ישראל – טקסט"><p id="local"></p></div>
     </section>
   </div>
@@ -164,51 +150,21 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 function read(k,def){try{return localStorage.getItem(k)??def}catch{return def}}
 function write(k,v){try{localStorage.setItem(k,v)}catch{}}
 let index=clamp(Math.trunc(Number(read('middleEastPeriod',0))||0),0,periods.length-1);
-let active='',artRatio=4/3,fitFrame=0;
+
 const secondary={6:0,8:1,10:2,12:3,13:4,15:5,16:6,17:7,19:8,21:9,22:10,23:11};
 let secondaryReady=false,thirdReady=false;
 const second=new Image();second.onload=()=>{secondaryReady=true;updateArt()};second.src='middle-east-assets/atlas2.webp';
 const third=new Image();third.onload=()=>{thirdReady=true;updateArt()};third.src='middle-east-assets/atlas3.webp';
-function fitArt(){
- const slot=$('artSlot'),art=$('art');
- const w=slot.clientWidth,h=slot.clientHeight;if(w<=0||h<=0)return;
- const height=Math.max(1,Math.min(h,w/artRatio));
- art.style.height=height+'px';art.style.width=height*artRatio+'px';
-}
-function scheduleFit(){if(fitFrame)cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(()=>{fitFrame=0;fitArt()})}
 function updateArt(){
  const p=periods[index],i=secondary[index],isThird=thirdReady&&index>=25,isSecond=secondaryReady&&i!==undefined,n=isThird?index-25:isSecond?i:p[3];
  const art=$('art');art.style.backgroundImage='url('+(isThird?'middle-east-assets/atlas3.webp':isSecond?'middle-east-assets/atlas2.webp':'middle-east-assets/atlas.webp')+')';
  art.style.backgroundSize=isThird?'200% 100%':'400% '+(isSecond?'300%':'400%');
  const rows=isSecond?3:4;art.style.backgroundPosition=isThird?n*100+'% 0%':(n%4)*100/3+'% '+Math.floor(n/4)*100/(rows-1)+'%';
- artRatio=isSecond||isThird?1:4/3;art.style.aspectRatio=String(artRatio);
+
  const special={6:'המחשת מצרים בתקופת הפירמידות',8:'המחשה של חמורבי וסופר מלכותי',10:'המחשת נוכחות מצרית בכנען',12:'המחשה של עיר הררית בימי הממלכה המאוחדת',13:'המחשת שומרון בתקופת בית עמרי',15:'המחשה של הגליה מממלכת ישראל',16:'המחשת לכיש בתקופת סנחריב',17:'המחשת גולי יהודה בדרכם לבבל',19:'המחשה של בניית המקדש השני בתקופה הפרסית',21:'המחשת אלכסנדריה ההלניסטית',22:'המחשת חידוש הפולחן בבית המקדש',23:'המחשת עיר יהודאית בתקופת החשמונאים'};
  const caption=isThird?(index===25?'המחשה של ירושלים לאחר חורבן הבית השני':'המחשה של עיר רומית בתקופת איליה קפיטולינה'):isSecond?special[index]:p[7];
- $('caption').textContent=caption;art.setAttribute('aria-label',caption);scheduleFit();
+ art.setAttribute('aria-label',caption);
 }
-function setActive(which){
- if(!['','region','local','image'].includes(which))return;
- active=which;$('main').dataset.active=which;
- for(const key of ['region','local']){
-    const selected=which===key,expanded=!which||selected;
-    $(key+'Panel').classList.toggle('active',selected);
-    $(key+'Panel').classList.toggle('collapsed',!expanded);
-    $(key+'Toggle').setAttribute('aria-expanded',String(expanded));
- }
- $('imageToggle').setAttribute('aria-expanded',String(which==='image'));scheduleFit();
-}
-for(const key of ['region','local']){
- $(key+'Toggle').onclick=()=>setActive(active===key?'':key);
- const body=$(key+'Body');
- // Reading, touching or scrolling a card expands that card; both others shrink.
- const expand=()=>{if(active!==key)setActive(key)};
- body.addEventListener('pointerdown',expand,{passive:true});
- body.addEventListener('touchstart',expand,{passive:true});
- body.addEventListener('wheel',expand,{passive:true});
- body.addEventListener('focus',expand);
- body.addEventListener('scroll',()=>{if(body.scrollTop>0)expand()},{passive:true});
-}
-$('imageToggle').onclick=()=>setActive(active==='image'?'':'image');
 function render(){
  const p=periods[index];
  $('era').textContent=p[0];$('period').textContent=p[1];$('date').textContent=p[2];
@@ -219,10 +175,10 @@ function render(){
  $('prev').disabled=index===0;$('next').disabled=index===periods.length-1;
  const query='אני לומד על ההיסטוריה של המזרח התיכון וארץ ישראל. התחנה: '+p[1]+'. זמן: '+p[2]+'. הרחב בעברית פשוטה ובשני חלקים: המזרח התיכון וארץ ישראל. הבחֵן בין עובדות, מקורות עתיקים, מסורת מקראית והשערות מחקריות, והצג מקורות אמינים.';
  $('gpt').href='https://chatgpt.com/?q='+encodeURIComponent(query);
- write('middleEastPeriod',index);scheduleFit();
+ write('middleEastPeriod',index);
 }
 function jump(n){index=clamp(n,0,periods.length-1);render()}
-$('prev').onclick=()=>jump(index-1);$('next').onclick=()=>jump(index+1);$('restart').onclick=()=>{setActive('');jump(0)};
+$('prev').onclick=()=>jump(index-1);$('next').onclick=()=>jump(index+1);$('restart').onclick=()=>jump(0);
 function fillMenu(){
  const filter=$('search').value.trim().toLowerCase(),list=$('menuList');list.replaceChildren();let group='';
  periods.forEach((p,i)=>{
@@ -244,25 +200,41 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();jump(index-1)}
  if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();jump(index+1)}
 });
-window.addEventListener('resize',scheduleFit);
-window.visualViewport?.addEventListener('resize',scheduleFit);
-if('ResizeObserver' in window){const observer=new ResizeObserver(scheduleFit);observer.observe($('artSlot'))}
-// Fullscreen may be refused on initial load; retry at the first genuine user gesture.
-const fullscreenRoot=document.documentElement,fullscreenRequest=fullscreenRoot.requestFullscreen||fullscreenRoot.webkitRequestFullscreen;
-let gestureConsumed=false;
+// Browsers require a real user gesture for their Fullscreen API. Retry until
+// fullscreen is actually granted; the installed app can also use its manifest's
+// fullscreen display mode without requiring a page control.
+const fullscreenRoot=document.documentElement;
+const fullscreenRequest=fullscreenRoot.requestFullscreen||fullscreenRoot.webkitRequestFullscreen;
+let fullscreenPending=false,fullscreenGranted=false;
 function fullscreenActive(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
 function attemptFullscreen(){
- if(!fullscreenRequest||fullscreenActive())return;
- try{const req=fullscreenRequest.call(fullscreenRoot);if(req&&typeof req.catch==='function')req.catch(()=>{})}catch{}
+ if(!fullscreenRequest||fullscreenActive()||fullscreenGranted||fullscreenPending)return;
+ try{
+   fullscreenPending=true;
+   const req=fullscreenRoot.requestFullscreen
+      ?fullscreenRoot.requestFullscreen({navigationUI:'hide'})
+      :fullscreenRoot.webkitRequestFullscreen();
+   if(req&&typeof req.then==='function'){
+     req.then(()=>{fullscreenPending=false;if(fullscreenActive())fullscreenGranted=true})
+        .catch(()=>{fullscreenPending=false});
+   }else{
+     fullscreenPending=false;if(fullscreenActive())fullscreenGranted=true;
+   }
+ }catch{fullscreenPending=false}
 }
-function firstFullscreenGesture(e){
- if(gestureConsumed||!e.isTrusted||e.target?.closest?.('#gpt'))return;gestureConsumed=true;
- for(const type of ['pointerup','click','touchend','keydown'])document.removeEventListener(type,firstFullscreenGesture,true);
- if(!fullscreenActive())attemptFullscreen()
+function onActivation(e){
+ if(!e.isTrusted||e.defaultPrevented||e.target?.closest?.('#gpt,input'))return;
+ attemptFullscreen();
 }
-if(fullscreenRequest){for(const type of ['pointerup','click','touchend','keydown'])document.addEventListener(type,firstFullscreenGesture,{capture:true,passive:true});attemptFullscreen()}
-document.addEventListener('fullscreenchange',scheduleFit);document.addEventListener('webkitfullscreenchange',scheduleFit);
-setActive('');render();
+function rememberFullscreen(){if(fullscreenActive())fullscreenGranted=true;fullscreenPending=false;}
+if(fullscreenRequest){
+ document.addEventListener('click',onActivation,true);
+ document.addEventListener('keydown',onActivation,true);
+ document.addEventListener('fullscreenchange',rememberFullscreen);
+ document.addEventListener('webkitfullscreenchange',rememberFullscreen);
+ attemptFullscreen();
+}
+render();
 </script>
 </body>
 </html>
