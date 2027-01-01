@@ -7,21 +7,21 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="kings-assets/manifest.json">
-<link rel="icon" type="image/png" href="kings-assets/icon-192.png">
-<link rel="apple-touch-icon" href="kings-assets/icon-192.png">
-<meta name="description" content="מלכי ישראל ויהודה משאול ועד צדקיהו, ציר זמן מקביל, מקרא והיסטוריה.">
+<link rel="manifest" href="kings-assets/manifest.json?v=2">
+<link rel="icon" type="image/png" href="kings-assets/icon-192.png?v=2">
+<link rel="apple-touch-icon" href="kings-assets/icon-192.png?v=2">
+<meta name="description" content="מלכי ומנהיגי ישראל מאברהם ועד צדקיהו, ציר זמן מקביל, מקרא והיסטוריה.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="מלכי ישראל ויהודה">
-<meta property="og:description" content="44 דמויות ומלכים משאול ועד צדקיהו – ציר זמן מקביל, התנ״ך וההיסטוריה.">
-<meta property="og:url" content="https://naftali24.github.io/Software/Kings.html">
-<meta property="og:image" content="https://naftali24.github.io/Software/COVER-KINGS.jpg">
+<meta property="og:title" content="מלכי ומנהיגי ישראל">
+<meta property="og:description" content="67 תחנות על מנהיגים ומלכים מאברהם ועד צדקיהו – ציר זמן מקביל, התנ״ך וההיסטוריה.">
+<meta property="og:url" content="https://naftali24.github.io/Software/Kings.html?v=20270101-2">
+<meta property="og:image" content="https://naftali24.github.io/Software/COVER-KINGS.jpg?v=20270101-2">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="900">
 <meta property="og:image:height" content="600">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://naftali24.github.io/Software/COVER-KINGS.jpg">
-<title>מלכי ישראל ויהודה — נפתלי וה־AI</title>
+<meta name="twitter:image" content="https://naftali24.github.io/Software/COVER-KINGS.jpg?v=20270101-2">
+<title>מלכי ומנהיגי ישראל — נפתלי וה־AI</title>
 <style>
 :root{--gold:#f6cd72;--light:#fff1d5;--ink:#201309;--line:#a27435;--blue:#c7e6ff;--panel:#25180e}
 *{box-sizing:border-box}
@@ -118,12 +118,13 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
 
 .panel-body .reference{margin-top:16px;color:#d7b677;font-size:clamp(14px,1.5vw,17px);line-height:1.5;border-top:1px solid #9c774466;padding-top:8px}
 .panel-body .contemporaries{font-size:clamp(15px,1.8vw,19px);color:#f1ce85;font-weight:700;margin:0 0 10px;line-height:1.45}
+.contemporaries:empty{display:none}
 .kingFilters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
 .kingFilters button{background:#302217;color:#ffe6ac;border:1px solid #8a6b3c;border-radius:8px;padding:8px 10px;font-size:16px;font-weight:700;flex:1}
 .kingFilters button.chosen{background:linear-gradient(#ffe6a0,#c78829);color:#2b1809;border-color:#ffe4a5}
 .credits{font-size:14px;color:#ddc696;line-height:1.55;border-top:1px solid #795932;margin-top:15px;padding-top:10px}
 .credits summary{cursor:pointer;font-weight:bold}.credits a{color:#bfe4ff}
-@media(max-width:700px) and (orientation:portrait){.brand h1{font-size:clamp(17px,4.6vw,24px)}}
+@media(max-width:700px) and (orientation:portrait){.brand h1{font-size:clamp(16px,4.15vw,23px)}}
 </style>
 </head>
 <body>
@@ -131,11 +132,11 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
 <header>
   <div class="top">
     <div class="brand">
-      <img class="brand-icon" src="kings-assets/icon-192.png" alt="" aria-hidden="true">
-      <div><h1>מלכי ישראל ויהודה</h1><p>משאול ועד צדקיהו · נפתלי וה־AI</p></div>
+      <img class="brand-icon" src="kings-assets/icon-192.png?v=2" alt="" aria-hidden="true">
+      <div><h1>מלכי ומנהיגי ישראל</h1><p>מאברהם ועד צדקיהו · נפתלי וה־AI</p></div>
     </div>
     <nav class="tools" aria-label="כלים">
-      <button class="tool owl" id="menuBtn" title="ציר הזמן" aria-label="תפריט מלכים">🦉</button>
+      <button class="tool owl" id="menuBtn" title="ציר הזמן" aria-label="תפריט מנהיגים ומלכים">🦉</button>
       <button class="tool restart" id="restart" title="לתחילת ציר הזמן" aria-label="התחלה">↺</button>
       <a class="tool gpt" id="gpt" title="GPT – הרחבה על התחנה הנוכחית" aria-label="GPT – הרחב על התקופה" target="_blank" rel="noopener">GPT</a>
     </nav>
@@ -160,33 +161,36 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
 </main>
 <footer class="bottom"><nav class="nav" aria-label="ניווט בין תחנות"><button id="prev" class="gold"><span class="direction" aria-hidden="true">↑</span> הקודמת</button><div class="nav-count"><span id="navCount"></span><small>דמויות בציר</small></div><button id="next" class="gold">הבאה <span class="direction" aria-hidden="true">↓</span></button></nav></footer>
 </div>
-<dialog id="menu"><div class="dialog-head"><h2>🦉 ציר הזמן</h2><button class="close" aria-label="סגור">✕</button></div><div class="menu-body"><input id="search" type="search" placeholder="חיפוש מלך, ממלכה או אירוע..." aria-label="חיפוש מלך"><div class="kingFilters" role="group" aria-label="סינון ממלכה"><button data-scope="A" class="chosen">הכול</button><button data-scope="U">ראשית המלוכה</button><button data-scope="I">ישראל</button><button data-scope="J">יהודה</button></div><div id="menuList"></div><details class="credits"><summary>על התיארוך והמקורות</summary><p>שנות המלוכה משוערות, וחלקן כוללות שלטון מקביל או תביעה מתחרה לכתר. הציורים הם שחזורים אמנותיים ולא דיוקנאות היסטוריים מאומתים. התוכן מבוסס על ספרי שמואל, מלכים ודברי הימים, על ממצאים ארכאולוגיים ועל מחקר היסטורי. </p><p><a target="_blank" rel="noopener" href="https://www.bibleplaces.com/wp-content/uploads/2015/08/The-Land-and-the-Bible.pdf#page=98">טבלת תיארוך לפי ת׳יל (PDF)</a> · <a target="_blank" rel="noopener" href="https://www.metmuseum.org/exhibitions/listings/2014/assyria-to-iberia/blog/posts/phoenicia-and-the-bible">מוזיאון המטרופוליטן — פניקיה והמקרא</a> · <a target="_blank" rel="noopener" href="https://www.metmuseum.org/ru/toah/ht/04/wae">ציר הזמן של המטרופוליטן</a></p></details></div></dialog>
-<script src="kings-assets/data.js"></script>
+<dialog id="menu"><div class="dialog-head"><h2>🦉 ציר הזמן</h2><button class="close" aria-label="סגור">✕</button></div><div class="menu-body"><input id="search" type="search" placeholder="חיפוש מנהיג, מלך, ממלכה או אירוע..." aria-label="חיפוש מנהיג או מלך"><div class="kingFilters" role="group" aria-label="סינון ממלכה"><button data-scope="A" class="chosen">הכול</button><button data-scope="P">לפני המלוכה</button><button data-scope="U">ראשית המלוכה</button><button data-scope="I">ישראל</button><button data-scope="J">יהודה</button></div><div id="menuList"></div><details class="credits"><summary>על התיארוך והמקורות</summary><p>לפני המלוכה הדמויות מוצגות בסדר הסיפור המקראי, ללא תאריכים היסטוריים מוסכמים. שנות המלוכה משוערות, וחלקן כוללות שלטון מקביל או תביעה מתחרה לכתר. הציורים הם שחזורים אמנותיים ולא דיוקנאות היסטוריים מאומתים. התוכן מבוסס על ספרי שמואל, מלכים ודברי הימים, על ממצאים ארכאולוגיים ועל מחקר היסטורי. </p><p><a target="_blank" rel="noopener" href="https://www.bibleplaces.com/wp-content/uploads/2015/08/The-Land-and-the-Bible.pdf#page=98">טבלת תיארוך לפי ת׳יל (PDF)</a> · <a target="_blank" rel="noopener" href="https://www.metmuseum.org/exhibitions/listings/2014/assyria-to-iberia/blog/posts/phoenicia-and-the-bible">מוזיאון המטרופוליטן — פניקיה והמקרא</a> · <a target="_blank" rel="noopener" href="https://www.metmuseum.org/ru/toah/ht/04/wae">ציר הזמן של המטרופוליטן</a></p></details></div></dialog>
+<script src="kings-assets/data.js?v=2"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-const names={U:'ראשית המלוכה',I:'ממלכת ישראל',J:'ממלכת יהודה'};
-const all=kingsData.slice().sort((a,b)=>b[3]-a[3]||a[0]-b[0]);
-const validScopes=['A','U','I','J'];
+const names={P:'לפני המלוכה',U:'ראשית המלוכה',I:'ממלכת ישראל',J:'ממלכת יהודה'};
+const all=kingsData.slice().sort((a,b)=>a[1]==='P'&&b[1]==='P'?a[0]-b[0]:a[1]==='P'?-1:b[1]==='P'?1:b[3]-a[3]||a[0]-b[0]);
+const validScopes=['A','P','U','I','J'];
 function read(k,def){try{return localStorage.getItem(k)??def}catch{return def}}
 function write(k,v){try{localStorage.setItem(k,v)}catch{}}
-let scope=read('kingsScope','A');if(!validScopes.includes(scope))scope='A';
+let scope=read('kingsScopeV2','A');if(!validScopes.includes(scope))scope='A';
 let menuScope=scope;
 function sequence(s=scope){return s==='A'?all:all.filter(p=>p[1]===s)}
-let savedId=Number(read('kingsId',0));
+let savedId=Number(read('kingsIdV2',44));
 let index=Math.max(0,sequence().findIndex(p=>p[0]===savedId));
 function current(){return sequence()[index]}
 const art=$('art');
 for(let i=1;i<=3;i++){const img=new Image();img.src='kings-assets/atlas'+i+'.webp'}
+for(let i=1;i<=2;i++){const img=new Image();img.src='kings-assets/leaders'+i+'.webp'}
 function updateArt(p){
- const i=p[0],n=i%16;art.style.backgroundImage='url(kings-assets/atlas'+(Math.floor(i/16)+1)+'.webp)';
- art.style.backgroundSize='400% 400%';
- art.style.backgroundPosition=(n%4)*100/3+'% '+Math.floor(n/4)*100/3+'%';
+ const i=p[0],early=i>=44,n=early?(i-44)%12:i%16,rows=early?3:4;
+ art.style.backgroundImage=early?'url(kings-assets/leaders'+(Math.floor((i-44)/12)+1)+'.webp)':'url(kings-assets/atlas'+(Math.floor(i/16)+1)+'.webp)';
+ art.style.backgroundSize='400% '+rows*100+'%';
+ art.style.backgroundPosition=(n%4)*100/3+'% '+Math.floor(n/4)*100/(rows-1)+'%';
  art.setAttribute('aria-label','ציור אמנותי של '+p[2]+' ותקופתו, לא דיוקן היסטורי');
 }
 function overlap(a,b){return Math.min(a[3],b[3])>=Math.max(a[4],b[4])}
 function contemporaries(p){
+ if(p[1]==='P')return '';
  if(p[1]==='U')return p[0]===1?'במקביל: דוד מלך בחברון לפי המקרא.':p[0]===2?'בתחילת תקופתו: איש־בושת תבע מלוכה בצפון לפי המקרא.':'לפני הפילוג לשתי הממלכות.';
  const other=p[1]==='I'?'J':'I';
  const overlaps=kingsData.filter(q=>q[1]===other&&overlap(p,q)).sort((a,b)=>b[3]-a[3]||a[0]-b[0]);
@@ -196,16 +200,16 @@ function contemporaries(p){
 function render(){
  const p=current(),seq=sequence();
  $('era').textContent=names[p[1]];$('period').textContent=p[2];$('date').textContent=p[5];
- $('kingLabel').textContent=p[1]==='U'?'המלך וראשית המלוכה':names[p[1]]+' — המלך ותקופתו';
- $('parallelLabel').textContent=p[1]==='I'?'יהודה והמזרח התיכון':p[1]==='J'?'ישראל והמזרח התיכון':'המזרח התיכון — הקשר היסטורי';
+ $('kingLabel').textContent=p[1]==='P'?'הדמות והמסורת המקראית':p[1]==='U'?'המלך וראשית המלוכה':names[p[1]]+' — המלך ותקופתו';
+ $('parallelLabel').textContent=p[1]==='P'?'הרקע ההיסטורי והמחקר':p[1]==='I'?'יהודה והמזרח התיכון':p[1]==='J'?'ישראל והמזרח התיכון':'המזרח התיכון — הקשר היסטורי';
  $('region').textContent=p[6];$('reference').textContent='מקורות: '+p[8];
  $('contemporaries').textContent=contemporaries(p);$('local').textContent=p[7];updateArt(p);
  $('regionBody').scrollTop=0;$('localBody').scrollTop=0;
  $('navCount').textContent=(index+1)+' / '+seq.length;$('progressFill').style.width=(index+1)/seq.length*100+'%';
  $('prev').disabled=index===0;$('next').disabled=index===seq.length-1;
- const query='אני לומד על מלכי ישראל ויהודה. המלך: '+p[2]+' ('+names[p[1]]+'). זמן: '+p[5]+'. הרחב בעברית פשוטה על חייו, מעשיו, הממלכה השכנה והמזרח התיכון בתקופתו. הבחֵן בין מסורת מקראית, כתובות עתיקות, ארכאולוגיה והשערות. הצג מקורות אמינים, והסבר מתי מלכי ישראל ויהודה שלטו במקביל.';
+ const query='אני לומד על מלכי ומנהיגי ישראל. הדמות: '+p[2]+' ('+names[p[1]]+'). זמן: '+p[5]+'. הרחב בעברית פשוטה על הדמות, תפקידה, המעשים המיוחסים לה, והרקע ההיסטורי והמזרח התיכון. כשאין תיארוך מוסכם אמר זאת במפורש. הבחֵן בין מסורת מקראית, כתובות עתיקות, ארכאולוגיה והשערות. הצג מקורות אמינים, והסבר מתי מלכי ומנהיגי ישראל שלטו במקביל.';
  $('gpt').href='https://chatgpt.com/?q='+encodeURIComponent(query);
- write('kingsScope',scope);write('kingsId',p[0]);
+ write('kingsScopeV2',scope);write('kingsIdV2',p[0]);
 }
 function jump(n){index=clamp(n,0,sequence().length-1);render()}
 function choose(id,s){scope=s;index=sequence().findIndex(p=>p[0]===id);if(index<0)index=0;render()}
@@ -220,7 +224,7 @@ function fillMenu(){
   head.textContent=(i+1)+'. '+p[2]+' · '+names[p[1]];small.textContent=p[5];mark.className='mark';mark.textContent=active?'✓':'';
   wrap.append(head,small);b.append(wrap,mark);b.onclick=()=>{$('menu').close();choose(p[0],menuScope)};list.append(b);
  });
- if(!list.children.length){const empty=document.createElement('p');empty.textContent='לא נמצאו מלכים מתאימים.';list.append(empty)}
+ if(!list.children.length){const empty=document.createElement('p');empty.textContent='לא נמצאו דמויות מתאימות.';list.append(empty)}
 }
 document.querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>{menuScope=b.dataset.scope;fillMenu()});
 $('menuBtn').onclick=()=>{menuScope=scope;$('search').value='';fillMenu();$('menu').showModal();$('menu').querySelector('.menu-item.active')?.scrollIntoView({block:'nearest'})};
