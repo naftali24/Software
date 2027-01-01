@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#211207">
+<meta name="description" content="היסטוריית המזרח התיכון וארץ ישראל, מהאדם הקדמון ועד רומא, על ציר זמן מקביל.">
+<title>המזרח התיכון — נפתלי וה־AI</title>
+<style>
+:root{--gold:#f6cd72;--light:#fff1d5;--ink:#201309;--line:#a27435;--blue:#c7e6ff;--bodySize:20px;--panel:#25180e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 50% 0,#503016,#21150d 46%,#100905 100%);color:var(--light);font-family:Arial,"Noto Sans Hebrew",sans-serif;}
+button,a{font:inherit;touch-action:manipulation}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #8bd4ff;outline-offset:3px}
+button:disabled{opacity:.36;cursor:not-allowed}
+header{position:sticky;top:0;z-index:10;background:linear-gradient(180deg,#261508f7,#1a100bf7);border-bottom:1px solid #a77836;box-shadow:0 8px 30px #0004;backdrop-filter:blur(12px)}
+.top{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 22px}
+.brand{display:flex;gap:13px;align-items:center;min-width:0}
+.brand-icon{border:1px solid #bd914b;border-radius:11px;display:grid;place-items:center;width:48px;height:48px;background:#4b301a;color:#ffe098;font-size:28px;flex:none}
+.brand h1{margin:0;color:var(--gold);font-size:clamp(22px,3.4vw,32px);line-height:1.15;font-weight:800}
+.brand p{margin:5px 0 0;font-size:15px;color:#d8b985}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.tool{background:linear-gradient(150deg,#503317,#27190f);border:1px solid #ad7c32;color:var(--gold);height:45px;padding:0 13px;min-width:45px;border-radius:10px;font-weight:800;font-size:16px;box-shadow:0 3px 7px #0005}
+.tool:hover,.gold:hover{filter:brightness(1.15)}
+.tool.owl{font-size:23px;color:#271608;background:linear-gradient(#ffe6a0,#c78829);border-color:#e8ba65}
+.progress{height:4px;background:#392a1e;overflow:hidden}
+#progressFill{height:100%;width:0;background:linear-gradient(90deg,#a67528,#ffe49c);transition:width .25s}
+main{max-width:1180px;margin:auto;padding:22px 22px 110px}
+.era-row{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px;color:#ddba7a;font-size:15px}
+#count{font-family:Arial,sans-serif;direction:ltr;font-weight:bold;letter-spacing:.3px}
+.heading{text-align:center;padding:5px 12px 22px}
+.heading .date{display:inline-block;color:var(--gold);font-weight:800;font-size:clamp(19px,3vw,28px);border-bottom:1px solid #b58a43;padding:0 7px 8px;margin-bottom:12px}
+.heading h2{font-size:clamp(30px,4.6vw,48px);line-height:1.15;margin:0;color:#ffe1a0;text-shadow:0 4px 12px #0008}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:stretch}
+.panel{padding:22px 24px;background:linear-gradient(150deg,#362416,#23170e 80%);border:1.5px solid var(--line);border-radius:15px;box-shadow:0 9px 28px #0005;min-width:0}
+.panel.local{border-color:#af8b4a;background:linear-gradient(150deg,#2b2823,#211b16 80%)}
+.panel-label{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:0 0 13px;border-bottom:1px solid #a8783b66;color:var(--gold);font-size:24px;line-height:1.25}
+.panel-label .symbol{font-size:25px;font-weight:400}.panel p{margin:0;font-size:var(--bodySize);line-height:1.7;white-space:normal;overflow-wrap:anywhere}
+.panel.local p{color:var(--blue)}
+.period-stamp{color:#ddbb7f;font-size:15px;margin-bottom:9px;font-weight:700}
+.visual-row{margin-top:16px;display:grid;grid-template-columns:minmax(240px,1fr) minmax(240px,.65fr);gap:15px;align-items:stretch}
+figure{margin:0;border:1px solid #b38a45;border-radius:14px;overflow:hidden;background:#21160e;box-shadow:0 8px 26px #0006}
+.art{width:100%;aspect-ratio:4/3;background-image:url(middle-east-assets/atlas.webp);background-size:400% 400%;background-repeat:no-repeat;background-color:#49301b}
+figcaption{font-size:15px;padding:11px 15px;color:#e4cda7;line-height:1.4;display:flex;justify-content:space-between;align-items:center;gap:12px}
+figcaption span:last-child{font-size:13px;color:#bdab8e;flex:none}
+.side{display:flex;flex-direction:column;gap:12px}
+.evidence{border:1px solid #886c42;border-radius:13px;padding:19px;background:#251d16;line-height:1.65;color:#f2e0bc;font-size:18px;flex:1}
+.evidence h3{color:#f5cb75;font-size:19px;margin:0 0 8px}.evidence p{margin:0}
+.source-link{color:#b6d9ee;text-decoration:underline;text-underline-offset:3px;font-size:15px;display:inline-block;margin-top:14px}
+.gpt{border:1px solid #a77e3d;border-radius:12px;background:#322314;color:#ffe1a0;font-size:18px;padding:14px;text-decoration:none;text-align:center;font-weight:bold;display:block}
+.gpt:hover{background:#4b341d}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#1b110bed;border-top:1px solid #946a31;box-shadow:0 -8px 28px #0005;backdrop-filter:blur(12px)}
+.nav{max-width:650px;margin:auto;display:flex;align-items:center;gap:11px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.gold{border:1px solid #ffe7a1;border-bottom:4px solid #9f641b;color:#29180b;background:linear-gradient(180deg,#ffe6a1,#d6a248);box-shadow:0 4px 10px #0007;border-radius:11px;min-height:55px;padding:7px 14px;font-size:19px;font-weight:900;flex:1;display:flex;align-items:center;justify-content:center;gap:9px}
+.gold .direction{font-size:29px;line-height:1}.nav-count{min-width:75px;color:#ffe3a5;text-align:center;font-size:15px;font-weight:700}
+.nav-count small{display:block;color:#cbb78f;font-size:12px;margin-top:4px}
+dialog{color:var(--light);background:linear-gradient(#3a2515,#1b120d);width:min(620px,calc(100% - 24px));max-height:90dvh;border:2px solid #b88b43;border-radius:18px;padding:0;box-shadow:0 15px 65px #000c;overflow:auto}
+dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
+.dialog-head{position:sticky;top:0;background:#312013;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 16px;border-bottom:1px solid #9c7539;z-index:1}
+.dialog-head h2{margin:0;font-size:24px;color:#ffe0a0}
+.dialog-head button{border:1px solid #ab8548;background:#50361e;color:var(--gold);border-radius:10px;padding:7px 12px;font-size:20px}
+.menu-body{padding:16px}
+#search{width:100%;font-size:19px;background:#1f160f;color:#fff1d5;padding:13px;border:1px solid #b88b43;border-radius:9px;margin-bottom:12px;outline:none}
+.menu-group{font-size:15px;color:#dab578;margin:17px 0 8px}.menu-item{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:right;width:100%;padding:10px 12px;margin:6px 0;background:#302217;border:1px solid #7d603c;border-radius:9px;color:#fff0d2;font-size:17px}
+.menu-item strong{display:block;font-size:19px}.menu-item small{color:#dabd90;font-size:14px;display:block;margin-top:3px}
+.menu-item.active{border-color:#ffe19b;background:#534020;color:#ffe29e}.menu-item.active .mark{color:#ffe29e}.mark{color:#b88c49;min-width:25px;text-align:center}
+.sources{padding:16px 22px 22px;line-height:1.6;font-size:17px}.sources h3{color:var(--gold);margin:14px 0 6px}.sources a{color:#b7ddff}.sources p{margin:8px 0}
+@media(max-width:730px){.top{padding:10px 12px;gap:7px;flex-wrap:wrap}.brand-icon{width:40px;height:40px;font-size:23px}.brand{gap:9px}.brand h1{font-size:23px}.brand p{font-size:13px}.tools{width:100%;justify-content:center;gap:6px}.tool{flex:1;min-width:40px;max-width:100px;height:40px;padding:0 8px;font-size:15px}.tool.owl{font-size:21px}main{padding:16px 12px 100px}.heading{padding:6px 0 18px}.heading h2{font-size:32px}.heading .date{font-size:22px}.comparison{grid-template-columns:1fr;gap:12px}.panel{padding:17px 17px}.panel p{line-height:1.58}.panel-label{font-size:23px;margin-bottom:11px;padding-bottom:10px}.visual-row{grid-template-columns:1fr;gap:12px;margin-top:12px}.evidence{padding:16px;font-size:17px}.nav{padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}.gold{min-height:51px;padding:5px 9px;font-size:17px}.nav-count{min-width:60px}.nav-count small{display:none}figcaption{font-size:14px;padding:9px 11px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">🏺</div>
+      <div><h1>המזרח התיכון</h1><p>מהאדם הקדמון ועד הרומאים · נפתלי וה־AI</p></div>
+    </div>
+    <nav class="tools" aria-label="כלים">
+      <button class="tool owl" id="menuBtn" title="ציר הזמן" aria-label="תפריט תקופות">🦉</button>
+      <button class="tool" id="restart" title="לתחילת ציר הזמן" aria-label="התחלה">↺</button>
+      <button class="tool" id="smaller" title="הקטן טקסט" aria-label="הקטן טקסט">א−</button>
+      <button class="tool" id="larger" title="הגדל טקסט" aria-label="הגדל טקסט">א+</button>
+      <button class="tool" id="speak" title="הקראה" aria-label="הקראה">🔊</button>
+      <button class="tool" id="full" title="מסך מלא" aria-label="מסך מלא">⛶</button>
+      <button class="tool" id="sourceBtn" title="מקורות" aria-label="מקורות">מקורות</button>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"><div id="progressFill"></div></div>
+</header>
+<main id="main">
+  <div class="era-row"><span id="era"></span><span id="count"></span></div>
+  <section class="heading" aria-live="polite"><div class="date" id="date"></div><h2 id="period"></h2></section>
+  <div class="comparison">
+    <section class="panel"><h3 class="panel-label"><span class="symbol" aria-hidden="true">🌍</span> המזרח התיכון — זמן ותהליכים</h3><p id="region"></p></section>
+    <section class="panel local"><h3 class="panel-label"><span class="symbol" aria-hidden="true">📍</span> ארץ ישראל</h3><p id="local"></p></section>
+  </div>
+  <div class="visual-row">
+    <figure><div id="art" class="art" role="img"></div><figcaption><span id="caption"></span><span>המחשה שנוצרה ב־AI</span></figcaption></figure>
+    <aside class="side">
+      <section class="evidence"><h3>🔎 מה ידוע ומה משוער?</h3><p id="evidence"></p><button class="tool" id="sourcesLocal" style="margin-top:14px;height:auto;padding:9px 14px">מקורות להעמקה</button></section>
+      <a id="gpt" class="gpt" target="_blank" rel="noopener">GPT · הרחב על התקופה</a>
+    </aside>
+  </div>
+</main>
+<footer class="bottom"><nav class="nav" aria-label="ניווט בין תחנות"><button id="prev" class="gold"><span class="direction" aria-hidden="true">↑</span> הקודמת</button><div class="nav-count"><span id="navCount"></span><small>תחנות בציר</small></div><button id="next" class="gold">הבאה <span class="direction" aria-hidden="true">↓</span></button></nav></footer>
+<dialog id="menu"><div class="dialog-head"><h2>🦉 ציר הזמן</h2><button class="close" aria-label="סגור">✕</button></div><div class="menu-body"><input id="search" type="search" placeholder="חיפוש תקופה, עם או מלך..." aria-label="חיפוש תקופה"><div id="menuList"></div></div></dialog>
+<dialog id="sources"><div class="dialog-head"><h2>מקורות להעמקה</h2><button class="close" aria-label="סגור">✕</button></div><div class="sources">
+  <p>ציר הזמן הוא סקירה לימודית. התקופות חופפות לעיתים, והתאריכים הקדומים הם הערכות. התמונות הן המחשות אמנותיות שנוצרו באמצעות AI; הן אינן תצלומי ממצאים או שחזורים מוסמכים.</p>
+  <h3>פרהיסטוריה וראשית ההתיישבות</h3><p><a href="https://humanorigins.si.edu/" target="_blank" rel="noopener">Smithsonian — Human Origins</a></p><p><a href="https://whc.unesco.org/en/list/1687/" target="_blank" rel="noopener">UNESCO — יריחו הקדומה</a></p><p><a href="https://whc.unesco.org/en/list/1393/" target="_blank" rel="noopener">UNESCO — אתרי האבולוציה האנושית בכרמל</a></p>
+  <h3>המזרח הקדום וממלכות המקרא</h3><p><a href="https://www.metmuseum.org/toah/chronology/" target="_blank" rel="noopener">המטרופוליטן — ציר זמן של תולדות האמנות</a></p><p><a href="https://www.metmuseum.org/toah/ht/04/wam.html" target="_blank" rel="noopener">המטרופוליטן — מסופוטמיה 1000 לפנה״ס עד 1 לספירה</a></p><p><a href="https://www.metmuseum.org/toah/ht/04/wae.html" target="_blank" rel="noopener">המטרופוליטן — מזרח הים התיכון וסוריה</a></p><p><a href="https://www.britishmuseum.org/collection" target="_blank" rel="noopener">המוזיאון הבריטי — אוספי אשור, בבל ופרס</a></p>
+  <h3>ארץ ישראל ומקורות עתיקים</h3><p><a href="https://www.antiquities.org.il/" target="_blank" rel="noopener">רשות העתיקות</a></p><p><a href="https://www.sefaria.org/texts/Tanakh" target="_blank" rel="noopener">נוסח המקרא — ספריא</a> (יהושע, שופטים, שמואל, מלכים, עזרא ונחמיה)</p><p>ספרי מקבים; יוסף בן מתתיהו: קדמוניות היהודים ומלחמת היהודים.</p>
+</div></dialog>
+<script src="middle-east-assets/data.js"></script>
+<script>
+'use strict';
+const $ = id=>document.getElementById(id);
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+function read(k,def){try{return localStorage.getItem(k)??def}catch{return def}}
+function write(k,v){try{localStorage.setItem(k,v)}catch{}}
+let index=clamp(Number(read('middleEastPeriod',0))||0,0,periods.length-1);
+let fs=clamp(Number(read('middleEastFont',20))||20,18,30);
+document.documentElement.style.setProperty('--bodySize',fs+'px');
+const secondary={6:0,8:1,10:2,12:3,13:4,15:5,16:6,17:7,19:8,21:9,22:10,23:11};
+let secondaryReady=false, thirdReady=false;
+const second=new Image();second.onload=()=>{secondaryReady=true;updateArt()};second.src='middle-east-assets/atlas2.webp';
+const third=new Image();third.onload=()=>{thirdReady=true;updateArt()};third.src='middle-east-assets/atlas3.webp';
+function updateArt(){
+ const p=periods[index], i=secondary[index], isThird=thirdReady&&index>=25, isSecond=secondaryReady && i!==undefined, n=isThird?index-25:isSecond?i:p[3];
+ const art=$('art');art.style.backgroundImage='url('+(isThird?'middle-east-assets/atlas3.webp':isSecond?'middle-east-assets/atlas2.webp':'middle-east-assets/atlas.webp')+')';
+ art.style.backgroundSize=isThird?'200% 100%':'400% '+(isSecond?'300%':'400%');
+ const rows=isSecond?3:4;art.style.backgroundPosition=isThird?n*100+'% 0%':(n%4)*100/3+'% '+Math.floor(n/4)*100/(rows-1)+'%';
+ if(isSecond||isThird) art.style.aspectRatio='1';else art.style.aspectRatio='4/3';
+ const special={6:'המחשת מצרים בתקופת הפירמידות',8:'המחשה של חמורבי וסופר מלכותי',10:'המחשת נוכחות מצרית בכנען',12:'המחשה של עיר הררית בימי הממלכה המאוחדת',13:'המחשת שומרון בתקופת בית עמרי',15:'המחשה של הגליה מממלכת ישראל',16:'המחשת לכיש בתקופת סנחריב',17:'המחשת גולי יהודה בדרכם לבבל',19:'המחשה של בניית המקדש השני בתקופה הפרסית',21:'המחשת אלכסנדריה ההלניסטית',22:'המחשת חידוש הפולחן בבית המקדש',23:'המחשת עיר יהודאית בתקופת החשמונאים'};
+ const caption=isThird?(index===25?'המחשה של ירושלים לאחר חורבן הבית השני':'המחשה של עיר רומית בתקופת איליה קפיטולינה'):isSecond?special[index]:p[7];$('caption').textContent=caption;art.setAttribute('aria-label',caption);
+}
+function stopSpeaking(){if('speechSynthesis' in window) speechSynthesis.cancel();$('speak').textContent='🔊';$('speak').setAttribute('aria-pressed','false')}
+function render(scroll=true){
+ stopSpeaking();
+ const p=periods[index];
+ $('era').textContent=p[0];$('period').textContent=p[1];$('date').textContent=p[2];
+ $('region').textContent=p[4];$('local').textContent=p[5];$('evidence').textContent=p[6];updateArt();
+ $('count').textContent=(index+1)+' / '+periods.length;$('navCount').textContent=(index+1)+' / '+periods.length;
+ $('progressFill').style.width=(index+1)/periods.length*100+'%';
+ $('prev').disabled=index===0;$('next').disabled=index===periods.length-1;
+ const query='אני לומד על ההיסטוריה של המזרח התיכון וארץ ישראל. התחנה: '+p[1]+'. זמן: '+p[2]+'. הרחב בעברית פשוטה ובשני חלקים: המזרח התיכון וארץ ישראל. הבחֵן בין עובדות, מקורות עתיקים, מסורת מקראית והשערות מחקריות, והצג מקורות אמינים.';
+ $('gpt').href='https://chatgpt.com/?q='+encodeURIComponent(query);
+ write('middleEastPeriod',index);if(scroll) window.scrollTo({top:0,behavior:'instant'});
+}
+function jump(n){index=clamp(n,0,periods.length-1);render();}
+$('prev').onclick=()=>jump(index-1);$('next').onclick=()=>jump(index+1);$('restart').onclick=()=>jump(0);
+function changeFont(n){fs=clamp(fs+n,18,30);document.documentElement.style.setProperty('--bodySize',fs+'px');write('middleEastFont',fs)}
+$('smaller').onclick=()=>changeFont(-2);$('larger').onclick=()=>changeFont(2);
+if(!('speechSynthesis' in window)) $('speak').disabled=true;
+$('speak').onclick=()=>{if(!('speechSynthesis' in window))return;if(speechSynthesis.speaking){stopSpeaking();return}let p=periods[index],u=new SpeechSynthesisUtterance(p[1]+'. '+p[2]+'. המזרח התיכון. '+p[4]+'. ארץ ישראל. '+p[5]);u.lang='he-IL';let voice=speechSynthesis.getVoices().find(v=>v.lang.startsWith('he'));if(voice)u.voice=voice;u.rate=.88;u.onend=stopSpeaking;u.onerror=stopSpeaking;$('speak').textContent='⏹';$('speak').setAttribute('aria-pressed','true');speechSynthesis.speak(u)};
+if(!document.fullscreenEnabled)$('full').disabled=true;
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}};
+function fillMenu(){const filter=$('search').value.trim().toLowerCase(),list=$('menuList');list.replaceChildren();let group='';
+ periods.forEach((p,i)=>{if(filter&&!p.join(' ').toLowerCase().includes(filter))return;
+ if(p[0]!==group){group=p[0];const g=document.createElement('div');g.className='menu-group';g.textContent=group;list.append(g)}
+ const b=document.createElement('button');b.className='menu-item'+(i===index?' active':'');if(i===index)b.setAttribute('aria-current','step');
+ const wrap=document.createElement('div'),head=document.createElement('strong'),small=document.createElement('small'),mark=document.createElement('span');
+ head.textContent=(i+1)+'. '+p[1];small.textContent=p[2];mark.className='mark';mark.textContent=i===index?'✓':'';
+ wrap.append(head,small);b.append(wrap,mark);b.onclick=()=>{$('menu').close();jump(i)};list.append(b)
+ });if(!list.children.length){const empty=document.createElement('p');empty.textContent='לא נמצאו תקופות מתאימות.';list.append(empty)}}
+$('menuBtn').onclick=()=>{$('search').value='';fillMenu();$('menu').showModal();$('menu').querySelector('.menu-item.active')?.scrollIntoView({block:'nearest'});};
+$('search').oninput=fillMenu;
+function openSources(){$('sources').showModal()}
+$('sourceBtn').onclick=openSources;$('sourcesLocal').onclick=openSources;
+document.querySelectorAll('dialog .close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));
+document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||e.target.matches('input,textarea,button,a'))return;if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();jump(index-1)}if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();jump(index+1)}});
+render(false);
+</script>
+</body>
+</html>
