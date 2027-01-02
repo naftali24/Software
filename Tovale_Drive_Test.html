@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>טובלה פרידמן – יצירות</title>
+<meta property="og:type" content="website"><meta property="og:title" content="טובלה פרידמן – יצירות"><meta property="og:description" content="גלריית יצירות האמנות של טובלה פרידמן"><meta property="og:url" content="https://naftali24.github.io/Software/Tovale_Drive_Test.html"><meta property="og:image" content="https://naftali24.github.io/Software/Tovale_Drive_Cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="800"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://naftali24.github.io/Software/Tovale_Drive_Cover.jpg">
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:#181515;color:#fff;font:18px Arial}body{display:grid;place-items:center}main{width:min(94%,640px);text-align:center;padding:12px}img{width:100%;border-radius:10px;display:block}h1{font-size:25px;color:#ffcf66}p{line-height:1.5}button,a{font:inherit;color:#ffdf8c;background:#302623;border:1px solid #ffcf66;border-radius:9px;padding:12px;text-decoration:none;display:inline-block;margin:5px}small{display:block;color:#ccc;line-height:1.45}iframe{width:100%;height:100%;position:fixed;inset:0;border:0;background:#181515} [hidden]{display:none!important}</style></head>
+<body><main id="panel"><img src="https://naftali24.github.io/Software/Tovale_Drive_Cover.jpg" alt="טובלה פרידמן – יצירות"><h1>טובלה פרידמן – יצירות</h1><p id="status" role="status" aria-live="polite">טוען את האפליקציה ישירות מ־Google Drive…</p><div id="fallback" hidden><p>אפשר להוריד את האפליקציה ולפתוח אותה באמצעות Chrome מתיקיית ההורדות.</p><button id="retry">נסה שוב</button><a href="https://drive.google.com/uc?export=download&amp;id=1Gg2vXERzB71PLT2GmOcyjIpEg9wsYQQg">הורדה</a><a href="https://drive.google.com/file/d/1Gg2vXERzB71PLT2GmOcyjIpEg9wsYQQg/view?usp=sharing">פתיחה בדרייב</a><small id="detail"></small></div></main>
+<script>
+const endpoints=["https://drive.usercontent.google.com/download?id=1Gg2vXERzB71PLT2GmOcyjIpEg9wsYQQg&export=download&confirm=t","https://drive.google.com/uc?export=download&id=1Gg2vXERzB71PLT2GmOcyjIpEg9wsYQQg"];
+const status=document.getElementById("status"),fallback=document.getElementById("fallback"),detail=document.getElementById("detail");
+let busy=false;
+async function start(){
+ if(busy)return;busy=true;fallback.hidden=true;status.textContent="טוען את האפליקציה ישירות מ־Google Drive…";
+ const errors=[];
+ for(const endpoint of endpoints){
+  const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),12000);
+  try{
+   const res=await fetch(endpoint,{mode:"cors",credentials:"omit",signal:controller.signal});
+   if(!res.ok)throw new Error("HTTP "+res.status);
+   const html=await res.text();
+   if(!/artworkImages\s*=/.test(html)||!/<html[\s>]/i.test(html)||!/<script[\s>]/i.test(html))throw new Error("דרייב לא החזיר את קובץ הגלריה");
+   const frame=document.createElement("iframe");frame.title="גלריית טובלה פרידמן";frame.setAttribute("sandbox","allow-scripts allow-downloads");frame.setAttribute("allow","fullscreen");frame.setAttribute("allowfullscreen","");
+   frame.srcdoc=html;document.body.append(frame);document.getElementById("panel").hidden=true;return;
+  }catch(error){errors.push(error.name==="TypeError"?"בקשת הרשת נחסמה או שהקובץ אינו זמין":error.name==="AbortError"?"תם זמן ההמתנה":error.message);}
+  finally{clearTimeout(timeout)}
+ }
+ status.textContent="לא ניתן לטעון את האפליקציה ישירות מדרייב בדפדפן זה.";detail.textContent=errors.join(" • ");fallback.hidden=false;busy=false;
+}
+document.getElementById("retry").addEventListener("click",start);start();
+</script></body></html>
